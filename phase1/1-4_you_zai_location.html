@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-4. 소유와 존재 (有, 在)</title>
+  <!-- WEB_MOBILE_FONT -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .doc-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      font-size: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .toggle-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      color: #888888;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    .em-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .note-box {
+      border-left: 3px solid var(--accent);
+      padding: 10px 16px;
+      margin: 20px 0;
+      background: #fafafa;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .note-box-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Chinese Typography */
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .zh-md {
+      font-size: 32px;
+    }
+
+    .zh-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 140px;
+    }
+
+    .hanja-note {
+      font-size: 11px;
+      color: #767676;
+      line-height: 1.3;
+    }
+
+    .pinyin {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .sandhi-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--danger);
+      margin-left: 6px;
+    }
+
+    /* Rows */
+    .pair-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .pair-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .pair-row.playing {
+      background: #f2f7f4;
+    }
+
+    .pair-tag {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pair-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pair-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pair-meaning {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .play-cue {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pair-row:hover .play-cue,
+    .pair-row.playing .play-cue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-area {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-plain {
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-plain:hover {
+      background: var(--hover-bg);
+    }
+
+    .quiz-status {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      font-family: var(--font-ko);
+      font-size: 15px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ink);
+      background: var(--hover-bg);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      background: #f2f7f4;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .pair-row {
+        grid-template-columns: 64px 1fr auto;
+        gap: 10px;
+      }
+      .zh-md {
+        font-size: 28px;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* WEB_MOBILE_CSS_START */
+    .web-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .web-top-nav a,
+    .web-bottom-nav a {
+      color: var(--muted, #595959);
+      text-decoration: none;
+    }
+    .web-top-nav a:hover,
+    .web-bottom-nav a:hover {
+      color: var(--accent, #166534);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .web-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line, #e2e2e2);
+      font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev,
+    .web-bottom-nav .nav-next {
+      max-width: 42%;
+    }
+    .web-bottom-nav .nav-next {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 72px !important;
+      }
+      h1 {
+        font-size: 24px !important;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg, #ffffff);
+        gap: 12px 18px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 32px !important;
+      }
+      .toggle-btn,
+      .audio-btn,
+      button {
+        min-height: 36px;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .web-bottom-nav {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+    /* WEB_MOBILE_CSS_END */
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 1. 필수 기초 문형과 생존 회화 — 1-4</div>
+    <h1>소유와 존재 (有, 在)</h1>
+    <p class="doc-lead">
+      소유와 유무를 말하는 <code>有 (yǒu) / 没有 (méiyǒu)</code>로 와이파이·비밀번호·자리 유무를 묻고, <code>在 (zài)</code>와 핵심 방위사(<code>里面 lǐmiàn</code>, <code>外面 wàimiàn</code>, <code>旁边 pángbiān</code>, <code>对面 duìmiàn</code>, <code>上面 shàngmiàn</code>)로 위치를 묻고 답한다.
+    </p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button id="btn-female" class="toggle-btn active" onclick="setVoice('female')">여성</button>
+        <button id="btn-male" class="toggle-btn" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">재생 속도</span>
+        <button id="btn-speed-1" class="toggle-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button id="btn-speed-slow" class="toggle-btn" onclick="setSpeed(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>소유와 유무 (有 yǒu / 没有 méiyǒu)</h2>
+      </div>
+      <p>
+        <code>有 (yǒu)</code>는 "가지고 있다(소유)"와 "어떤 장소에 ~가 있다(존재)"를 모두 표현한다. 부정은 항상 <code>没有 (méiyǒu)</code>이며, 정반의문문 <code>有没有 (yǒu méiyǒu)</code>("있어요 없어요?")도 일상에서 아주 자주 쓴다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zheli_you_wifi')">
+          <span class="pair-tag">유무</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这里有Wi-Fi吗？</span><span class="hanja-note">이 저, 속 리, 있을 유, Wi-Fi(영문), 어조사 마</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Zhèlǐ yǒu Wi-Fi ma?</span><span class="sandhi-note">(里有 실제 발음: lí yǒu)</span></span>
+              <span class="pair-meaning">여기 와이파이 있어요? (<code>这里 (zhèlǐ)</code> = 여기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'you_mima')">
+          <span class="pair-tag">비밀번호</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">请问，Wi-Fi密码是什么？</span><span class="hanja-note">청할 청, 물을 문 / Wi-Fi(영문), 빽빽할 밀, 마노 마(번호·코드), 옳을 시, 열 십(음차), 작을 마(음차)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Qǐngwèn, Wi-Fi mìmǎ shì shénme?</span>
+              <span class="pair-meaning">실례지만, 와이파이 비밀번호가 뭐예요? (<code>密码 (mìmǎ)</code> = 비밀번호)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'meiyou_weizi')">
+          <span class="pair-tag">没有</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">里面没有空位子。</span><span class="hanja-note">속 리, 낯 면(쪽), 없을 몰, 있을 유, 빌 공, 자리 위, 아들 자(접미사)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Lǐmiàn méiyǒu kòng wèizi.</span>
+              <span class="pair-meaning">안에 빈자리가 없어요. (<code>空 (kòng)</code> = 비어 있는, <code>位子 (wèizi)</code> = 자리)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'you_meiyou_shijian')">
+          <span class="pair-tag">有没有</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">你明天有没有时间？</span><span class="hanja-note">너 니, 밝을 명, 하늘 천, 있을 유, 없을 몰, 있을 유, 때 시, 사이 간</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Nǐ míngtiān yǒu méiyǒu shíjiān?</span>
+              <span class="pair-meaning">내일 시간 있어요? (<code>明天 (míngtiān)</code> = 내일, <code>时间 (shíjiān)</code> = 시간)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트: 有 (yǒu)의 부정은 무조건 没有 (méiyǒu)</span>
+        다른 동사·형용사처럼 <code>不有 (bù yǒu)</code>라고 말하면 틀린다. 반드시 <code>没有 (méiyǒu)</code>를 쓰며, 회화에서는 <code>有 (yǒu)</code>를 생략하고 <code>没 (méi)</code>만 짧게 쓰기도 한다(예: <code>没问题 (méi wèntí)</code> 문제없어요, <code>没时间 (méi shíjiān)</code> 시간 없어요).
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>위치 묻고 답하기 (在 zài + 哪儿 nǎr / 哪里 nǎlǐ)</h2>
+      </div>
+      <p>
+        사람이나 사물이 어디에 있는지 말할 때는 <code>주어 + 在 (zài) + 장소</code> 어순을 쓴다. "어디"를 물을 때는 <code>哪儿 (nǎr)</code>(북방·표준 구어) 또는 <code>哪里 (nǎlǐ)</code>(남방·대만·조금 더 정중한 어감)를 쓴다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'xishoujian_zainar')">
+          <span class="pair-tag">在哪儿</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">请问，洗手间在哪儿？</span><span class="hanja-note">청할 청, 물을 문 / 씻을 세, 손 수, 사이 간, 있을 재, 어찌 나, 아이 아</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Qǐngwèn, xǐshǒujiān zài nǎr?</span><span class="sandhi-note">(洗手 실제 발음: xíshǒu)</span></span>
+              <span class="pair-meaning">실례지만, 화장실이 어디에 있어요? (<code>洗手间 (xǐshǒujiān)</code> = 화장실)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'ta_zai_kafeidian')">
+          <span class="pair-tag">在 + 장소</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">他在咖啡店。</span><span class="hanja-note">다를 타(그), 있을 재, 커피 가(음차), 커피 배(음차), 가게 점</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Tā zài kāfēidiàn.</span>
+              <span class="pair-meaning">그는 카페에 있어요. (<code>咖啡店 (kāfēidiàn)</code> = 카페)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'wo_buzai_jia')">
+          <span class="pair-tag">不在</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我现在不在家。</span><span class="hanja-note">나 아, 나타날 현, 있을 재, 아닐 불, 있을 재, 집 가</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Wǒ xiànzài bù zài jiā.</span><span class="sandhi-note">(不在 실제 발음: bú zài)</span></span>
+              <span class="pair-meaning">저 지금 집에 없어요. (<code>现在 (xiànzài)</code> = 지금)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'ditiezhan_zainali')">
+          <span class="pair-tag">在哪里</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">地铁站在哪里？</span><span class="hanja-note">땅 지, 쇠 철, 설 참(정거장·역), 있을 재, 어찌 나, 속 리</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Dìtiězhàn zài nǎlǐ?</span><span class="sandhi-note">(哪里 실제 발음: nálǐ)</span></span>
+              <span class="pair-meaning">지하철역이 어디에 있어요? (<code>地铁站 (dìtiězhàn)</code> = 지하철역)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트: 在 (zài)와 有 (yǒu)의 어순 차이</span>
+        한국어는 둘 다 "있다"로 해석되지만 주어가 다르다. 특정 대상의 위치를 말할 때는 <code>대상 + 在 (zài) + 장소</code>(예: <code>手机在桌子上面 (shǒujī zài zhuōzi shàngmiàn)</code> 휴대폰이 책상 위에 있다), 어떤 장소에 무엇이 있는지 말할 때는 <code>장소 + 有 (yǒu) + 대상</code>(예: <code>桌子上面有手机 (zhuōzi shàngmiàn yǒu shǒujī)</code> 책상 위에 휴대폰이 있다)을 쓴다.
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>필수 방위사 (里面 lǐmiàn, 外面 wàimiàn, 旁边 pángbiān, 对面 duìmiàn, 上面 shàngmiàn)</h2>
+      </div>
+      <p>
+        중국어 방위사는 한국어와 똑같이 <code>명사 + 방위사</code> 순서로 붙는다(예: 카페 옆 = <code>咖啡店旁边 kāfēidiàn pángbiān</code>). 여기서 <code>面 (miàn)</code>은 한국 한자의 '낯 면'이 아니라 '쪽/방면'을 뜻한다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'pangbian')">
+          <span class="pair-tag">旁边 (옆)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">咖啡店旁边有便利店。</span><span class="hanja-note">커피 가(음차), 커피 배(음차), 가게 점, 곁 방, 가 변, 있을 유, 편할 편, 이로울 리, 가게 점</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Kāfēidiàn pángbiān yǒu biànlìdiàn.</span>
+              <span class="pair-meaning">카페 옆에 편의점이 있어요. (<code>便利店 (biànlìdiàn)</code> = 편의점)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'duimian')">
+          <span class="pair-tag">对面 (맞은편)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">地铁站在银行对面。</span><span class="hanja-note">땅 지, 쇠 철, 설 참(역), 있을 재, 은 은, 항렬 항(은행), 대할 대, 낯 면(쪽)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Dìtiězhàn zài yínháng duìmiàn.</span>
+              <span class="pair-meaning">지하철역은 은행 맞은편에 있어요. (<code>银行 (yínháng)</code> = 은행)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'limian')">
+          <span class="pair-tag">里面 (안)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我的充电宝在包里面。</span><span class="hanja-note">나 아, 과녁 적(~의), 채울 충, 번개 전(전기), 보배 보, 있을 재, 쌀 포(가방), 속 리, 낯 면(쪽)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wǒ de chōngdiànbǎo zài bāo lǐmiàn.</span>
+              <span class="pair-meaning">제 보조배터리는 가방 안에 있어요. (<code>充电宝 (chōngdiànbǎo)</code> = 보조배터리, <code>包 (bāo)</code> = 가방)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'waimian')">
+          <span class="pair-tag">外面 (밖)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">咖啡店外面有位子。</span><span class="hanja-note">커피 가(음차), 커피 배(음차), 가게 점, 바깥 외, 낯 면(쪽), 있을 유, 자리 위, 아들 자(접미사)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Kāfēidiàn wàimiàn yǒu wèizi.</span>
+              <span class="pair-meaning">카페 밖에 자리가 있어요.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'shangmian')">
+          <span class="pair-tag">上面 (위)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">手机在桌子上面。</span><span class="hanja-note">손 수, 틀 기, 있을 재, 높을 탁(책상), 아들 자(접미사), 위 상, 낯 면(쪽)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Shǒujī zài zhuōzi shàngmiàn.</span>
+              <span class="pair-meaning">휴대폰이 책상 위에 있어요. (<code>桌子 (zhuōzi)</code> = 책상, 테이블)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">실생활 참고: 화장실은 洗手间 (xǐshǒujiān)이 무난하다</span>
+        식당, 카페, 쇼핑몰에서 정중하게 화장실 위치를 물을 때는 <code>洗手间 (xǐshǒujiān)</code>(손 씻는 방)이나 <code>卫生间 (wèishēngjiān)</code>(위생실)을 쓰는 게 자연스럽다. <code>厕所 (cèsuǒ)</code>는 다소 직설적인 어감이라 처음 보는 직원에게 쓸 때는 피하는 편이 좋다.
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>실전 짧은 대화 (카페에서 자리·와이파이·화장실 묻기)</h2>
+      </div>
+      <p>
+        카페에 들어가서 빈자리 유무를 확인하고, 와이파이 비밀번호와 화장실 위치를 묻는 실전 대화다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">你好，请问里面还有空位子吗？</span><span class="hanja-note">너 니, 좋을 호 / 청할 청, 물을 문, 속 리, 낯 면(쪽), 돌아올 환(아직), 있을 유, 빌 공, 자리 위, 아들 자(접미사), 어조사 마</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Nǐ hǎo, qǐngwèn lǐmiàn hái yǒu kòng wèizi ma?</span><span class="sandhi-note">(你好 실제 발음: ní hǎo)</span></span>
+              <span class="pair-meaning">안녕하세요, 실례지만 안에 아직 빈자리 있어요? (<code>还 (hái)</code> = 아직, 더)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <span class="pair-tag">B</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">有，窗边还有两个位子。</span><span class="hanja-note">있을 유 / 창 창, 가 변, 돌아올 환(아직), 있을 유, 두 량, 낱 개, 자리 위, 아들 자(접미사)</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Yǒu, chuāngbiān hái yǒu liǎng gè wèizi.</span><span class="sandhi-note">(有两 실제 발음: yóu liǎng)</span></span>
+              <span class="pair-meaning">네, 창가에 아직 두 자리 있어요. (<code>窗边 (chuāngbiān)</code> = 창가)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">太好了！请问这里有Wi-Fi吗？</span><span class="hanja-note">클 태, 좋을 호, 마칠 료 / 청할 청, 물을 문, 이 저, 속 리, 있을 유, Wi-Fi(영문), 어조사 마</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Tài hǎo le! Qǐngwèn zhèlǐ yǒu Wi-Fi ma?</span><span class="sandhi-note">(里有 실제 발음: lí yǒu)</span></span>
+              <span class="pair-meaning">잘됐네요! 혹시 여기 와이파이 있어요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <span class="pair-tag">B</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">有，密码在菜单上面。</span><span class="hanja-note">있을 유 / 빽빽할 밀, 마노 마(번호), 있을 재, 나물 채(요리), 홑 단(목록), 위 상, 낯 면(쪽)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Yǒu, mìmǎ zài càidān shàngmiàn.</span>
+              <span class="pair-meaning">네, 비밀번호는 메뉴판 위에 있어요. (<code>菜单 (càidān)</code> = 메뉴판)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_5')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">谢谢！请问洗手间在哪儿？</span><span class="hanja-note">사례할 사, 사례할 사 / 청할 청, 물을 문, 씻을 세, 손 수, 사이 간, 있을 재, 어찌 나, 아이 아</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Xièxie! Qǐngwèn xǐshǒujiān zài nǎr?</span><span class="sandhi-note">(洗手 실제 발음: xíshǒu)</span></span>
+              <span class="pair-meaning">감사합니다! 혹시 화장실은 어디에 있어요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_6')">
+          <span class="pair-tag">B</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">就在门口旁边。</span><span class="hanja-note">나아갈 취(바로), 있을 재, 문 문, 입 구(입구), 곁 방, 가 변</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Jiù zài ménkǒu pángbiān.</span>
+              <span class="pair-meaning">바로 입구 옆에 있어요. (<code>就 (jiù)</code> = 바로, <code>门口 (ménkǒu)</code> = 입구)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>소유·존재·위치 듣기 퀴즈</h2>
+      </div>
+      <p>
+        소리를 듣고 알맞은 뜻을 고른다. <code>有 (yǒu) / 没有 (méiyǒu)</code>와 <code>在 (zài) / 不在 (bú zài)</code>, 그리고 방위사(<code>里面 lǐmiàn / 外面 wàimiàn / 旁边 pángbiān / 对面 duìmiàn / 上面 shàngmiàn</code>) 구분에 집중해 보자.
+      </p>
+
+      <div class="quiz-area">
+        <div class="quiz-top">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-plain" onclick="playQuizAudio()">문제 소리 듣기</button>
+            <button class="btn-plain" style="border-color: var(--line); font-weight: 400;" onclick="nextQuiz()">다음 문제</button>
+          </div>
+          <span class="quiz-status" id="quiz-score">정답 0 / 0</span>
+        </div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+  
+    <nav class="web-bottom-nav"><a class="nav-prev" href="../phase1/1-3_adjectives_negation_ab.html">&larr; 1-3. 형용사 술어문, 부정, 정반의문문</a><a href="../index.html">목차</a><a class="nav-next" href="../phase1/1-5_daily_actions_word_order.html">1-5. 일상 동작, 어순, 청유와 금지 &rarr;</a></nav>
+  </main>
+
+  <script>
+    let voiceGender = 'female';
+    let playbackSpeed = 1.0;
+    let currentAudio = null;
+
+    function setVoice(gender) {
+      voiceGender = gender;
+      document.getElementById('btn-female').classList.toggle('active', gender === 'female');
+      document.getElementById('btn-male').classList.toggle('active', gender === 'male');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('btn-speed-1').classList.toggle('active', speed === 1.0);
+      document.getElementById('btn-speed-slow').classList.toggle('active', speed === 0.75);
+    }
+
+    function playAudio(el, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      document.querySelectorAll('.playing').forEach(node => node.classList.remove('playing'));
+      if (el) el.classList.add('playing');
+
+      const audio = new Audio(`audio/1-4/${voiceGender}/${key}.mp3`);
+      audio.playbackRate = playbackSpeed;
+      currentAudio = audio;
+      audio.onended = () => { if (el) el.classList.remove('playing'); };
+      audio.onerror = () => { if (el) el.classList.remove('playing'); };
+      audio.play();
+    }
+
+    const quizPool = [
+      { key: 'zheli_you_wifi', text: '这里有Wi-Fi吗？', pinyin: 'Zhèlǐ yǒu Wi-Fi ma?', answer: '여기 와이파이 있어요?', choices: ['여기 와이파이 있어요?', '와이파이 비밀번호가 뭐예요?', '안에 빈자리가 없어요.', '카페 밖에 자리가 있어요.'] },
+      { key: 'you_mima', text: '请问，Wi-Fi密码是什么？', pinyin: 'Qǐngwèn, Wi-Fi mìmǎ shì shénme?', answer: '실례지만, 와이파이 비밀번호가 뭐예요?', choices: ['실례지만, 와이파이 비밀번호가 뭐예요?', '여기 와이파이 있어요?', '실례지만, 화장실이 어디에 있어요?', '비밀번호는 메뉴판 위에 있어요.'] },
+      { key: 'meiyou_weizi', text: '里面没有空位子。', pinyin: 'Lǐmiàn méiyǒu kòng wèizi.', answer: '안에 빈자리가 없어요.', choices: ['안에 빈자리가 없어요.', '카페 밖에 자리가 있어요.', '저 지금 집에 없어요.', '제 보조배터리는 가방 안에 있어요.'] },
+      { key: 'you_meiyou_shijian', text: '你明天有没有时间？', pinyin: 'Nǐ míngtiān yǒu méiyǒu shíjiān?', answer: '내일 시간 있어요?', choices: ['내일 시간 있어요?', '그는 카페에 있어요.', '저 지금 집에 없어요.', '여기 와이파이 있어요?'] },
+      { key: 'xishoujian_zainar', text: '请问，洗手间在哪儿？', pinyin: 'Qǐngwèn, xǐshǒujiān zài nǎr?', answer: '실례지만, 화장실이 어디에 있어요?', choices: ['실례지만, 화장실이 어디에 있어요?', '지하철역이 어디에 있어요?', '실례지만, 와이파이 비밀번호가 뭐예요?', '바로 입구 옆에 있어요.'] },
+      { key: 'wo_buzai_jia', text: '我现在不在家。', pinyin: 'Wǒ xiànzài bù zài jiā.', answer: '저 지금 집에 없어요.', choices: ['저 지금 집에 없어요.', '그는 카페에 있어요.', '안에 빈자리가 없어요.', '내일 시간 있어요?'] },
+      { key: 'pangbian', text: '咖啡店旁边有便利店。', pinyin: 'Kāfēidiàn pángbiān yǒu biànlìdiàn.', answer: '카페 옆에 편의점이 있어요.', choices: ['카페 옆에 편의점이 있어요.', '지하철역은 은행 맞은편에 있어요.', '카페 밖에 자리가 있어요.', '그는 카페에 있어요.'] },
+      { key: 'duimian', text: '地铁站在银行对面。', pinyin: 'Dìtiězhàn zài yínháng duìmiàn.', answer: '지하철역은 은행 맞은편에 있어요.', choices: ['지하철역은 은행 맞은편에 있어요.', '지하철역이 어디에 있어요?', '카페 옆에 편의점이 있어요.', '바로 입구 옆에 있어요.'] },
+      { key: 'limian', text: '我的充电宝在包里面。', pinyin: 'Wǒ de chōngdiànbǎo zài bāo lǐmiàn.', answer: '제 보조배터리는 가방 안에 있어요.', choices: ['제 보조배터리는 가방 안에 있어요.', '휴대폰이 책상 위에 있어요.', '안에 빈자리가 없어요.', '비밀번호는 메뉴판 위에 있어요.'] },
+      { key: 'shangmian', text: '手机在桌子上面。', pinyin: 'Shǒujī zài zhuōzi shàngmiàn.', answer: '휴대폰이 책상 위에 있어요.', choices: ['휴대폰이 책상 위에 있어요.', '제 보조배터리는 가방 안에 있어요.', '비밀번호는 메뉴판 위에 있어요.', '카페 밖에 자리가 있어요.'] }
+    ];
+
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() {
+      playAudio(null, currentQ.key);
+    }
+
+    function nextQuiz() {
+      pickRandomQuestion();
+      playQuizAudio();
+    }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

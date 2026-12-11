@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-2. 是 문장과 지시대명사</title>
+  <!-- WEB_MOBILE_FONT -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .doc-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      font-size: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .toggle-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      color: #888888;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    .em-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .note-box {
+      border-left: 3px solid var(--accent);
+      padding: 10px 16px;
+      margin: 20px 0;
+      background: #fafafa;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .note-box-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Chinese Typography */
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .zh-md {
+      font-size: 32px;
+    }
+
+    .zh-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 140px;
+    }
+
+    .hanja-note {
+      font-size: 11px;
+      color: #767676;
+      line-height: 1.3;
+    }
+
+    .pinyin {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .sandhi-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--danger);
+      margin-left: 6px;
+    }
+
+    /* Rows */
+    .pair-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .pair-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .pair-row.playing {
+      background: #f2f7f4;
+    }
+
+    .pair-tag {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pair-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pair-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pair-meaning {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .play-cue {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pair-row:hover .play-cue,
+    .pair-row.playing .play-cue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-area {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-plain {
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-plain:hover {
+      background: var(--hover-bg);
+    }
+
+    .quiz-status {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      font-family: var(--font-ko);
+      font-size: 15px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ink);
+      background: var(--hover-bg);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      background: #f2f7f4;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .pair-row {
+        grid-template-columns: 64px 1fr auto;
+        gap: 10px;
+      }
+      .zh-md {
+        font-size: 28px;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* WEB_MOBILE_CSS_START */
+    .web-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .web-top-nav a,
+    .web-bottom-nav a {
+      color: var(--muted, #595959);
+      text-decoration: none;
+    }
+    .web-top-nav a:hover,
+    .web-bottom-nav a:hover {
+      color: var(--accent, #166534);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .web-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line, #e2e2e2);
+      font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev,
+    .web-bottom-nav .nav-next {
+      max-width: 42%;
+    }
+    .web-bottom-nav .nav-next {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 72px !important;
+      }
+      h1 {
+        font-size: 24px !important;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg, #ffffff);
+        gap: 12px 18px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 32px !important;
+      }
+      .toggle-btn,
+      .audio-btn,
+      button {
+        min-height: 36px;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .web-bottom-nav {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+    /* WEB_MOBILE_CSS_END */
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 1. 필수 기초 문형과 생존 회화 — 1-2</div>
+    <h1>是 문장과 지시대명사</h1>
+    <p class="doc-lead">
+      <code>这</code>(이것)와 <code>那</code>(저것)로 일상 사물과 사람을 소개하고, <code>吗</code>·<code>呢</code> 및 의문대명사(<code>什么</code>, <code>谁</code>, <code>哪</code>)로 질문하는 패턴을 익힌다.
+    </p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button id="btn-female" class="toggle-btn active" onclick="setVoice('female')">여성</button>
+        <button id="btn-male" class="toggle-btn" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">재생 속도</span>
+        <button id="btn-speed-1" class="toggle-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button id="btn-speed-slow" class="toggle-btn" onclick="setSpeed(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>这, 那와 是 문장 (사물·사람 소개)</h2>
+      </div>
+      <p>
+        가까운 것은 <code>这 (zhè)</code>, 먼 것은 <code>那 (nà)</code>로 가리킨다. "A는 B이다"는 <code>A 是 B</code>, 부정은 <code>A 不是 B</code>로 말한다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zhe_shouji')">
+          <span class="pair-tag">이것</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这是我的手机。</span><span class="hanja-note">이 저, 옳을 시, 나 아, 과녁 적, 손 수, 틀 기</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zhè shì wǒ de shǒujī.</span>
+              <span class="pair-meaning">이건 제 휴대폰이에요. (<code>手机</code> = 휴대폰)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'na_pengyou')">
+          <span class="pair-tag">저 사람</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">那是我的朋友。</span><span class="hanja-note">어찌 나, 옳을 시, 나 아, 과녁 적, 벗 붕, 벗 우</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Nà shì wǒ de péngyou.</span>
+              <span class="pair-meaning">저 사람은 제 친구예요. (<code>那</code>는 사물·사람 모두 가리킬 수 있음, <code>友</code>는 경성)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'zhe_qr')">
+          <span class="pair-tag">일상 사물</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这是二维码。</span><span class="hanja-note">이 저, 옳을 시, 두 이, 벼리 유, 마노 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zhè shì èrwéimǎ.</span>
+              <span class="pair-meaning">이건 QR코드예요. (2차원 코드라는 뜻의 현대 필수 단어)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'bushi_kafei')">
+          <span class="pair-tag">부정</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这不是咖啡，这是茶。</span><span class="hanja-note">이 저, 아닐 불, 옳을 시, 커피 가, 커피 배 (음차) / 이 저, 옳을 시, 차 차</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Zhè bù shì kāfēi, zhè shì chá.</span><span class="sandhi-note">(不是 실제 발음: bú shì)</span></span>
+              <span class="pair-meaning">이건 커피가 아니라 차예요. (<code>不</code> 뒤에 4성 <code>是</code>가 와서 2성으로 변조)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트: 형용사 앞에는 是를 쓰지 않는다</span>
+        영어의 be동사 습관 때문에 "이건 비싸다"를 <code>这是贵</code>라고 말하기 쉬운데 틀린 문장이다. <code>是</code>는 반드시 <strong>명사(A = B)</strong>를 연결할 때만 쓴다. 형용사 문장은 다음 단원(1-3)에서 <code>很</code>을 쓰는 방식을 배운다.
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>吗, 呢 의문문</h2>
+      </div>
+      <p>
+        평서문 끝에 <code>吗 (ma)</code>만 붙이면 "예/아니오" 질문이 된다. <code>呢 (ne)</code>는 "~는요?"라고 되묻거나, "~는 어디 있어요?"라고 위치를 물을 때 쓴다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zhongguoren_ma')">
+          <span class="pair-tag">吗 질문 1</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">你是中国人吗？</span><span class="hanja-note">너 니, 옳을 시, 가운데 중, 나라 국, 사람 인, 어조사 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Nǐ shì Zhōngguórén ma?</span>
+              <span class="pair-meaning">중국 사람이세요? (어순 변화 없이 끝에 <code>吗</code>만 붙임)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'nide_shouji_ma')">
+          <span class="pair-tag">吗 질문 2</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这是你的手机吗？</span><span class="hanja-note">이 저, 옳을 시, 너 니, 과녁 적, 손 수, 틀 기, 어조사 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zhè shì nǐ de shǒujī ma?</span>
+              <span class="pair-meaning">이거 당신 휴대폰이에요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'nine')">
+          <span class="pair-tag">呢 되묻기</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我是韩国人，你呢？</span><span class="hanja-note">나 아, 옳을 시, 나라 한, 나라 국, 사람 인 / 너 니, 어조사 니</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wǒ shì Hánguórén, nǐ ne?</span>
+              <span class="pair-meaning">저는 한국 사람이에요, 당신은요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'shouji_ne')">
+          <span class="pair-tag">呢 위치</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我的手机呢？</span><span class="hanja-note">나 아, 과녁 적, 손 수, 틀 기, 어조사 니</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wǒ de shǒujī ne?</span>
+              <span class="pair-meaning">내 휴대폰 어디 있지? (<code>명사 + 呢?</code> = ~는 어디 갔어?)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">실생활 참고: 물건이나 사람 찾을 때 제일 짧은 표현</span>
+        "어디 있어요?"를 길게 말하지 않고 그냥 찾고 싶은 대상 뒤에 <code>呢</code>만 붙이면 된다. (예: <code>我朋友呢？</code> 내 친구 어디 갔지?)
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>의문대명사 什么, 谁, 哪</h2>
+      </div>
+      <p>
+        무엇(<code>什么</code>), 누구(<code>谁</code>), 어느(<code>哪</code>)를 써서 구체적인 정보를 묻는다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zhe_shenme')">
+          <span class="pair-tag">무엇</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这是什么？</span><span class="hanja-note">이 저, 옳을 시, 무엇 십, 어찌 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zhè shì shénme?</span>
+              <span class="pair-meaning">이게 뭐예요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'nage_shei')">
+          <span class="pair-tag">누구</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">那个人是谁？</span><span class="hanja-note">어찌 나, 낱 개, 사람 인, 옳을 시, 누구 수</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Nàge rén shì shéi?</span>
+              <span class="pair-meaning">저 사람은 누구예요? (<code>谁</code>는 현대 구어에서 거의 <code>shéi</code>로 발음함)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'naguoren')">
+          <span class="pair-tag">어느 나라</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">你是哪国人？</span><span class="hanja-note">너 니, 옳을 시, 어찌 나, 나라 국, 사람 인</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Nǐ shì nǎ guó rén?</span>
+              <span class="pair-meaning">어느 나라 사람이세요? (<code>那 nà</code>는 '저', <code>哪 nǎ</code>는 '어느' — 성조와 입 구(口) 부수 차이)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'nayige')">
+          <span class="pair-tag">어느 것</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">哪一个是你的？</span><span class="hanja-note">어찌 나, 한 일, 낱 개, 옳을 시, 너 니, 과녁 적</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Nǎ yī ge shì nǐ de?</span><span class="sandhi-note">(一个 실제 발음: yí ge)</span></span>
+              <span class="pair-meaning">어느 게 당신 거예요? (<code>你的</code> = 당신의 것)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트: 의문대명사 문장에는 吗를 붙이지 않는다</span>
+        <code>这是什么？</code>처럼 이미 <code>什么</code>, <code>谁</code>, <code>哪</code>가 들어간 문장 끝에 <code>吗</code>를 또 붙이면 틀린 문장이 된다. 또한 영어처럼 의문사를 맨 앞으로 빼지 않고, 원래 답이 들어갈 자리에 그대로 둔다.
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>실전 짧은 대화 (카페 테이블에서)</h2>
+      </div>
+      <p>
+        카페에서 휴대폰 주인을 확인하고 주문용 QR코드를 묻는 짧은 대화다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">请问，这是你的手机吗？</span><span class="hanja-note">청할 청, 물을 문 / 이 저, 옳을 시, 너 니, 과녁 적, 손 수, 틀 기, 어조사 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Qǐngwèn, zhè shì nǐ de shǒujī ma?</span>
+              <span class="pair-meaning">실례지만, 이거 당신 휴대폰이에요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <span class="pair-tag">B</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">不是，那是我的。</span><span class="hanja-note">아닐 불, 옳을 시 / 어찌 나, 옳을 시, 나 아, 과녁 적</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Bù shì, nà shì wǒ de.</span><span class="sandhi-note">(不是 실제 발음: bú shì)</span></span>
+              <span class="pair-meaning">아니요, 저게 제 거예요.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">不好意思！对了，这是什么？</span><span class="hanja-note">아닐 불, 좋을 호, 뜻 의, 생각 사 / 대답할 대, 마칠 료 / 이 저, 옳을 시, 무엇 십, 어찌 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Bù hǎoyìsi! Duìle, zhè shì shénme?</span>
+              <span class="pair-meaning">죄송해요! 참, 이건 뭐예요? (<code>对了</code> = 아 참, 그러고 보니)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <span class="pair-tag">B</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">这是点单二维码。</span><span class="hanja-note">이 저, 옳을 시, 점 점, 홑 단, 두 이, 벼리 유, 마노 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zhè shì diǎndān èrwéimǎ.</span>
+              <span class="pair-meaning">이건 주문용 QR코드예요. (<code>点单</code> = 주문하다)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_5')">
+          <span class="pair-tag">A</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">谢谢！</span><span class="hanja-note">사례할 사, 사례할 사</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Xièxie!</span>
+              <span class="pair-meaning">감사합니다!</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>지시대명사·의문문 듣기 퀴즈</h2>
+      </div>
+      <p>
+        소리를 듣고 알맞은 뜻을 고른다. <code>这/那</code>와 <code>吗/呢/什么/谁/哪</code>의 소리 차이에 집중해 보자.
+      </p>
+
+      <div class="quiz-area">
+        <div class="quiz-top">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-plain" onclick="playQuizAudio()">문제 소리 듣기</button>
+            <button class="btn-plain" style="border-color: var(--line); font-weight: 400;" onclick="nextQuiz()">다음 문제</button>
+          </div>
+          <span class="quiz-status" id="quiz-score">정답 0 / 0</span>
+        </div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+  
+    <nav class="web-bottom-nav"><a class="nav-prev" href="../phase1/1-1_greetings_intro.html">&larr; 1-1. 자연스러운 인사와 자기소개</a><a href="../index.html">목차</a><a class="nav-next" href="../phase1/1-3_adjectives_negation_ab.html">1-3. 형용사 술어문, 부정, 정반의문문 &rarr;</a></nav>
+  </main>
+
+  <script>
+    let voiceGender = 'female';
+    let playbackSpeed = 1.0;
+    let currentAudio = null;
+
+    function setVoice(gender) {
+      voiceGender = gender;
+      document.getElementById('btn-female').classList.toggle('active', gender === 'female');
+      document.getElementById('btn-male').classList.toggle('active', gender === 'male');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('btn-speed-1').classList.toggle('active', speed === 1.0);
+      document.getElementById('btn-speed-slow').classList.toggle('active', speed === 0.75);
+    }
+
+    function playAudio(el, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      document.querySelectorAll('.playing').forEach(node => node.classList.remove('playing'));
+      if (el) el.classList.add('playing');
+
+      const audio = new Audio(`audio/1-2/${voiceGender}/${key}.mp3`);
+      audio.playbackRate = playbackSpeed;
+      currentAudio = audio;
+      audio.onended = () => { if (el) el.classList.remove('playing'); };
+      audio.onerror = () => { if (el) el.classList.remove('playing'); };
+      audio.play();
+    }
+
+    const quizPool = [
+      { key: 'zhe_shouji', text: '这是我的手机。', pinyin: 'Zhè shì wǒ de shǒujī.', answer: '이건 제 휴대폰이에요.', choices: ['이건 제 휴대폰이에요.', '저 사람은 제 친구예요.', '이건 QR코드예요.', '내 휴대폰 어디 있지?'] },
+      { key: 'na_pengyou', text: '那是我的朋友。', pinyin: 'Nà shì wǒ de péngyou.', answer: '저 사람은 제 친구예요.', choices: ['저 사람은 제 친구예요.', '저 사람은 누구예요?', '이건 제 휴대폰이에요.', '어느 게 당신 거예요?'] },
+      { key: 'zhe_qr', text: '这是二维码。', pinyin: 'Zhè shì èrwéimǎ.', answer: '이건 QR코드예요.', choices: ['이건 QR코드예요.', '이게 뭐예요?', '이건 커피가 아니라 차예요.', '이거 당신 휴대폰이에요?'] },
+      { key: 'bushi_kafei', text: '这不是咖啡，这是茶。', pinyin: 'Zhè bù shì kāfēi, zhè shì chá.', answer: '이건 커피가 아니라 차예요.', choices: ['이건 커피가 아니라 차예요.', '이건 QR코드예요.', '아니요, 저게 제 거예요.', '이건 주문용 QR코드예요.'] },
+      { key: 'zhongguoren_ma', text: '你是中国人吗？', pinyin: 'Nǐ shì Zhōngguórén ma?', answer: '중국 사람이세요?', choices: ['중국 사람이세요?', '어느 나라 사람이세요?', '저는 한국 사람이에요, 당신은요?', '저 사람은 누구예요?'] },
+      { key: 'shouji_ne', text: '我的手机呢？', pinyin: 'Wǒ de shǒujī ne?', answer: '내 휴대폰 어디 있지?', choices: ['내 휴대폰 어디 있지?', '이거 당신 휴대폰이에요?', '이건 제 휴대폰이에요.', '어느 게 당신 거예요?'] },
+      { key: 'zhe_shenme', text: '这是什么？', pinyin: 'Zhè shì shénme?', answer: '이게 뭐예요?', choices: ['이게 뭐예요?', '저 사람은 누구예요?', '어느 게 당신 거예요?', '중국 사람이세요?'] },
+      { key: 'nage_shei', text: '那个人是谁？', pinyin: 'Nàge rén shì shéi?', answer: '저 사람은 누구예요?', choices: ['저 사람은 누구예요?', '저 사람은 제 친구예요.', '어느 나라 사람이세요?', '이게 뭐예요?'] },
+      { key: 'naguoren', text: '你是哪国人？', pinyin: 'Nǐ shì nǎ guó rén?', answer: '어느 나라 사람이세요?', choices: ['어느 나라 사람이세요?', '중국 사람이세요?', '저 사람은 누구예요?', '저는 한국 사람이에요, 당신은요?'] },
+      { key: 'nayige', text: '哪一个是你的？', pinyin: 'Nǎ yī ge shì nǐ de?', answer: '어느 게 당신 거예요?', choices: ['어느 게 당신 거예요?', '이거 당신 휴대폰이에요?', '아니요, 저게 제 거예요.', '내 휴대폰 어디 있지?'] }
+    ];
+
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() {
+      playAudio(null, currentQ.key);
+    }
+
+    function nextQuiz() {
+      pickRandomQuestion();
+      playQuizAudio();
+    }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

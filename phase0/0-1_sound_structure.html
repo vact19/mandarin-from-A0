@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0-1. 중국어 구조 맛보기와 소리 체계</title>
+  <!-- WEB_MOBILE_FONT -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Header */
+    .doc-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* Minimal Control Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      font-size: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .toggle-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      color: #888888;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0 0 20px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .em-red {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .em-ul {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+    }
+
+    /* Chinese Typography */
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .zh-lg {
+      font-size: 44px;
+    }
+
+    .zh-md {
+      font-size: 32px;
+    }
+
+    .pinyin {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    /* Clickable Audio Rows */
+    .example-list {
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .audio-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .audio-row.playing {
+      background: #f2f7f4;
+    }
+
+    .audio-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .audio-meaning {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .play-cue {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .audio-row:hover .play-cue,
+    .audio-row.playing .play-cue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Pinyin Anatomy */
+    .anatomy {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .anatomy-parts {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .part-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .part-symbol {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .part-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tone Rows */
+    .tone-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .tone-row {
+      display: grid;
+      grid-template-columns: 76px 76px 1fr 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tone-label {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .tone-pitch {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .tone-svg {
+      width: 64px;
+      height: 36px;
+    }
+
+    .tone-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    .tone-cell:hover {
+      background: var(--hover-bg);
+    }
+
+    .tone-cell.playing {
+      background: #f2f7f4;
+    }
+
+    .tone-cell-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tone-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hanja-note {
+      font-size: 11px;
+      color: #767676;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .zh-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* Quiz */
+    .quiz-area {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-plain {
+      background: none;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 8px 16px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-plain:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .quiz-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: none;
+      border: 1px solid var(--line);
+      padding: 10px 18px;
+      font-family: var(--font-ko);
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ink);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-size: 15px;
+    }
+
+    .quiz-status {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .tone-row {
+        grid-template-columns: 64px 60px 1fr;
+      }
+      .tone-row > .tone-cell:last-child {
+        grid-column: 3;
+      }
+      .zh-lg {
+        font-size: 36px;
+      }
+    }
+  
+    /* WEB_MOBILE_CSS_START */
+    .web-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .web-top-nav a,
+    .web-bottom-nav a {
+      color: var(--muted, #595959);
+      text-decoration: none;
+    }
+    .web-top-nav a:hover,
+    .web-bottom-nav a:hover {
+      color: var(--accent, #166534);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .web-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line, #e2e2e2);
+      font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev,
+    .web-bottom-nav .nav-next {
+      max-width: 42%;
+    }
+    .web-bottom-nav .nav-next {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 72px !important;
+      }
+      h1 {
+        font-size: 24px !important;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg, #ffffff);
+        gap: 12px 18px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 32px !important;
+      }
+      .toggle-btn,
+      .audio-btn,
+      button {
+        min-height: 36px;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .web-bottom-nav {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+    /* WEB_MOBILE_CSS_END */
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <header>
+      <div class="doc-meta">발음 기초 0-1</div>
+      <h1>중국어 구조 맛보기와 소리 체계</h1>
+      <p class="doc-lead">
+        항목을 클릭하면 원어민 발음이 재생된다. 상단에서 여성/남성 목소리와 재생 속도를 전환할 수 있다.
+      </p>
+    </header>
+
+    <div class="controls" aria-label="음성 설정">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button class="toggle-btn active" id="btn-female" onclick="setVoice('female')">여성 (Xiaoxiao)</button>
+        <span style="color: var(--line);">/</span>
+        <button class="toggle-btn" id="btn-male" onclick="setVoice('male')">남성 (Yunyang)</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">속도</span>
+        <button class="toggle-btn active" id="btn-speed-1" onclick="setSpeed(1.0)">1.0x</button>
+        <span style="color: var(--line);">/</span>
+        <button class="toggle-btn" id="btn-speed-slow" onclick="setSpeed(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>한국어와 중국어의 핵심 차이점</h2>
+      </div>
+      <ul>
+        <li><strong>기본 어순이 영어와 같은 SVO</strong>(주어 + 동사 + 목적어)이다. "나는 마신다 커피를" 순서로 말한다.</li>
+        <li><strong>은/는/이/가/을/를 같은 조사가 없다.</strong> 단어의 위치(어순)가 곧 문법 역할을 결정한다.</li>
+        <li><strong>성조(소리의 높낮이)가 뜻을 가른다.</strong> 같은 음절이라도 높낮이가 다르면 완전히 다른 단어가 된다.</li>
+      </ul>
+
+      <div class="example-list">
+        <div class="audio-row" onclick="playAudio(this, 'wo_he_kafei', '我喝咖啡')">
+          <div class="audio-main">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我喝咖啡</span>
+              <span class="hanja-note">나 아, 마실 갈, 커피 가, 커피 배(음차)</span>
+            </span>
+            <span class="pinyin">wǒ hē kāfēi</span>
+            <span class="audio-meaning">나는 커피를 마셔요 (나 + 마시다 + 커피)</span>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+        <div class="audio-row" onclick="playAudio(this, 'wo_kan_shipin', '我看视频')">
+          <div class="audio-main">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我看视频</span>
+              <span class="hanja-note">나 아, 볼 간, 볼 시, 자주 빈</span>
+            </span>
+            <span class="pinyin">wǒ kàn shìpín</span>
+            <span class="audio-meaning">나는 영상을 봐요 (나 + 보다 + 영상)</span>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>한어병음(Pinyin)의 구조</h2>
+      </div>
+      <p>
+        한자에는 발음이 적혀 있지 않기 때문에, 알파벳으로 소리를 표기한 것이 <span class="em-ul">한어병음(Pinyin)</span>이다.
+        모든 중국어 한 글자(1음절)는 <strong>성모(자음) + 운모(모음) + 성조</strong>의 조합으로 이루어진다.
+      </p>
+
+      <div class="anatomy">
+        <div class="audio-row" style="border:none; padding: 6px 10px;" onclick="playAudio(this, 'ma1', '妈')">
+          <span class="zh zh-lg" lang="zh-CN">妈</span>
+          <span class="pinyin" style="font-size: 22px; margin-left: 10px;">mā</span>
+        </div>
+        <div class="anatomy-parts">
+          <div class="part-item">
+            <span class="part-symbol">m</span>
+            <span class="part-desc">성모 (첫소리 자음)</span>
+          </div>
+          <div class="part-item">
+            <span class="part-symbol">a</span>
+            <span class="part-desc">운모 (나머지 모음)</span>
+          </div>
+          <div class="part-item">
+            <span class="part-symbol em-red">ˉ</span>
+            <span class="part-desc">성조 (1성, 높고 평평하게)</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; color: var(--muted);">
+        주의: 병음은 알파벳을 빌려 썼을 뿐 영어 발음 규칙과 다르다. 앞으로 글자를 보고 추측하지 말고 반드시 소리를 먼저 들으며 익힌다.
+      </p>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>4개 성조와 경성</h2>
+      </div>
+      <p>
+        오른쪽의 대표 음절(<code>ma</code>)과 실생활 단어를 번갈아 클릭하며 높낮이 차이를 귀로 구분해 본다.
+      </p>
+
+      <div class="tone-list">
+        <!-- 1st tone -->
+        <div class="tone-row">
+          <div class="tone-label">1성<span class="tone-pitch">높게 쭉 (55)</span></div>
+          <svg class="tone-svg" viewBox="0 0 64 36" aria-hidden="true">
+            <line x1="6" y1="8" x2="58" y2="8" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="tone-cell" onclick="playAudio(this, 'ma1', '妈')">
+            <span class="zh-stack">
+              <span class="zh zh-lg" lang="zh-CN">妈</span>
+              <span class="hanja-note">어미 마</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">mā</span>
+              <span class="tone-desc">엄마</span>
+            </div>
+          </div>
+          <div class="tone-cell" onclick="playAudio(this, 'kafei', '咖啡')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">咖啡</span>
+              <span class="hanja-note">커피 가, 커피 배(음차)</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">kāfēi</span>
+              <span class="tone-desc">커피 (1성+1성)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2nd tone -->
+        <div class="tone-row">
+          <div class="tone-label">2성<span class="tone-pitch">올리기 (35)</span></div>
+          <svg class="tone-svg" viewBox="0 0 64 36" aria-hidden="true">
+            <line x1="8" y1="24" x2="56" y2="8" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="tone-cell" onclick="playAudio(this, 'ma2', '麻')">
+            <span class="zh-stack">
+              <span class="zh zh-lg" lang="zh-CN">麻</span>
+              <span class="hanja-note">삼 마</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">má</span>
+              <span class="tone-desc">마(삼), 얼얼하다</span>
+            </div>
+          </div>
+          <div class="tone-cell" onclick="playAudio(this, 'cha', '茶')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">茶</span>
+              <span class="hanja-note">차 다</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">chá</span>
+              <span class="tone-desc">차 (마시는 차)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3rd tone -->
+        <div class="tone-row">
+          <div class="tone-label">3성<span class="tone-pitch">낮게 (214)</span></div>
+          <svg class="tone-svg" viewBox="0 0 64 36" aria-hidden="true">
+            <polyline points="8,22 28,31 56,14" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="tone-cell" onclick="playAudio(this, 'ma3', '马')">
+            <span class="zh-stack">
+              <span class="zh zh-lg" lang="zh-CN">马</span>
+              <span class="hanja-note">말 마</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">mǎ</span>
+              <span class="tone-desc">말 (동물)</span>
+            </div>
+          </div>
+          <div class="tone-cell" onclick="playAudio(this, 'shui', '水')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">水</span>
+              <span class="hanja-note">물 수</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">shuǐ</span>
+              <span class="tone-desc">물</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4th tone -->
+        <div class="tone-row">
+          <div class="tone-label">4성<span class="tone-pitch">내리꽂기 (51)</span></div>
+          <svg class="tone-svg" viewBox="0 0 64 36" aria-hidden="true">
+            <line x1="8" y1="8" x2="56" y2="30" stroke="#166534" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div class="tone-cell" onclick="playAudio(this, 'ma4', '骂')">
+            <span class="zh-stack">
+              <span class="zh zh-lg" lang="zh-CN">骂</span>
+              <span class="hanja-note">꾸짖을 매</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">mà</span>
+              <span class="tone-desc">욕하다, 혼내다</span>
+            </div>
+          </div>
+          <div class="tone-cell" onclick="playAudio(this, 'kuai', '快')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">快</span>
+              <span class="hanja-note">빠를 쾌</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">kuài</span>
+              <span class="tone-desc">빠르다</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neutral tone -->
+        <div class="tone-row">
+          <div class="tone-label">경성<span class="tone-pitch">짧고 가볍게</span></div>
+          <svg class="tone-svg" viewBox="0 0 64 36" aria-hidden="true">
+            <circle cx="32" cy="18" r="3.5" fill="#111111"/>
+          </svg>
+          <div class="tone-cell" onclick="playAudio(this, 'mama', '妈妈')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">妈妈</span>
+              <span class="hanja-note">어미 마</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">māma</span>
+              <span class="tone-desc">엄마 (1성+경성)</span>
+            </div>
+          </div>
+          <div class="tone-cell" onclick="playAudio(this, 'xiexie', '谢谢')">
+            <span class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">谢谢</span>
+              <span class="hanja-note">사례할 사</span>
+            </span>
+            <div class="tone-cell-meta">
+              <span class="pinyin">xièxie</span>
+              <span class="tone-desc">고마워요 (4성+경성)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>성조 구별 퀴즈</h2>
+      </div>
+      <p>
+        한자를 보지 않고 소리만 듣고 1~4성 중 몇 성인지 맞힌다.
+      </p>
+
+      <div class="quiz-area">
+        <div class="quiz-top">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-plain" onclick="playQuizAudio()">문제 소리 듣기</button>
+            <button class="btn-plain" style="border-color: var(--line); font-weight: 400;" onclick="nextQuiz()">다음 문제</button>
+          </div>
+          <span class="quiz-status" id="quiz-score">정답 0 / 0</span>
+        </div>
+
+        <div class="quiz-options" id="quiz-options">
+          <button class="quiz-opt" onclick="checkAnswer(1, this)">1성 (높게 쭉)</button>
+          <button class="quiz-opt" onclick="checkAnswer(2, this)">2성 (올리기)</button>
+          <button class="quiz-opt" onclick="checkAnswer(3, this)">3성 (낮게)</button>
+          <button class="quiz-opt" onclick="checkAnswer(4, this)">4성 (내리꽂기)</button>
+        </div>
+
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+  
+    <nav class="web-bottom-nav"><span class="nav-prev"></span><a href="../index.html">목차</a><a class="nav-next" href="../phase0/0-2_tone_pairs.html">0-2. 성조 조합 훈련 (Tone Pairs) &rarr;</a></nav>
+  </main>
+
+  <script>
+    let voiceGender = 'female';
+    let playbackSpeed = 1.0;
+    let currentAudio = null;
+
+    function setVoice(gender) {
+      voiceGender = gender;
+      document.getElementById('btn-female').classList.toggle('active', gender === 'female');
+      document.getElementById('btn-male').classList.toggle('active', gender === 'male');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('btn-speed-1').classList.toggle('active', speed === 1.0);
+      document.getElementById('btn-speed-slow').classList.toggle('active', speed === 0.75);
+    }
+
+    function playAudio(el, key, text) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      document.querySelectorAll('.playing').forEach(node => node.classList.remove('playing'));
+      if (el) el.classList.add('playing');
+
+      const audio = new Audio(`audio/0-1/${voiceGender}/${key}.mp3`);
+      audio.playbackRate = playbackSpeed;
+      currentAudio = audio;
+      audio.onended = () => { if (el) el.classList.remove('playing'); };
+      audio.onerror = () => { if (el) el.classList.remove('playing'); };
+      audio.play();
+    }
+
+    // Quiz Logic
+    const quizPool = [
+      { key: 'ma1', text: '妈', pinyin: 'mā', meaning: '엄마', tone: 1 },
+      { key: 'ma2', text: '麻', pinyin: 'má', meaning: '마(삼)', tone: 2 },
+      { key: 'ma3', text: '马', pinyin: 'mǎ', meaning: '말', tone: 3 },
+      { key: 'ma4', text: '骂', pinyin: 'mà', meaning: '혼내다', tone: 4 },
+      { key: 'cha', text: '茶', pinyin: 'chá', meaning: '차', tone: 2 },
+      { key: 'shui', text: '水', pinyin: 'shuǐ', meaning: '물', tone: 3 },
+      { key: 'kuai', text: '快', pinyin: 'kuài', meaning: '빠르다', tone: 4 },
+    ];
+
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+      document.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() {
+      playAudio(null, currentQ.key, currentQ.text);
+    }
+
+    function nextQuiz() {
+      pickRandomQuestion();
+      playQuizAudio();
+    }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.tone) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.meaning}, ${currentQ.tone}성)`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-red">오답</span> — 정답은 <strong>${currentQ.tone}성</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.meaning})`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

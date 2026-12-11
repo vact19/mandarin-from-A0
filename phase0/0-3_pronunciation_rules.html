@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0-3. 한국인이 헷갈리는 핵심 발음과 병음 표기 규칙</title>
+  <!-- WEB_MOBILE_FONT -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .doc-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      font-size: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .toggle-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      color: #888888;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .em-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .em-ul {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+    }
+
+    .note-box {
+      border-left: 3px solid var(--accent);
+      padding: 10px 16px;
+      margin: 20px 0;
+      background: #fafafa;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .note-box-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Chinese Typography */
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .zh-md {
+      font-size: 34px;
+    }
+
+    .zh-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 88px;
+    }
+
+    .hanja-note {
+      font-size: 11px;
+      color: #767676;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pinyin {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .sandhi-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--danger);
+      margin-left: 6px;
+    }
+
+    /* Rows */
+    .pair-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .pair-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .pair-row.playing {
+      background: #f2f7f4;
+    }
+
+    .pair-tag {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pair-content {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .pair-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pair-meaning {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .play-cue {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pair-row:hover .play-cue,
+    .pair-row.playing .play-cue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Compare Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 24px;
+    }
+
+    .compare-card {
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .compare-card:hover {
+      background: var(--hover-bg);
+      border-color: var(--ink);
+    }
+
+    .compare-card.playing {
+      background: #f2f7f4;
+      border-color: var(--accent);
+    }
+
+    .compare-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Quiz */
+    .quiz-area {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-plain {
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-plain:hover {
+      background: var(--hover-bg);
+    }
+
+    .quiz-status {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ink);
+      background: var(--hover-bg);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      background: #f2f7f4;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .pair-row {
+        grid-template-columns: 74px 1fr auto;
+        gap: 10px;
+      }
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* WEB_MOBILE_CSS_START */
+    .web-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .web-top-nav a,
+    .web-bottom-nav a {
+      color: var(--muted, #595959);
+      text-decoration: none;
+    }
+    .web-top-nav a:hover,
+    .web-bottom-nav a:hover {
+      color: var(--accent, #166534);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .web-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line, #e2e2e2);
+      font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev,
+    .web-bottom-nav .nav-next {
+      max-width: 42%;
+    }
+    .web-bottom-nav .nav-next {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 72px !important;
+      }
+      h1 {
+        font-size: 24px !important;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg, #ffffff);
+        gap: 12px 18px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 32px !important;
+      }
+      .toggle-btn,
+      .audio-btn,
+      button {
+        min-height: 36px;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .web-bottom-nav {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+    /* WEB_MOBILE_CSS_END */
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 0. 발음과 성조 기초 — 0-3</div>
+    <h1>한국인이 헷갈리는 핵심 발음과 병음 표기 규칙</h1>
+    <p class="doc-lead">
+      중국어에서 가장 많이 헷갈리는 자음 3그룹, 한국어에 없는 모음 3개, 그리고 철자와 실제 소리가 다른 병음 규칙을 듣기로 정리한다.
+    </p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button id="btn-female" class="toggle-btn active" onclick="setVoice('female')">여성</button>
+        <button id="btn-male" class="toggle-btn" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">재생 속도</span>
+        <button id="btn-speed-1" class="toggle-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button id="btn-speed-slow" class="toggle-btn" onclick="setSpeed(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>혀 위치 3대장: zh/ch/sh/r vs j/q/x vs z/c/s</h2>
+      </div>
+      <p>
+        한국어에는 없는 세 그룹의 자음이 비슷하게 들려서 초반에 가장 많이 헷갈린다.
+        한글로 적어서 외우면 절대 구분되지 않으므로, <span class="em-ul">혀끝이 입안 어디에 위치하는지</span>로만 구분한다.
+      </p>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        병음의 <code>r</code>은 영어 <code>r</code>처럼 입술을 둥글게 말지 않는다. <code>sh</code>와 같은 위치로 혀끝을 살짝 들어 올린 상태에서 목을 울려(유성음) 내는 소리다.
+      </div>
+
+      <h3>1) 설첨후음 (권설음): zh, ch, sh, r</h3>
+      <p>
+        혀를 목구멍 안쪽으로 둥글게 마는 게 아니라, 평설음 위치에서 혀끝만 뒤로 1cm 빼서 입천장 앞쪽(단단한 부분)을 향해 살짝 들어 올려 내는 묵직한 소리다. <code>ch</code>는 <code>zh</code>에서 숨을 강하게 터뜨린다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zhidao')">
+          <span class="pair-tag">zh</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">知道</span><span class="hanja-note">알 지, 길 도</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">zhīdào</span>
+              <span class="pair-meaning">알다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'chifan')">
+          <span class="pair-tag">ch</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">吃饭</span><span class="hanja-note">먹을 끽, 밥 반</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">chīfàn</span>
+              <span class="pair-meaning">밥을 먹다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'shouji')">
+          <span class="pair-tag">sh</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">手机</span><span class="hanja-note">손 수, 틀 기</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">shǒujī</span>
+              <span class="pair-meaning">휴대폰</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'renshi')">
+          <span class="pair-tag">r</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">认识</span><span class="hanja-note">알 인, 알 식</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">rènshi</span>
+              <span class="pair-meaning">알게 되다, (사람을) 알다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <h3>2) 설면음: j, q, x</h3>
+      <p>
+        혀끝을 아랫니 뒤에 붙이고, 혀의 앞쪽 넓은 면을 입천장에 대며 입꼬리를 옆으로 살짝 당겨 내는 맑고 가벼운 소리다. <code>q</code>는 <code>j</code>에서 숨을 강하게 터뜨린다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'jintian')">
+          <span class="pair-tag">j</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">今天</span><span class="hanja-note">이제 금, 하늘 천</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">jīntiān</span>
+              <span class="pair-meaning">오늘</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'qingwen')">
+          <span class="pair-tag">q</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">请问</span><span class="hanja-note">청할 청, 물을 문</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">qǐngwèn</span>
+              <span class="pair-meaning">실례지만, 여쭤볼게요</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'xiexie')">
+          <span class="pair-tag">x</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">谢谢</span><span class="hanja-note">사례할 사, 사례할 사</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">xièxie</span>
+              <span class="pair-meaning">고마워요</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <h3>3) 설첨전음 (평설음): z, c, s</h3>
+      <p>
+        혀를 말지 않고 평평하게 편 상태에서, 혀끝을 윗니 바로 뒤 잇몸에 대고 날카롭게 마찰시켜 내는 소리다. <code>c</code>는 <code>z</code>에서 숨을 강하게 터뜨린다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'zaijian')">
+          <span class="pair-tag">z</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">再见</span><span class="hanja-note">두 재, 볼 견</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">zàijiàn</span>
+              <span class="pair-meaning">안녕히 계세요, 또 봐요</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'caidan')">
+          <span class="pair-tag">c</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">菜单</span><span class="hanja-note">나물 채, 홑 단</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">càidān</span>
+              <span class="pair-meaning">메뉴판</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'saoma')">
+          <span class="pair-tag">s</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">扫码</span><span class="hanja-note">쓸 소, 마노 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">sǎomǎ</span>
+              <span class="pair-meaning">QR코드를 스캔하다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <h3>4) 번갈아 듣고 귀로 구분하기</h3>
+      <p>왼쪽(권설음)과 오른쪽(평설음 또는 설면음)을 번갈아 누르며 소리의 묵직함과 날카로움 차이를 확인한다.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card" onclick="playAudio(this, 'zhidao')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">知道</span><span class="hanja-note">알 지, 길 도</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">zhīdào</span>
+              <span class="pair-meaning">알다 (혀끝 들기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+        <div class="compare-card" onclick="playAudio(this, 'ziji')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">自己</span><span class="hanja-note">스스로 자, 몸 기</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">zìjǐ</span>
+              <span class="pair-meaning">자기 자신 (혀 펴기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="compare-card" onclick="playAudio(this, 'cha')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">茶</span><span class="hanja-note">차 차</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">chá</span>
+              <span class="pair-meaning">차 (혀끝 들기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+        <div class="compare-card" onclick="playAudio(this, 'ca')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">擦</span><span class="hanja-note">문지를 찰</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">cā</span>
+              <span class="pair-meaning">닦다 (혀 펴기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="compare-card" onclick="playAudio(this, 'shi10')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">十</span><span class="hanja-note">열 십</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">shí</span>
+              <span class="pair-meaning">10 (혀끝 들기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+        <div class="compare-card" onclick="playAudio(this, 'si4')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">四</span><span class="hanja-note">넉 사</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">sì</span>
+              <span class="pair-meaning">4 (혀 펴기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="compare-card" onclick="playAudio(this, 'chu')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">出</span><span class="hanja-note">나갈 출</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">chū</span>
+              <span class="pair-meaning">나가다 (혀끝 들기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+        <div class="compare-card" onclick="playAudio(this, 'qu')">
+          <div class="compare-left">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">去</span><span class="hanja-note">갈 거</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">qù</span>
+              <span class="pair-meaning">가다 (입꼬리+원순)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">실생활 참고: 남방과 대만의 권설음</span>
+        표준 보통화는 권설음(<code>zh, ch, sh</code>)과 평설음(<code>z, c, s</code>)을 엄격히 구분하지만, 대만이나 중국 남방 지역 화자는 일상에서 권설음을 거의 말지 않고 평설음에 가깝게 발음하는 경우가 많다. 대만 유튜브에서 <code>shì</code>가 <code>sì</code>처럼 들려도 문맥으로 자연스럽게 이해하면 된다.
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>한국어에 없는 핵심 모음: ü, e, o</h2>
+      </div>
+      <p>
+        알파벳만 보고 영어식이나 한국어식으로 추측하면 가장 어색해지는 모음 3가지다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'lvcha')">
+          <span class="pair-tag">ü</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">绿茶</span><span class="hanja-note">초록 록, 차 차</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">lǜchá</span>
+              <span class="pair-meaning">녹차 — 입술을 둥글게 오므린 채 움직이지 말고 혀만 앞으로 밀어 소리 냄</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'lu')">
+          <span class="pair-tag">u (비교)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">路</span><span class="hanja-note">길 로</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">lù</span>
+              <span class="pair-meaning">길 — 위의 <code>lǜ</code>와 비교. 혀가 뒤쪽에 머무는 일반 원순 모음</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'yu')">
+          <span class="pair-tag">yu (=yü)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">鱼</span><span class="hanja-note">물고기 어</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">yú</span>
+              <span class="pair-meaning">생선, 물고기 — <code>ü</code> 단독 음절은 앞에 <code>y</code>를 붙이고 두 점을 생략함</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'he')">
+          <span class="pair-tag">e</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">喝</span><span class="hanja-note">마실 갈</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">hē</span>
+              <span class="pair-meaning">마시다 — 입을 옆으로 살짝 벌리고 목 안쪽에서 힘을 빼고 내는 소리</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'kele')">
+          <span class="pair-tag">e</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">可乐</span><span class="hanja-note">옳을 가, 즐길 락</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">kělè</span>
+              <span class="pair-meaning">콜라 (외래어 음차) — 두 글자 모두 <code>e</code> 모음의 감각을 익히기 좋음</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'zhibo')">
+          <span class="pair-tag">o</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">直播</span><span class="hanja-note">곧을 직, 뿌릴 파</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">zhíbō</span>
+              <span class="pair-meaning">라이브 방송 — <code>b, p, m, f</code> 뒤의 <code>o</code>는 입술을 둥글게 모았다가 살짝 열며 발음</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'bucuo')">
+          <span class="pair-tag">uo</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">不错</span><span class="hanja-note">아닐 부, 어긋날 착</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">bùcuò</span><span class="sandhi-note">(실제 발음: búcuò)</span></span>
+              <span class="pair-meaning">괜찮다, 꽤 좋다 (<code>不</code> 뒤에 4성이 와서 2성으로 변조)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        병음의 <code>e</code>를 영어 알파벳 <code>e</code>처럼 입을 작게 벌려 내면 원어민이 전혀 다른 소리로 듣는다. 입술을 둥글게 하지 말고 옆으로 살짝 당긴 채 목 안쪽에서 낮게 낸다.
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>한어병음 표기 규칙 (철자와 실제 소리 차이)</h2>
+      </div>
+      <p>
+        한어병음은 글자 수를 줄이기 위해 몇 가지 모음을 생략해서 적는다. 눈으로 보이는 철자 그대로 읽으면 틀리는 3가지 규칙만 확실히 기억한다.
+      </p>
+
+      <h3>1) j, q, x, y 뒤에서 ü의 두 점 생략</h3>
+      <p>
+        <code>j, q, x, y</code>는 일반 <code>u</code>와 아예 결합하지 않는다. 따라서 <code>ju, qu, xu, yu</code>로 적혀 있어도 <span class="em-ul">전부 <code>ü</code>로 발음</span>한다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'qu')">
+          <span class="pair-tag">qu = qü</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">去</span><span class="hanja-note">갈 거</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">qù</span><span class="sandhi-note">(실제 소리: qǜ)</span></span>
+              <span class="pair-meaning">가다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'juede')">
+          <span class="pair-tag">jue = jüe</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">觉得</span><span class="hanja-note">깨달을 각, 얻을 득</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">juéde</span><span class="sandhi-note">(실제 소리: jüéde)</span></span>
+              <span class="pair-meaning">~라고 느끼다, 생각하다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'xuexi')">
+          <span class="pair-tag">xue = xüe</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">学习</span><span class="hanja-note">배울 학, 익힐 습</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">xuéxí</span><span class="sandhi-note">(실제 소리: xüéxí)</span></span>
+              <span class="pair-meaning">공부하다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'yinyue')">
+          <span class="pair-tag">yue = yüe</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">音乐</span><span class="hanja-note">소리 음, 풍류 악</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">yīnyuè</span><span class="sandhi-note">(실제 소리: yīnyüè)</span></span>
+              <span class="pair-meaning">음악</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <h3>2) 가운데 모음이 숨어 있는 축약: iou -> iu, uei -> ui, uen -> un</h3>
+      <p>
+        앞에 성모(자음)가 붙으면 가운데 모음(<code>o</code>, <code>e</code>)을 표기에서 뺀다. 하지만 발음할 때는 가운데 모음이 약하게 살아 있다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'liu')">
+          <span class="pair-tag">iou -> iu</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">六</span><span class="hanja-note">여섯 륙</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">liù</span><span class="sandhi-note">(원래 구조: liòu)</span></span>
+              <span class="pair-meaning">6</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dui')">
+          <span class="pair-tag">uei -> ui</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">对</span><span class="hanja-note">대할 대</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">duì</span><span class="sandhi-note">(원래 구조: duèi)</span></span>
+              <span class="pair-meaning">맞다, 옳다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'shui')">
+          <span class="pair-tag">uei -> ui</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">水</span><span class="hanja-note">물 수</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">shuǐ</span><span class="sandhi-note">(원래 구조: shuěi)</span></span>
+              <span class="pair-meaning">물</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'zhunbei')">
+          <span class="pair-tag">uen -> un</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">准备</span><span class="hanja-note">준할 준, 갖출 비</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">zhǔnbèi</span><span class="sandhi-note">(원래 구조: zhuěnbèi)</span></span>
+              <span class="pair-meaning">준비하다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <h3>3) z, c, s, zh, ch, sh, r 뒤의 i</h3>
+      <p>
+        이 7개 자음 뒤에 오는 <code>i</code>는 입꼬리를 당겨 내는 일반 모음 <code>i</code>가 아니다. 앞 자음의 혀 위치를 그대로 유지한 채 성대만 울려 길게 빼는 소리다.
+      </p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'shi')">
+          <span class="pair-tag">sh + i</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">是</span><span class="hanja-note">옳을 시</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">shì</span>
+              <span class="pair-meaning">~이다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'chi')">
+          <span class="pair-tag">ch + i</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">吃</span><span class="hanja-note">먹을 끽</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">chī</span>
+              <span class="pair-meaning">먹다</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'si4')">
+          <span class="pair-tag">s + i</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">四</span><span class="hanja-note">넉 사</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">sì</span>
+              <span class="pair-meaning">4</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>헷갈리는 발음 듣기 퀴즈</h2>
+      </div>
+      <p>
+        소리를 듣고 알맞은 병음을 고른다. 혀를 말았는지(<code>zh/ch/sh</code>), 폈는지(<code>z/c/s</code>), 원순 모음(<code>ü</code>)인지 귀로 구분해 본다.
+      </p>
+
+      <div class="quiz-area">
+        <div class="quiz-top">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-plain" onclick="playQuizAudio()">문제 소리 듣기</button>
+            <button class="btn-plain" style="border-color: var(--line); font-weight: 400;" onclick="nextQuiz()">다음 문제</button>
+          </div>
+          <span class="quiz-status" id="quiz-score">정답 0 / 0</span>
+        </div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+  
+    <nav class="web-bottom-nav"><a class="nav-prev" href="../phase0/0-2_tone_pairs.html">&larr; 0-2. 성조 조합 훈련 (Tone Pairs)</a><a href="../index.html">목차</a><a class="nav-next" href="../phase0/0-4_numbers_time.html">0-4. 숫자, 날짜, 시간 &rarr;</a></nav>
+  </main>
+
+  <script>
+    let voiceGender = 'female';
+    let playbackSpeed = 1.0;
+    let currentAudio = null;
+
+    function setVoice(gender) {
+      voiceGender = gender;
+      document.getElementById('btn-female').classList.toggle('active', gender === 'female');
+      document.getElementById('btn-male').classList.toggle('active', gender === 'male');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('btn-speed-1').classList.toggle('active', speed === 1.0);
+      document.getElementById('btn-speed-slow').classList.toggle('active', speed === 0.75);
+    }
+
+    function playAudio(el, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      document.querySelectorAll('.playing').forEach(node => node.classList.remove('playing'));
+      if (el) el.classList.add('playing');
+
+      const audio = new Audio(`audio/0-3/${voiceGender}/${key}.mp3`);
+      audio.playbackRate = playbackSpeed;
+      currentAudio = audio;
+      audio.onended = () => { if (el) el.classList.remove('playing'); };
+      audio.onerror = () => { if (el) el.classList.remove('playing'); };
+      audio.play();
+    }
+
+    const quizPool = [
+      { key: 'shi10', text: '十', answer: 'shí', meaning: '10', choices: ['shí', 'sì', 'xí', 'zhí'] },
+      { key: 'si4', text: '四', answer: 'sì', meaning: '4', choices: ['sì', 'shì', 'xì', 'zì'] },
+      { key: 'cha', text: '茶', answer: 'chá', meaning: '차', choices: ['chá', 'cā', 'jiā', 'zhā'] },
+      { key: 'ca', text: '擦', answer: 'cā', meaning: '닦다', choices: ['cā', 'chā', 'sā', 'zā'] },
+      { key: 'chu', text: '出', answer: 'chū', meaning: '나가다', choices: ['chū', 'qù', 'cū', 'zhū'] },
+      { key: 'qu', text: '去', answer: 'qù', meaning: '가다', choices: ['qù', 'chū', 'jù', 'xù'] },
+      { key: 'lvcha', text: '绿茶', answer: 'lǜchá', meaning: '녹차', choices: ['lǜchá', 'lùchá', 'lǜcā', 'lùcā'] },
+      { key: 'lu', text: '路', answer: 'lù', meaning: '길', choices: ['lù', 'lǜ', 'rù', 'liù'] },
+      { key: 'he', text: '喝', answer: 'hē', meaning: '마시다', choices: ['hē', 'hō', 'kē', 'gē'] },
+      { key: 'liu', text: '六', answer: 'liù', meaning: '6', choices: ['liù', 'lù', 'lǜ', 'luò'] },
+      { key: 'dui', text: '对', answer: 'duì', meaning: '맞다', choices: ['duì', 'dùi', 'dēi', 'guì'] },
+      { key: 'zhidao', text: '知道', answer: 'zhīdào', meaning: '알다', choices: ['zhīdào', 'zìdào', 'jīdào', 'chīdào'] }
+    ];
+
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() {
+      playAudio(null, currentQ.key);
+    }
+
+    function nextQuiz() {
+      pickRandomQuestion();
+      playQuizAudio();
+    }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.answer}</span> (${currentQ.meaning})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <span class="pinyin">${currentQ.answer}</span>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> (${currentQ.meaning})`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

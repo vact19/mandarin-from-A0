@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1-6. 카페, 식당 주문 및 계산</title>
+  <!-- WEB_MOBILE_FONT -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ko);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .doc-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .doc-lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+      font-size: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .toggle-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      color: #888888;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    .em-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .note-box {
+      border-left: 3px solid var(--accent);
+      padding: 10px 16px;
+      margin: 20px 0;
+      background: #fafafa;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .note-box-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Chinese Typography */
+    .zh {
+      font-family: var(--font-zh);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .zh-md {
+      font-size: 32px;
+    }
+
+    .zh-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 140px;
+    }
+
+    .hanja-note {
+      font-size: 11px;
+      color: #767676;
+      line-height: 1.3;
+    }
+
+    .pinyin {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .sandhi-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--danger);
+      margin-left: 6px;
+    }
+
+    /* Rows */
+    .pair-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .pair-row:hover {
+      background: var(--hover-bg);
+    }
+
+    .pair-row.playing {
+      background: #f2f7f4;
+    }
+
+    .pair-tag {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pair-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pair-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pair-meaning {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .play-cue {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pair-row:hover .play-cue,
+    .pair-row.playing .play-cue {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Quiz */
+    .quiz-area {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-plain {
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-family: var(--font-ko);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-plain:hover {
+      background: var(--hover-bg);
+    }
+
+    .quiz-status {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      font-family: var(--font-ko);
+      font-size: 15px;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ink);
+      background: var(--hover-bg);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      background: #f2f7f4;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .quiz-feedback {
+      min-height: 28px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .pair-row {
+        grid-template-columns: 64px 1fr auto;
+        gap: 10px;
+      }
+      .zh-md {
+        font-size: 28px;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* WEB_MOBILE_CSS_START */
+    .web-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .web-top-nav a,
+    .web-bottom-nav a {
+      color: var(--muted, #595959);
+      text-decoration: none;
+    }
+    .web-top-nav a:hover,
+    .web-bottom-nav a:hover {
+      color: var(--accent, #166534);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .web-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line, #e2e2e2);
+      font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev,
+    .web-bottom-nav .nav-next {
+      max-width: 42%;
+    }
+    .web-bottom-nav .nav-next {
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 72px !important;
+      }
+      h1 {
+        font-size: 24px !important;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg, #ffffff);
+        gap: 12px 18px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 32px !important;
+      }
+      .toggle-btn,
+      .audio-btn,
+      button {
+        min-height: 36px;
+      }
+      table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .web-bottom-nav {
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+    }
+    /* WEB_MOBILE_CSS_END */
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 1. 필수 기초 문형과 생존 회화 — 1-6</div>
+    <h1>카페, 식당 주문 및 계산</h1>
+    <p class="doc-lead">
+      실전 주문 표현(<code>我要 wǒ yào...</code>, <code>来一个 lái yí gè...</code>)과 기본 양사(<code>个 gè</code>, <code>杯 bēi</code>, <code>份 fèn</code>, <code>瓶 píng</code>), 커스텀 옵션(<code>少冰 shǎobīng</code>, <code>不要香菜 bú yào xiāngcài</code>), 그리고 가격·포장·QR 결제(<code>多少钱 duōshao qián</code>, <code>打包 dǎbāo</code>, <code>扫码 sǎomǎ</code>)를 익힌다.
+    </p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button id="btn-female" class="toggle-btn active" onclick="setVoice('female')">여성</button>
+        <button id="btn-male" class="toggle-btn" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">재생 속도</span>
+        <button id="btn-speed-1" class="toggle-btn active" onclick="setSpeed(1.0)">1.0x</button>
+        <button id="btn-speed-slow" class="toggle-btn" onclick="setSpeed(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <!-- Section 01 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>실전 주문 표현과 기본 양사 (个 gè, 杯 bēi, 份 fèn, 瓶 píng)</h2>
+      </div>
+      <p>
+        주문할 때는 <code>我要 (wǒ yào) + 수량 + 양사 + 메뉴</code> 또는 <code>来 (lái) + 수량 + 양사 + 메뉴</code>를 쓴다. 중국어는 숫자와 명사 사이에 반드시 양사를 넣는다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'woyao_meishi')">
+          <span class="pair-tag">杯 (잔)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我要一杯冰美式。</span><span class="hanja-note">나 아, 구할 요, 한 일, 잔 배, 얼음 빙, 아름다울 미(미국), 법 식</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Wǒ yào yī bēi bīng měishì.</span><span class="sandhi-note">(一杯 실제 발음: yì bēi)</span></span>
+              <span class="pair-meaning">아이스 아메리카노 한 잔 주세요.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'lai_yige')">
+          <span class="pair-tag">份 (인분)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">麻烦来一份炒饭。</span><span class="hanja-note">삼 마, 괴로워할 번(실례지만), 올 래(주세요), 한 일, 나눌 분(인분), 볶을 초, 밥 반</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Máfan lái yī fèn chǎofàn.</span><span class="sandhi-note">(一份 실제 발음: yí fèn)</span></span>
+              <span class="pair-meaning">볶음밥 1인분 주세요. (<code>麻烦 (máfan)</code> = 실례지만/부탁해요, <code>炒饭 (chǎofàn)</code> = 볶음밥)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'liang_ping_shui')">
+          <span class="pair-tag">瓶 (병)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我要两瓶水。</span><span class="hanja-note">나 아, 구할 요, 두 량, 병 병, 물 수</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wǒ yào liǎng píng shuǐ.</span>
+              <span class="pair-meaning">물 두 병 주세요.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'yige_mianbao')">
+          <span class="pair-tag">个 (개)</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">还要一个面包。</span><span class="hanja-note">돌아올 환(또/더), 구할 요, 한 일, 낱 개, 밀가루 면, 쌀 포(빵)</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Hái yào yī gè miànbāo.</span><span class="sandhi-note">(一个 실제 발음: yí gè)</span></span>
+              <span class="pair-meaning">빵도 하나 더 주세요. (<code>面包 (miànbāo)</code> = 빵)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트: 양사 앞의 숫자 2는 两 (liǎng)</span>
+        수량을 셀 때 2는 <code>二 (èr)</code>가 아니라 <code>两 (liǎng)</code>을 쓴다(예: <code>两杯 liǎng bēi</code> 두 잔, <code>两个 liǎng gè</code> 두 개, <code>两瓶 liǎng píng</code> 두 병).
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>커스텀 옵션 요청 (少冰 shǎobīng, 去冰 qùbīng, 不要香菜 bú yào xiāngcài)</h2>
+      </div>
+      <p>
+        음료의 얼음·당도 조절이나 식당에서 못 먹는 재료(고수, 매운맛 등)를 뺄 때 바로 써먹을 수 있는 표현이다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'shaobing_shaotang')">
+          <span class="pair-tag">얼음·당도</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">少冰，少糖，谢谢。</span><span class="hanja-note">적을 소, 얼음 빙 / 적을 소, 사탕 당 / 사례할 사, 사례할 사</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Shǎobīng, shǎotáng, xièxie.</span>
+              <span class="pair-meaning">얼음 적게, 당도 적게 해주세요, 감사합니다.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'qubing')">
+          <span class="pair-tag">去冰</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">可以去冰吗？</span><span class="hanja-note">옳을 가, 써 이(~해도 되다), 갈 거(빼다), 얼음 빙, 어조사 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Kěyǐ qùbīng ma?</span>
+              <span class="pair-meaning">얼음 빼주실 수 있나요? (<code>去冰 (qùbīng)</code> = 얼음 빼기)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'buyao_xiangcai')">
+          <span class="pair-tag">고수 빼기</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">不要香菜，也不要辣。</span><span class="hanja-note">아닐 불, 구할 요, 향기 향, 나물 채 / 또 야, 아닐 불, 구할 요, 매울 랄</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Bù yào xiāngcài, yě bù yào là.</span><span class="sandhi-note">(不要 실제 발음: bú yào)</span></span>
+              <span class="pair-meaning">고수 빼주시고, 맵지 않게 해주세요. (<code>香菜 (xiāngcài)</code> = 고수, <code>辣 (là)</code> = 맵다)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'bu_fang_la')">
+          <span class="pair-tag">맵기 조절</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">微辣就好。</span><span class="hanja-note">작을 미, 매울 랄, 나아갈 취(바로), 좋을 호</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wēilà jiù hǎo.</span>
+              <span class="pair-meaning">약간 매운맛이면 돼요. (<code>微辣 (wēilà)</code> = 약간 매운맛, <code>...就好 (jiù hǎo)</code> = ~면 돼요)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>가격 묻기 (多少钱 duōshao qián), 포장 (打包 dǎbāo), 결제 (扫码 sǎomǎ)</h2>
+      </div>
+      <p>
+        계산할 때 금액을 묻고, 매장 식사인지 포장인지 말한 뒤 QR코드로 결제하는 흐름을 익힌다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'duoshao_qian')">
+          <span class="pair-tag">가격</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">一共多少钱？</span><span class="hanja-note">한 일, 한가지 공(전부), 많을 다, 적을 소, 돈 전</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Yīgòng duōshao qián?</span><span class="sandhi-note">(一共 실제 발음: yígòng)</span></span>
+              <span class="pair-meaning">전부 얼마예요? (<code>一共 (yígòng)</code> = 총, 전부)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dabao')">
+          <span class="pair-tag">포장</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我要打包。</span><span class="hanja-note">나 아, 구할 요, 칠 타, 쌀 포(포장하다)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Wǒ yào dǎbāo.</span>
+              <span class="pair-meaning">포장할게요. (<code>打包 (dǎbāo)</code> = 포장하다)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'zheli_chi')">
+          <span class="pair-tag">매장</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">在这里吃。</span><span class="hanja-note">있을 재, 이 저, 속 리, 먹을 끽</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Zài zhèlǐ chī.</span>
+              <span class="pair-meaning">여기서 먹고 갈게요.</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'saoma_zhifu')">
+          <span class="pair-tag">QR 결제</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">可以扫码支付吗？</span><span class="hanja-note">옳을 가, 써 이, 쓸 소(스캔하다), 마노 마(QR코드), 지탱할 지, 줄 부(결제), 어조사 마</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Kěyǐ sǎomǎ zhīfù ma?</span>
+              <span class="pair-meaning">QR코드 결제 되나요? (<code>扫码 (sǎomǎ)</code> = QR코드 스캔하다, <code>支付 (zhīfù)</code> = 결제하다)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <span class="note-box-title">실생활 참고: 본토의 扫码点单 (sǎomǎ diǎndān) 문화</span>
+        중국 본토 카페나 식당에서는 테이블에 붙은 QR코드를 위챗·알리페이로 찍어 주문하고 바로 결제하는 <code>扫码点单 (sǎomǎ diǎndān)</code>이 기본이다. 직원이 <code>扫这个码 (sǎo zhège mǎ)</code>라고 하면 "이 QR코드 찍으세요"라는 뜻이다.
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>실전 짧은 대화 (카페 주문부터 계산까지)</h2>
+      </div>
+      <p>
+        카페에서 라떼를 주문하고, 얼음·당도 옵션과 포장 여부를 말한 뒤 QR코드로 결제하는 전체 흐름이다.
+      </p>
+
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <span class="pair-tag">점원</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">你好，请问喝点儿什么？</span><span class="hanja-note">너 니, 좋을 호 / 청할 청, 물을 문, 마실 갈, 점 점, 아이 아, 열 십(음차), 작을 마(음차)</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Nǐ hǎo, qǐngwèn hē diǎnr shénme?</span><span class="sandhi-note">(你好 실제 발음: ní hǎo)</span></span>
+              <span class="pair-meaning">안녕하세요, 뭐 마시겠어요? (<code>喝点儿什么 (hē diǎnr shénme)</code> = 뭐 좀 마실래요?)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <span class="pair-tag">손님</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">我要一杯拿铁，少冰少糖。</span><span class="hanja-note">나 아, 구할 요, 한 일, 잔 배, 잡을 나(라떼 음차), 쇠 철(라떼 음차) / 적을 소, 얼음 빙, 적을 소, 사탕 당</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Wǒ yào yī bēi nátiě, shǎobīng shǎotáng.</span><span class="sandhi-note">(一杯 실제 발음: yì bēi)</span></span>
+              <span class="pair-meaning">라떼 한 잔 주세요, 얼음 적게 당도 적게 해주세요. (<code>拿铁 (nátiě)</code> = 라떼)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <span class="pair-tag">점원</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">好的，在这里喝还是打包？</span><span class="hanja-note">좋을 호, 과녁 적 / 있을 재, 이 저, 속 리, 마실 갈, 돌아올 환, 옳을 시(아니면), 칠 타, 쌀 포</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Hǎo de, zài zhèlǐ hē háishi dǎbāo?</span>
+              <span class="pair-meaning">네, 여기서 드시나요 아니면 포장하시나요? (<code>还是 (háishi)</code> = 아니면)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <span class="pair-tag">손님</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">打包。一共多少钱？</span><span class="hanja-note">칠 타, 쌀 포 / 한 일, 한가지 공, 많을 다, 적을 소, 돈 전</span></span>
+            <div class="pair-meta">
+              <span><span class="pinyin">Dǎbāo. Yīgòng duōshao qián?</span><span class="sandhi-note">(一共 실제 발음: yígòng)</span></span>
+              <span class="pair-meaning">포장할게요. 전부 얼마예요?</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+
+        <div class="pair-row" onclick="playAudio(this, 'dlg_5')">
+          <span class="pair-tag">점원</span>
+          <div class="pair-content">
+            <span class="zh-stack"><span class="zh zh-md" lang="zh-CN">二十五块，请扫这个码。</span><span class="hanja-note">두 이, 열 십, 다섯 오, 덩어리 괴(위안) / 청할 청, 쓸 소(스캔), 이 저, 낱 개, 마노 마(QR코드)</span></span>
+            <div class="pair-meta">
+              <span class="pinyin">Èrshíwǔ kuài, qǐng sǎo zhège mǎ.</span>
+              <span class="pair-meaning">25위안입니다, 이 QR코드 찍어주세요. (<code>块 (kuài)</code> = 위안의 구어 단위)</span>
+            </div>
+          </div>
+          <span class="play-cue">[듣기]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>주문·옵션·계산 듣기 퀴즈</h2>
+      </div>
+      <p>
+        소리를 듣고 알맞은 뜻을 고른다. 양사(<code>杯 bēi / 份 fèn / 瓶 píng / 个 gè</code>)와 옵션, 포장·결제 표현에 집중해 보자.
+      </p>
+
+      <div class="quiz-area">
+        <div class="quiz-top">
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-plain" onclick="playQuizAudio()">문제 소리 듣기</button>
+            <button class="btn-plain" style="border-color: var(--line); font-weight: 400;" onclick="nextQuiz()">다음 문제</button>
+          </div>
+          <span class="quiz-status" id="quiz-score">정답 0 / 0</span>
+        </div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+  
+    <nav class="web-bottom-nav"><a class="nav-prev" href="../phase1/1-5_daily_actions_word_order.html">&larr; 1-5. 일상 동작, 어순, 청유와 금지</a><a href="../index.html">목차</a><span class="nav-next"></span></nav>
+  </main>
+
+  <script>
+    let voiceGender = 'female';
+    let playbackSpeed = 1.0;
+    let currentAudio = null;
+
+    function setVoice(gender) {
+      voiceGender = gender;
+      document.getElementById('btn-female').classList.toggle('active', gender === 'female');
+      document.getElementById('btn-male').classList.toggle('active', gender === 'male');
+    }
+
+    function setSpeed(speed) {
+      playbackSpeed = speed;
+      document.getElementById('btn-speed-1').classList.toggle('active', speed === 1.0);
+      document.getElementById('btn-speed-slow').classList.toggle('active', speed === 0.75);
+    }
+
+    function playAudio(el, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+
+      document.querySelectorAll('.playing').forEach(node => node.classList.remove('playing'));
+      if (el) el.classList.add('playing');
+
+      const audio = new Audio(`audio/1-6/${voiceGender}/${key}.mp3`);
+      audio.playbackRate = playbackSpeed;
+      currentAudio = audio;
+      audio.onended = () => { if (el) el.classList.remove('playing'); };
+      audio.onerror = () => { if (el) el.classList.remove('playing'); };
+      audio.play();
+    }
+
+    const quizPool = [
+      { key: 'woyao_meishi', text: '我要一杯冰美式。', pinyin: 'Wǒ yào yī bēi bīng měishì.', answer: '아이스 아메리카노 한 잔 주세요.', choices: ['아이스 아메리카노 한 잔 주세요.', '볶음밥 1인분 주세요.', '물 두 병 주세요.', '빵도 하나 더 주세요.'] },
+      { key: 'lai_yige', text: '麻烦来一份炒饭。', pinyin: 'Máfan lái yī fèn chǎofàn.', answer: '볶음밥 1인분 주세요.', choices: ['볶음밥 1인분 주세요.', '아이스 아메리카노 한 잔 주세요.', '여기서 먹고 갈게요.', '포장할게요.'] },
+      { key: 'liang_ping_shui', text: '我要两瓶水。', pinyin: 'Wǒ yào liǎng píng shuǐ.', answer: '물 두 병 주세요.', choices: ['물 두 병 주세요.', '빵도 하나 더 주세요.', '얼음 빼주실 수 있나요?', '전부 얼마예요?'] },
+      { key: 'yige_mianbao', text: '还要一个面包。', pinyin: 'Hái yào yī gè miànbāo.', answer: '빵도 하나 더 주세요.', choices: ['빵도 하나 더 주세요.', '물 두 병 주세요.', '볶음밥 1인분 주세요.', '포장할게요.'] },
+      { key: 'shaobing_shaotang', text: '少冰，少糖，谢谢。', pinyin: 'Shǎobīng, shǎotáng, xièxie.', answer: '얼음 적게, 당도 적게 해주세요, 감사합니다.', choices: ['얼음 적게, 당도 적게 해주세요, 감사합니다.', '얼음 빼주실 수 있나요?', '고수 빼주시고, 맵지 않게 해주세요.', '약간 매운맛이면 돼요.'] },
+      { key: 'qubing', text: '可以去冰吗？', pinyin: 'Kěyǐ qùbīng ma?', answer: '얼음 빼주실 수 있나요?', choices: ['얼음 빼주실 수 있나요?', 'QR코드 결제 되나요?', '얼음 적게, 당도 적게 해주세요, 감사합니다.', '전부 얼마예요?'] },
+      { key: 'buyao_xiangcai', text: '不要香菜，也不要辣。', pinyin: 'Bù yào xiāngcài, yě bù yào là.', answer: '고수 빼주시고, 맵지 않게 해주세요.', choices: ['고수 빼주시고, 맵지 않게 해주세요.', '약간 매운맛이면 돼요.', '얼음 빼주실 수 있나요?', '여기서 먹고 갈게요.'] },
+      { key: 'duoshao_qian', text: '一共多少钱？', pinyin: 'Yīgòng duōshao qián?', answer: '전부 얼마예요?', choices: ['전부 얼마예요?', 'QR코드 결제 되나요?', '포장할게요.', '여기서 먹고 갈게요.'] },
+      { key: 'dabao', text: '我要打包。', pinyin: 'Wǒ yào dǎbāo.', answer: '포장할게요.', choices: ['포장할게요.', '여기서 먹고 갈게요.', '전부 얼마예요?', '물 두 병 주세요.'] },
+      { key: 'saoma_zhifu', text: '可以扫码支付吗？', pinyin: 'Kěyǐ sǎomǎ zhīfù ma?', answer: 'QR코드 결제 되나요?', choices: ['QR코드 결제 되나요?', '얼음 빼주실 수 있나요?', '전부 얼마예요?', '포장할게요.'] }
+    ];
+
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() {
+      playAudio(null, currentQ.key);
+    }
+
+    function nextQuiz() {
+      pickRandomQuestion();
+      playQuizAudio();
+    }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>
