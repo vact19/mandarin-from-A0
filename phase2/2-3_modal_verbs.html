@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-3. 가능과 허가 조동사 (会, 能, 可以)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-ko); font-size: 16px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 780px; margin: 0 auto; padding: 48px 24px 96px; }
+    .web-top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; font-size: 13px;
+    }
+    .web-top-nav a, .web-bottom-nav a { color: var(--muted); text-decoration: none; }
+    .web-top-nav a:hover, .web-bottom-nav a:hover {
+      color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .doc-meta { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: 30px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .doc-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+      padding: 14px 0; border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line); margin-bottom: 48px; font-size: 14px;
+    }
+    .control-group { display: flex; align-items: center; gap: 10px; }
+    .control-label { font-size: 13px; color: var(--muted); }
+    .toggle-btn {
+      background: none; border: none; padding: 2px 0; font-family: var(--font-ko);
+      font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .toggle-btn:hover { color: var(--ink); }
+    .toggle-btn.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+    section { margin-bottom: 56px; }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .sec-num { font-size: 20px; color: #888888; font-weight: 700; }
+    h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0 0 14px; }
+    .em-accent { color: var(--accent); font-weight: 600; }
+    .note-box {
+      border-left: 3px solid var(--accent); padding: 10px 16px;
+      margin: 20px 0; background: #fafafa; font-size: 14px; color: var(--ink);
+    }
+    .note-box-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; display: block; }
+    .zh { font-family: var(--font-zh); font-weight: 400; line-height: 1.25; }
+    .zh-md { font-size: 32px; }
+    .zh-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 140px; }
+    .hanja-note { font-size: 11px; color: #767676; line-height: 1.35; }
+    .pinyin { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+    .sandhi-note { font-family: var(--font-mono); font-size: 13px; color: var(--danger); margin-left: 6px; }
+    .pair-list { border-top: 1px solid var(--line); }
+    .pair-row {
+      display: grid; grid-template-columns: 88px 1fr auto; align-items: center;
+      gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line);
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .pair-row:hover { background: var(--hover-bg); }
+    .pair-row.playing { background: #f2f7f4; }
+    .pair-tag { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .pair-content { display: flex; flex-direction: column; gap: 6px; }
+    .pair-meta { display: flex; flex-direction: column; gap: 2px; }
+    .pair-meaning { font-size: 14px; color: var(--muted); }
+    .play-cue { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .pair-row:hover .play-cue, .pair-row.playing .play-cue { color: var(--accent); font-weight: 600; }
+    .quiz-box { border: 1px solid var(--line); padding: 20px; background: #fafafa; }
+    .quiz-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .quiz-btn {
+      background: #ffffff; border: 1px solid var(--line-strong); padding: 7px 14px;
+      font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-btn:hover { background: var(--hover-bg); }
+    .quiz-score { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .quiz-opt {
+      text-align: left; background: #ffffff; border: 1px solid var(--line);
+      padding: 12px 14px; font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--ink); }
+    .quiz-opt.correct { border-color: var(--accent); background: #f2f7f4; font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--danger); background: #fef2f2; }
+    .quiz-feedback { font-size: 14px; min-height: 24px; }
+    .web-bottom-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev, .web-bottom-nav .nav-next { max-width: 42%; }
+    .web-bottom-nav .nav-next { text-align: right; }
+    @media (max-width: 640px) {
+      .page { padding: 24px 16px 72px !important; }
+      h1 { font-size: 24px !important; }
+      .zh-md { font-size: 26px; }
+      .controls {
+        position: sticky; top: 0; z-index: 20; background: var(--bg);
+        gap: 12px 18px !important; padding: 12px 0 !important; margin-bottom: 32px !important;
+      }
+      .pair-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .pair-tag { grid-column: 1 / -1; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .toggle-btn, .quiz-btn, .quiz-opt { min-height: 36px; }
+      .web-bottom-nav { flex-wrap: wrap; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 2 · 일상 대화 확장과 문법 뼈대</div>
+    <h1>2-3. 가능과 허가 조동사 (会, 能, 可以)</h1>
+    <p class="doc-lead">한국어로는 모두 '~할 수 있다'로 번역되지만 중국어에서는 쓰임이 뚜렷하게 갈리는 会 (huì), 能 (néng), 可以 (kěyǐ)를 상황별로 구분해 익힙니다.</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button class="toggle-btn active" id="voice-female" onclick="setVoice('female')">여성</button>
+        <button class="toggle-btn" id="voice-male" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">속도</span>
+        <button class="toggle-btn active" id="rate-1" onclick="setRate(1.0)">1.0x</button>
+        <button class="toggle-btn" id="rate-075" onclick="setRate(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>배워서 할 줄 아는 능력: 会 (huì)</h2>
+      </div>
+      <p>언어, 요리, 운전, 수영처럼 학습이나 연습을 통해 익힌 기술·능력에는 会 (huì)를 씁니다. 부정형은 不会 (bú huì)입니다.</p>
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        '중국어 할 줄 알아요'를 我能说中文 (Wǒ néng shuō Zhōngwén)이라고 하면 '목이 안 아파서 말할 수 있다'처럼 들릴 수 있습니다. 외국어 능력은 반드시 会 (huì)를 씁니다.
+      </div>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'hui_shuo_zhongwen')">
+          <div class="pair-tag">능력 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我会说一点儿中文。</span>
+              <span class="hanja-note">我 나 아 · 会 알 회(할 줄 알다) · 说 말씀 설 · 一点儿 조금 일·점·아 · 中文 중국어 중·문</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ huì shuō yīdiǎnr Zhōngwén.</span><span class="sandhi-note">yī → yì</span></div>
+              <div class="pair-meaning">중국어를 조금 할 줄 알아요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'buhui_zuofan')">
+          <div class="pair-tag">능력 부정</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我不会做饭。</span>
+              <span class="hanja-note">我 나 아 · 不 아닐 불 · 会 알 회 · 做 지을 주 · 饭 밥 반(요리하다)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ bù huì zuòfàn.</span><span class="sandhi-note">bù → bú</span></div>
+              <div class="pair-meaning">저는 요리를 할 줄 몰라요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'ni_hui_kaiche_ma')">
+          <div class="pair-tag">능력 질문</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">你会开车吗？</span>
+              <span class="hanja-note">你 너 니 · 会 알 회 · 开 열 개 · 车 수레 차(운전하다) · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Nǐ huì kāichē ma?</span></div>
+              <div class="pair-meaning">운전할 줄 알아요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>객관적 조건과 능력: 能 (néng)</h2>
+      </div>
+      <p>시간, 체력, 환경 같은 객관적인 조건이 되어 '~할 수 있다'고 할 때는 能 (néng)을 씁니다. '금지(~하면 안 된다)'를 말할 때도 不能 (bù néng)을 자주 씁니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'jintian_neng_lai')">
+          <div class="pair-tag">조건 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我今天晚上能来。</span>
+              <span class="hanja-note">我 나 아 · 今天 오늘 금·천 · 晚上 저녁 만·상 · 能 능할 능 · 来 올 래</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ jīntiān wǎnshang néng lái.</span></div>
+              <div class="pair-meaning">오늘 저녁에 갈 수 있어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'buneng_he_kafei')">
+          <div class="pair-tag">조건 부정</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">晚上我不能喝咖啡。</span>
+              <span class="hanja-note">晚上 저녁 만·상 · 我 나 아 · 不 아닐 불 · 能 능할 능 · 喝 마실 갈 · 咖啡 커피 가·배(음차)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǎnshang wǒ bù néng hē kāfēi.</span></div>
+              <div class="pair-meaning">저녁에는 커피를 마시면 안 돼요(잠이 안 와서).</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'zheli_buneng_paizhao')">
+          <div class="pair-tag">금지</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">这里不能拍照。</span>
+              <span class="hanja-note">这里 여기 저·리 · 不 아닐 불 · 能 능할 능 · 拍 칠 박 · 照 비출 조(사진 찍다)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Zhèlǐ bù néng pāizhào.</span></div>
+              <div class="pair-meaning">여기서는 사진 찍으면 안 돼요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>허가와 정중한 요청: 可以 (kěyǐ)</h2>
+      </div>
+      <p>상대방에게 허가를 구하거나('~해도 될까요?') 허락할 때('~해도 돼요')는 可以 (kěyǐ)가 가장 자연스럽습니다. 거절할 때는 不可以 (bù kěyǐ) 또는 不能 (bù néng)을 씁니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'keyi_zuo_zheli')">
+          <div class="pair-tag">요청 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我可以坐这里吗？</span>
+              <span class="hanja-note">我 나 아 · 可以 옳을 가·써 이(~해도 되다) · 坐 앉을 좌 · 这里 여기 저·리 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ kěyǐ zuò zhèlǐ ma?</span><span class="sandhi-note">wǒ kěyǐ → wó kéyǐ</span></div>
+              <div class="pair-meaning">여기 앉아도 될까요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'keyi_yong_wifi')">
+          <div class="pair-tag">요청 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">这里可以用WiFi吗？</span>
+              <span class="hanja-note">这里 여기 저·리 · 可以 가·이 · 用 쓸 용 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Zhèlǐ kěyǐ yòng WiFi ma?</span></div>
+              <div class="pair-meaning">여기서 와이파이 써도 되나요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dangran_keyi')">
+          <div class="pair-tag">허락</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">当然可以。</span>
+              <span class="hanja-note">当然 마땅 당·그럴 연(당연히) · 可以 가·이</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Dāngrán kěyǐ.</span></div>
+              <div class="pair-meaning">당연히 되죠.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <span class="note-box-title">실생활 팁</span>
+        카페나 식당에서 정중하게 부탁할 때 可以...吗 (kěyǐ...ma) 패턴 하나만 익혀도 거의 모든 요청(얼음 빼기, 자리 앉기, 결제 등)을 자연스럽게 해결할 수 있습니다.
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>실전 미니 대화</h2>
+      </div>
+      <p>카페에서 자리와 메뉴에 대해 가볍게 묻는 대화입니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">你好，这里可以坐吗？</span>
+              <span class="hanja-note">你好 안녕 니·호 · 这里 여기 저·리 · 可以 가·이 · 坐 앉을 좌 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Nǐ hǎo, zhèlǐ kěyǐ zuò ma?</span><span class="sandhi-note">nǐ hǎo → ní hǎo</span></div>
+              <div class="pair-meaning">안녕하세요, 여기 앉아도 될까요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">可以，请坐。</span>
+              <span class="hanja-note">可以 가·이 · 请 청할 청 · 坐 앉을 좌</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Kěyǐ, qǐng zuò.</span></div>
+              <div class="pair-meaning">네, 앉으세요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">谢谢！你会说英语吗？</span>
+              <span class="hanja-note">谢谢 감사 사·사 · 你 너 니 · 会 알 회 · 说 말씀 설 · 英语 영어 영·어 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Xièxie! Nǐ huì shuō Yīngyǔ ma?</span></div>
+              <div class="pair-meaning">감사합니다! 혹시 영어 할 줄 아세요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">会一点儿，不过用中文也能聊。</span>
+              <span class="hanja-note">会 알 회 · 一点儿 조금 · 不过 다만 불·과(그렇지만) · 用 쓸 용 · 中文 중국어 · 也 또한 야 · 能 능할 능 · 聊 이야기할 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Huì yīdiǎnr, búguò yòng Zhōngwén yě néng liáo.</span><span class="sandhi-note">yī → yì</span></div>
+              <div class="pair-meaning">조금 할 줄 알아요, 그래도 중국어로도 대화할 수 있어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>듣기 확인 퀴즈</h2>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-controls">
+          <button class="quiz-btn" onclick="playQuizAudio()">문제 듣기</button>
+          <button class="quiz-btn" onclick="nextQuiz()">다음 문제</button>
+          <span class="quiz-score" id="quiz-score">정답 0 / 0</span>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <nav class="web-bottom-nav"><a class="nav-prev" href="2-2_guo_progressive.html">&larr; 2-2. 경험과 진행 (过, 在...呢)</a><a href="../index.html">목차</a><a class="nav-next" href="2-4_comparison_superlative.html">2-4. 비교와 최상급 &rarr;</a></nav>
+  </main>
+
+  <script>
+    const AUDIO_BASE = 'audio/2-3';
+    let currentVoice = 'female';
+    let currentRate = 1.0;
+    let currentAudio = null;
+    let activeRow = null;
+
+    function setVoice(v) {
+      currentVoice = v;
+      document.getElementById('voice-female').classList.toggle('active', v === 'female');
+      document.getElementById('voice-male').classList.toggle('active', v === 'male');
+    }
+
+    function setRate(r) {
+      currentRate = r;
+      document.getElementById('rate-1').classList.toggle('active', r === 1.0);
+      document.getElementById('rate-075').classList.toggle('active', r === 0.75);
+      if (currentAudio) currentAudio.playbackRate = r;
+    }
+
+    function playAudio(rowEl, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (activeRow) activeRow.classList.remove('playing');
+      activeRow = rowEl;
+      if (activeRow) activeRow.classList.add('playing');
+
+      const audio = new Audio(`${AUDIO_BASE}/${currentVoice}/${key}.mp3`);
+      audio.playbackRate = currentRate;
+      audio.onended = () => { if (activeRow) activeRow.classList.remove('playing'); };
+      currentAudio = audio;
+      audio.play();
+    }
+
+    const quizPool = [{"key": "hui_shuo_zhongwen", "text": "我会说一点儿中文。", "pinyin": "Wǒ huì shuō yīdiǎnr Zhōngwén.", "answer": "중국어를 조금 할 줄 알아요.", "choices": ["중국어를 조금 할 줄 알아요.", "저는 요리를 할 줄 몰라요.", "여기 앉아도 될까요?", "오늘 저녁에 갈 수 있어요."]}, {"key": "buhui_zuofan", "text": "我不会做饭。", "pinyin": "Wǒ bù huì zuòfàn.", "answer": "저는 요리를 할 줄 몰라요.", "choices": ["저는 요리를 할 줄 몰라요.", "운전할 줄 알아요?", "저녁에는 커피를 마시면 안 돼요.", "당연히 되죠."]}, {"key": "zheli_buneng_paizhao", "text": "这里不能拍照。", "pinyin": "Zhèlǐ bù néng pāizhào.", "answer": "여기서는 사진 찍으면 안 돼요.", "choices": ["여기서는 사진 찍으면 안 돼요.", "여기서 와이파이 써도 되나요?", "여기 앉아도 될까요?", "중국어를 조금 할 줄 알아요."]}, {"key": "keyi_zuo_zheli", "text": "我可以坐这里吗？", "pinyin": "Wǒ kěyǐ zuò zhèlǐ ma?", "answer": "여기 앉아도 될까요?", "choices": ["여기 앉아도 될까요?", "여기서는 사진 찍으면 안 돼요.", "오늘 저녁에 갈 수 있어요.", "운전할 줄 알아요?"]}, {"key": "dangran_keyi", "text": "当然可以。", "pinyin": "Dāngrán kěyǐ.", "answer": "당연히 되죠.", "choices": ["당연히 되죠.", "저는 요리를 할 줄 몰라요.", "여기서 와이파이 써도 되나요?", "저녁에는 커피를 마시면 안 돼요."]}];
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() { playAudio(null, currentQ.key); }
+    function nextQuiz() { pickRandomQuestion(); playQuizAudio(); }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-6. 문장 연결하기 (접속사 패턴)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-ko); font-size: 16px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 780px; margin: 0 auto; padding: 48px 24px 96px; }
+    .web-top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; font-size: 13px;
+    }
+    .web-top-nav a, .web-bottom-nav a { color: var(--muted); text-decoration: none; }
+    .web-top-nav a:hover, .web-bottom-nav a:hover {
+      color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .doc-meta { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: 30px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .doc-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+      padding: 14px 0; border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line); margin-bottom: 48px; font-size: 14px;
+    }
+    .control-group { display: flex; align-items: center; gap: 10px; }
+    .control-label { font-size: 13px; color: var(--muted); }
+    .toggle-btn {
+      background: none; border: none; padding: 2px 0; font-family: var(--font-ko);
+      font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .toggle-btn:hover { color: var(--ink); }
+    .toggle-btn.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+    section { margin-bottom: 56px; }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .sec-num { font-size: 20px; color: #888888; font-weight: 700; }
+    h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0 0 14px; }
+    .em-accent { color: var(--accent); font-weight: 600; }
+    .note-box {
+      border-left: 3px solid var(--accent); padding: 10px 16px;
+      margin: 20px 0; background: #fafafa; font-size: 14px; color: var(--ink);
+    }
+    .note-box-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; display: block; }
+    .zh { font-family: var(--font-zh); font-weight: 400; line-height: 1.25; }
+    .zh-md { font-size: 32px; }
+    .zh-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 140px; }
+    .hanja-note { font-size: 11px; color: #767676; line-height: 1.35; }
+    .pinyin { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+    .sandhi-note { font-family: var(--font-mono); font-size: 13px; color: var(--danger); margin-left: 6px; }
+    .pair-list { border-top: 1px solid var(--line); }
+    .pair-row {
+      display: grid; grid-template-columns: 88px 1fr auto; align-items: center;
+      gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line);
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .pair-row:hover { background: var(--hover-bg); }
+    .pair-row.playing { background: #f2f7f4; }
+    .pair-tag { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .pair-content { display: flex; flex-direction: column; gap: 6px; }
+    .pair-meta { display: flex; flex-direction: column; gap: 2px; }
+    .pair-meaning { font-size: 14px; color: var(--muted); }
+    .play-cue { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .pair-row:hover .play-cue, .pair-row.playing .play-cue { color: var(--accent); font-weight: 600; }
+    .quiz-box { border: 1px solid var(--line); padding: 20px; background: #fafafa; }
+    .quiz-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .quiz-btn {
+      background: #ffffff; border: 1px solid var(--line-strong); padding: 7px 14px;
+      font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-btn:hover { background: var(--hover-bg); }
+    .quiz-score { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .quiz-opt {
+      text-align: left; background: #ffffff; border: 1px solid var(--line);
+      padding: 12px 14px; font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--ink); }
+    .quiz-opt.correct { border-color: var(--accent); background: #f2f7f4; font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--danger); background: #fef2f2; }
+    .quiz-feedback { font-size: 14px; min-height: 24px; }
+    .web-bottom-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev, .web-bottom-nav .nav-next { max-width: 42%; }
+    .web-bottom-nav .nav-next { text-align: right; }
+    @media (max-width: 640px) {
+      .page { padding: 24px 16px 72px !important; }
+      h1 { font-size: 24px !important; }
+      .zh-md { font-size: 26px; }
+      .controls {
+        position: sticky; top: 0; z-index: 20; background: var(--bg);
+        gap: 12px 18px !important; padding: 12px 0 !important; margin-bottom: 32px !important;
+      }
+      .pair-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .pair-tag { grid-column: 1 / -1; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .toggle-btn, .quiz-btn, .quiz-opt { min-height: 36px; }
+      .web-bottom-nav { flex-wrap: wrap; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 2 · 일상 대화 확장과 문법 뼈대</div>
+    <h1>2-6. 문장 연결하기 (접속사 패턴)</h1>
+    <p class="doc-lead">단문에서 벗어나 이유(因为...所以), 양보(虽然...但是), 조건(如果...就), 시간 순서(先...再...然后)로 자연스럽게 문장을 잇는 핵심 짝꿍 접속사를 익힙니다.</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button class="toggle-btn active" id="voice-female" onclick="setVoice('female')">여성</button>
+        <button class="toggle-btn" id="voice-male" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">속도</span>
+        <button class="toggle-btn active" id="rate-1" onclick="setRate(1.0)">1.0x</button>
+        <button class="toggle-btn" id="rate-075" onclick="setRate(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>이유와 양보: 因为 (yīnwèi)...所以 (suǒyǐ), 虽然 (suīrán)...但是 (dànshì)</h2>
+      </div>
+      <p>중국어 접속사는 앞뒤가 짝을 이루어 쓰이는 경우가 많습니다. 영어와 달리 '비록 ~하지만, 그러나...'처럼 앞뒤 짝을 둘 다 쓰는 것이 자연스럽습니다.</p>
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        영어에서는 Because와 So, Although와 But을 한 문장에 같이 쓰면 틀리지만, 중국어에서는 因为 (yīnwèi)...所以 (suǒyǐ)와 虽然 (suīrán)...但是 (dànshì)를 한 문장에 함께 쓰는 것이 정석입니다.
+      </div>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'yinwei_suoyi')">
+          <div class="pair-tag">이유</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">因为今天下雨，所以我没出去。</span>
+              <span class="hanja-note">因为 ~때문에 인·위 · 今天 오늘 · 下雨 비가 오다 · 所以 그래서 소·이 · 我 나 · 没 안 몰 · 出去 나가다</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Yīnwèi jīntiān xiàyǔ, suǒyǐ wǒ méi chūqù.</span></div>
+              <div class="pair-meaning">오늘 비가 와서 안 나갔어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'suiran_danshi')">
+          <div class="pair-tag">양보</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">虽然有点儿累，但是很开心。</span>
+              <span class="hanja-note">虽然 비록 수·연 · 有点儿 조금 · 累 피곤할 루 · 但是 하지만 단·시 · 很 매우 흔 · 开心 기쁠 개·심</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Suīrán yǒudiǎnr lèi, dànshì hěn kāixīn.</span></div>
+              <div class="pair-meaning">조금 피곤하긴 하지만 아주 즐거워요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'suiran_nan')">
+          <div class="pair-tag">양보 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">中文虽然有点儿难，但是很有意思。</span>
+              <span class="hanja-note">中文 중국어 · 虽然 비록 · 有点儿 조금 · 难 어렵다 · 但是 하지만 · 很 매우 · 有意思 재미있다 유·의·사</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Zhōngwén suīrán yǒudiǎnr nán, dànshì hěn yǒuyìsi.</span></div>
+              <div class="pair-meaning">중국어가 조금 어렵긴 하지만 아주 재미있어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>조건과 순서: 如果 (rúguǒ)...就 (jiù), 先 (xiān)...再 (zài)...然后 (ránhòu)</h2>
+      </div>
+      <p>'만약 ~하면 바로 ~하다'는 如果 (rúguǒ)...就 (jiù)로, '먼저 ~하고, 그다음 ~하고, 그리고 나서 ~하다'는 先 (xiān)...再 (zài)...然后 (ránhòu)로 연결합니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'ruguo_jiu')">
+          <div class="pair-tag">조건 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">如果你有时间，我们就一起吃饭吧。</span>
+              <span class="hanja-note">如果 만약 여·과 · 你 너 · 有 있다 · 时间 시간 시·간 · 我们 우리 · 就 바로 취 · 一起 함께 · 吃饭 밥 먹다 · 吧 파</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Rúguǒ nǐ yǒu shíjiān, wǒmen jiù yīqǐ chīfàn ba.</span><span class="sandhi-note">yī → yì</span></div>
+              <div class="pair-meaning">시간 있으면 우리 같이 밥 먹자.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'ruguo_bu_dong')">
+          <div class="pair-tag">조건 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">如果不懂，就再听一遍。</span>
+              <span class="hanja-note">如果 만약 · 不懂 모르다 불·동 · 就 바로 취 · 再 다시 재 · 听 듣다 · 一遍 한 번 일·편</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Rúguǒ bù dǒng, jiù zài tīng yī biàn.</span><span class="sandhi-note">yī → yí</span></div>
+              <div class="pair-meaning">이해가 안 되면 한 번 더 들어보세요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'xian_zai_ranhou')">
+          <div class="pair-tag">순서</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我先喝咖啡，再学习，然后去运动。</span>
+              <span class="hanja-note">我 나 · 先 먼저 선 · 喝 마시다 · 咖啡 커피 · 再 다시 재(그다음) · 学习 공부하다 · 然后 그리고 나서 연·후 · 去 가다 · 运动 운동 운·동</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ xiān hē kāfēi, zài xuéxí, ránhòu qù yùndòng.</span></div>
+              <div class="pair-meaning">먼저 커피를 마시고, 그다음 공부하고, 그리고 나서 운동하러 가요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <span class="note-box-title">실생활 팁</span>
+        구어체에서는 如果 (rúguǒ) 대신 要是 (yàoshì)도 아주 많이 쓰입니다. 둘 다 뜻과 쓰임이 거의 같습니다.
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>실전 미니 대화</h2>
+      </div>
+      <p>주말 계획을 세우며 접속사 패턴을 자연스럽게 섞어 쓰는 대화입니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">周末你有什么安排？</span>
+              <span class="hanja-note">周末 주말 주·말 · 你 너 · 有 있다 · 什么 무엇 · 安排 계획 안·배</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Zhōumò nǐ yǒu shénme ānpái?</span></div>
+              <div class="pair-meaning">주말에 무슨 계획 있어?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">因为最近太忙了，所以我先在家休息。</span>
+              <span class="hanja-note">因为 ~때문에 · 最近 최근 최·근 · 太忙 너무 바쁘다 · 所以 그래서 · 我 나 · 先 먼저 · 在家 집에서 · 休息 쉬다 휴·식</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Yīnwèi zuìjìn tài máng le, suǒyǐ wǒ xiān zài jiā xiūxi.</span></div>
+              <div class="pair-meaning">요즘 너무 바빠서 먼저 집에서 좀 쉬려고.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">如果周日下午有空，我们去喝咖啡吧。</span>
+              <span class="hanja-note">如果 만약 · 周日 일요일 주·일 · 下午 오후 하·오 · 有空 시간 있다 유·공 · 我们 우리 · 去 가다 · 喝咖啡 커피 마시다 · 吧 파</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Rúguǒ Zhōurì xiàwǔ yǒukòng, wǒmen qù hē kāfēi ba.</span></div>
+              <div class="pair-meaning">일요일 오후에 시간 되면 우리 커피 마시러 가자.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">好啊，虽然有点儿远，但是那家店很舒服。</span>
+              <span class="hanja-note">好啊 좋아 호·아 · 虽然 비록 · 有点儿 조금 · 远 멀 원 · 但是 하지만 · 那家店 저 가게 · 很 매우 · 舒服 편하다 서·복</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Hǎo a, suīrán yǒudiǎnr yuǎn, dànshì nà jiā diàn hěn shūfu.</span></div>
+              <div class="pair-meaning">좋아, 조금 멀긴 하지만 그 가게 되게 편하더라.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>듣기 확인 퀴즈</h2>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-controls">
+          <button class="quiz-btn" onclick="playQuizAudio()">문제 듣기</button>
+          <button class="quiz-btn" onclick="nextQuiz()">다음 문제</button>
+          <span class="quiz-score" id="quiz-score">정답 0 / 0</span>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <nav class="web-bottom-nav"><a class="nav-prev" href="2-5_result_direction_complements.html">&larr; 2-5. 결과보어와 방향보어 기초</a><a href="../index.html">목차</a><span class="nav-next"></span></nav>
+  </main>
+
+  <script>
+    const AUDIO_BASE = 'audio/2-6';
+    let currentVoice = 'female';
+    let currentRate = 1.0;
+    let currentAudio = null;
+    let activeRow = null;
+
+    function setVoice(v) {
+      currentVoice = v;
+      document.getElementById('voice-female').classList.toggle('active', v === 'female');
+      document.getElementById('voice-male').classList.toggle('active', v === 'male');
+    }
+
+    function setRate(r) {
+      currentRate = r;
+      document.getElementById('rate-1').classList.toggle('active', r === 1.0);
+      document.getElementById('rate-075').classList.toggle('active', r === 0.75);
+      if (currentAudio) currentAudio.playbackRate = r;
+    }
+
+    function playAudio(rowEl, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (activeRow) activeRow.classList.remove('playing');
+      activeRow = rowEl;
+      if (activeRow) activeRow.classList.add('playing');
+
+      const audio = new Audio(`${AUDIO_BASE}/${currentVoice}/${key}.mp3`);
+      audio.playbackRate = currentRate;
+      audio.onended = () => { if (activeRow) activeRow.classList.remove('playing'); };
+      currentAudio = audio;
+      audio.play();
+    }
+
+    const quizPool = [{"key": "yinwei_suoyi", "text": "因为今天下雨，所以我没出去。", "pinyin": "Yīnwèi jīntiān xiàyǔ, suǒyǐ wǒ méi chūqù.", "answer": "오늘 비가 와서 안 나갔어요.", "choices": ["오늘 비가 와서 안 나갔어요.", "조금 피곤하긴 하지만 아주 즐거워요.", "시간 있으면 우리 같이 밥 먹자.", "이해가 안 되면 한 번 더 들어보세요."]}, {"key": "suiran_danshi", "text": "虽然有点儿累，但是很开心。", "pinyin": "Suīrán yǒudiǎnr lèi, dànshì hěn kāixīn.", "answer": "조금 피곤하긴 하지만 아주 즐거워요.", "choices": ["조금 피곤하긴 하지만 아주 즐거워요.", "중국어가 조금 어렵긴 하지만 아주 재미있어요.", "오늘 비가 와서 안 나갔어요.", "먼저 커피를 마시고, 그다음 공부하고, 그리고 나서 운동하러 가요."]}, {"key": "ruguo_jiu", "text": "如果你有时间，我们就一起吃饭吧。", "pinyin": "Rúguǒ nǐ yǒu shíjiān, wǒmen jiù yīqǐ chīfàn ba.", "answer": "시간 있으면 우리 같이 밥 먹자.", "choices": ["시간 있으면 우리 같이 밥 먹자.", "이해가 안 되면 한 번 더 들어보세요.", "조금 피곤하긴 하지만 아주 즐거워요.", "오늘 비가 와서 안 나갔어요."]}, {"key": "ruguo_bu_dong", "text": "如果不懂，就再听一遍。", "pinyin": "Rúguǒ bù dǒng, jiù zài tīng yī biàn.", "answer": "이해가 안 되면 한 번 더 들어보세요.", "choices": ["이해가 안 되면 한 번 더 들어보세요.", "시간 있으면 우리 같이 밥 먹자.", "중국어가 조금 어렵긴 하지만 아주 재미있어요.", "먼저 커피를 마시고, 그다음 공부하고, 그리고 나서 운동하러 가요."]}, {"key": "xian_zai_ranhou", "text": "我先喝咖啡，再学习，然后去运动。", "pinyin": "Wǒ xiān hē kāfēi, zài xuéxí, ránhòu qù yùndòng.", "answer": "먼저 커피를 마시고, 그다음 공부하고, 그리고 나서 운동하러 가요.", "choices": ["먼저 커피를 마시고, 그다음 공부하고, 그리고 나서 운동하러 가요.", "오늘 비가 와서 안 나갔어요.", "이해가 안 되면 한 번 더 들어보세요.", "조금 피곤하긴 하지만 아주 즐거워요."]}];
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() { playAudio(null, currentQ.key); }
+    function nextQuiz() { pickRandomQuestion(); playQuizAudio(); }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-1. 완료와 상태 변화 (了)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #595959;
+      --line: #e2e2e2;
+      --line-strong: #111111;
+      --accent: #166534;
+      --danger: #b91c1c;
+      --hover-bg: #f7f7f5;
+      --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      --font-zh: "Kaiti SC", "LXGW WenKai Screen", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-ko); font-size: 16px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 780px; margin: 0 auto; padding: 48px 24px 96px; }
+    .web-top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; font-size: 13px;
+    }
+    .web-top-nav a, .web-bottom-nav a { color: var(--muted); text-decoration: none; }
+    .web-top-nav a:hover, .web-bottom-nav a:hover {
+      color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .doc-meta { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: 30px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .doc-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+      padding: 14px 0; border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line); margin-bottom: 48px; font-size: 14px;
+    }
+    .control-group { display: flex; align-items: center; gap: 10px; }
+    .control-label { font-size: 13px; color: var(--muted); }
+    .toggle-btn {
+      background: none; border: none; padding: 2px 0; font-family: var(--font-ko);
+      font-size: 14px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .toggle-btn:hover { color: var(--ink); }
+    .toggle-btn.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+    section { margin-bottom: 56px; }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .sec-num { font-size: 20px; color: #888888; font-weight: 700; }
+    h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0 0 14px; }
+    .em-accent { color: var(--accent); font-weight: 600; }
+    .note-box {
+      border-left: 3px solid var(--accent); padding: 10px 16px;
+      margin: 20px 0; background: #fafafa; font-size: 14px; color: var(--ink);
+    }
+    .note-box-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; display: block; }
+    .zh { font-family: var(--font-zh); font-weight: 400; line-height: 1.25; }
+    .zh-md { font-size: 32px; }
+    .zh-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 140px; }
+    .hanja-note { font-size: 11px; color: #767676; line-height: 1.35; }
+    .pinyin { font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+    .sandhi-note { font-family: var(--font-mono); font-size: 13px; color: var(--danger); margin-left: 6px; }
+    .pair-list { border-top: 1px solid var(--line); }
+    .pair-row {
+      display: grid; grid-template-columns: 88px 1fr auto; align-items: center;
+      gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line);
+      cursor: pointer; transition: background-color 0.12s ease;
+    }
+    .pair-row:hover { background: var(--hover-bg); }
+    .pair-row.playing { background: #f2f7f4; }
+    .pair-tag { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .pair-content { display: flex; flex-direction: column; gap: 6px; }
+    .pair-meta { display: flex; flex-direction: column; gap: 2px; }
+    .pair-meaning { font-size: 14px; color: var(--muted); }
+    .play-cue { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .pair-row:hover .play-cue, .pair-row.playing .play-cue { color: var(--accent); font-weight: 600; }
+    .quiz-box { border: 1px solid var(--line); padding: 20px; background: #fafafa; }
+    .quiz-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .quiz-btn {
+      background: #ffffff; border: 1px solid var(--line-strong); padding: 7px 14px;
+      font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-btn:hover { background: var(--hover-bg); }
+    .quiz-score { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .quiz-opt {
+      text-align: left; background: #ffffff; border: 1px solid var(--line);
+      padding: 12px 14px; font-family: var(--font-ko); font-size: 14px; cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--ink); }
+    .quiz-opt.correct { border-color: var(--accent); background: #f2f7f4; font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--danger); background: #fef2f2; }
+    .quiz-feedback { font-size: 14px; min-height: 24px; }
+    .web-bottom-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px;
+    }
+    .web-bottom-nav .nav-prev, .web-bottom-nav .nav-next { max-width: 42%; }
+    .web-bottom-nav .nav-next { text-align: right; }
+    @media (max-width: 640px) {
+      .page { padding: 24px 16px 72px !important; }
+      h1 { font-size: 24px !important; }
+      .zh-md { font-size: 26px; }
+      .controls {
+        position: sticky; top: 0; z-index: 20; background: var(--bg);
+        gap: 12px 18px !important; padding: 12px 0 !important; margin-bottom: 32px !important;
+      }
+      .pair-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .pair-tag { grid-column: 1 / -1; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .toggle-btn, .quiz-btn, .quiz-opt { min-height: 36px; }
+      .web-bottom-nav { flex-wrap: wrap; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="web-top-nav"><a href="../index.html">&larr; 목차로</a></nav>
+    <div class="doc-meta">Phase 2 · 일상 대화 확장과 문법 뼈대</div>
+    <h1>2-1. 완료와 상태 변화 (了)</h1>
+    <p class="doc-lead">중국어에서 가장 자주 쓰이지만 한국인이 가장 많이 오해하는 了 (le)의 두 가지 역할(동작 완료 vs 상황 변화)과 부정형 没 (méi) 조합을 듣기 중심으로 익힙니다.</p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">목소리</span>
+        <button class="toggle-btn active" id="voice-female" onclick="setVoice('female')">여성</button>
+        <button class="toggle-btn" id="voice-male" onclick="setVoice('male')">남성</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">속도</span>
+        <button class="toggle-btn active" id="rate-1" onclick="setRate(1.0)">1.0x</button>
+        <button class="toggle-btn" id="rate-075" onclick="setRate(0.75)">0.75x</button>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>동작의 완료: 동사 바로 뒤 了 (le)</h2>
+      </div>
+      <p>동사 바로 뒤에 붙는 了 (le)는 동작이 실제로 일어났거나 끝났음을 나타냅니다. 특히 뒤에 수량이나 구체적인 목적어가 올 때 자연스럽게 쓰입니다.</p>
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        了 (le)를 무조건 한국어 과거 시제 '-았/었-'으로 외우면 안 됩니다. 과거에 습관적으로 했던 일이나 상태에는 了 (le)를 쓰지 않으며, 반대로 미래의 일이라도 '끝내고 나서'라는 완료 의미면 了 (le)를 씁니다.
+      </div>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'wo_mai_le_kafei')">
+          <div class="pair-tag">완료 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我买了一杯咖啡。</span>
+              <span class="hanja-note">我 나 아 · 买 살 매 · 了 마칠 료 · 一 한 일 · 杯 잔 배 · 咖啡 커피 가·배(음차)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ mǎi le yī bēi kāfēi.</span><span class="sandhi-note">yī → yì</span></div>
+              <div class="pair-meaning">커피 한 잔 샀어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'ta_kan_le_shipin')">
+          <div class="pair-tag">완료 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">他看了那个视频。</span>
+              <span class="hanja-note">他 그 타 · 看 볼 간 · 了 마칠 료 · 那 저 나 · 个 낱 개 · 视频 볼 시·자주 빈(영상)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Tā kàn le nàge shìpín.</span></div>
+              <div class="pair-meaning">그가 그 영상을 봤어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'wo_chi_le_wufan')">
+          <div class="pair-tag">완료 3</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我吃了午饭。</span>
+              <span class="hanja-note">我 나 아 · 吃 먹을 끽 · 了 마칠 료 · 午 낮 오 · 饭 밥 반</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ chī le wǔfàn.</span></div>
+              <div class="pair-meaning">점심을 먹었어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'wo_xue_le_liang_xiaoshi')">
+          <div class="pair-tag">완료 4</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我学了两个小时。</span>
+              <span class="hanja-note">我 나 아 · 学 배울 학 · 了 마칠 료 · 两 두 량 · 个 낱 개 · 小时 작을 소·때 시(시간)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ xué le liǎng ge xiǎoshí.</span></div>
+              <div class="pair-meaning">두 시간 공부했어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>상황의 변화: 문장 맨 끝 了 (le)</h2>
+      </div>
+      <p>문장 맨 끝에 붙는 了 (le)는 '전에는 안 그랬는데 이제 그렇게 됐다'는 새로운 상태나 변화를 전달합니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'xiayu_le')">
+          <div class="pair-tag">변화 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">下雨了。</span>
+              <span class="hanja-note">下 아래 하(내리다) · 雨 비 우 · 了 마칠 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Xiàyǔ le.</span></div>
+              <div class="pair-meaning">비가 오기 시작했어요. (아까는 안 왔는데)</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'wo_bu_he_le')">
+          <div class="pair-tag">변화 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我不喝了。</span>
+              <span class="hanja-note">我 나 아 · 不 아닐 불 · 喝 마실 갈 · 了 마칠 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ bù hē le.</span></div>
+              <div class="pair-meaning">이제 안 마실래요. (마음이 바뀜)</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'tianqi_leng_le')">
+          <div class="pair-tag">변화 3</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">天气冷了。</span>
+              <span class="hanja-note">天 하늘 천 · 气 기운 기 · 冷 찰 냉 · 了 마칠 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Tiānqì lěng le.</span></div>
+              <div class="pair-meaning">날씨가 추워졌어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'wo_mingbai_le')">
+          <div class="pair-tag">변화 4</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我明白了。</span>
+              <span class="hanja-note">我 나 아 · 明白 밝을 명·흰 백(이해하다) · 了 마칠 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ míngbai le.</span></div>
+              <div class="pair-meaning">이제 이해했어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <span class="note-box-title">실생활 팁</span>
+        상대방 말을 듣고 알겠다고 답할 때 明白了 (míngbai le)나 知道了 (zhīdào le)를 아주 자주 씁니다. 끝의 了 (le)가 '방금 알게 됐다'는 자연스러운 뉘앙스를 만들어 줍니다.
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>완료의 부정: 没 (méi) / 没有 (méiyǒu)</h2>
+      </div>
+      <p>동작이 아직 일어나지 않았거나 하지 않았을 때는 不 (bù)가 아니라 没 (méi) 또는 没有 (méiyǒu)를 씁니다. 이때 동사 뒤의 了 (le)는 반드시 빼야 합니다.</p>
+      <div class="note-box">
+        <span class="note-box-title">한국인 주의 포인트</span>
+        我没吃了 (Wǒ méi chī le)처럼 没 (méi)와 완료 了 (le)를 같이 쓰면 틀린 문장이 됩니다. 하지 않았다면 완료가 일어나지 않았으므로 了 (le)를 없애고 我没吃 (Wǒ méi chī)라고 말합니다.
+      </div>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'wo_mei_chi')">
+          <div class="pair-tag">부정 1</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我还没吃午饭。</span>
+              <span class="hanja-note">我 나 아 · 还 아직 환 · 没 없을 몰 · 吃 먹을 끽 · 午 낮 오 · 饭 밥 반</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ hái méi chī wǔfàn.</span></div>
+              <div class="pair-meaning">아직 점심을 안 먹었어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'wo_mei_kan')">
+          <div class="pair-tag">부정 2</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">我没看那个电影。</span>
+              <span class="hanja-note">我 나 아 · 没 없을 몰 · 看 볼 간 · 那 저 나 · 个 낱 개 · 电影 번개 전·그림자 영(영화)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wǒ méi kàn nàge diànyǐng.</span></div>
+              <div class="pair-meaning">그 영화 안 봤어요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'ni_mai_le_ma')">
+          <div class="pair-tag">의문</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">你买咖啡了吗？</span>
+              <span class="hanja-note">你 너 니 · 买 살 매 · 咖啡 커피 가·배(음차) · 了 마칠 료 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Nǐ mǎi kāfēi le ma?</span></div>
+              <div class="pair-meaning">커피 샀어요?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'hai_meiyou')">
+          <div class="pair-tag">짧은 답</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">还没有。</span>
+              <span class="hanja-note">还 아직 환 · 没有 없을 몰·있을 유</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Hái méiyǒu.</span></div>
+              <div class="pair-meaning">아직요.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>실전 미니 대화</h2>
+      </div>
+      <p>친구와 점심 식사와 날씨에 대해 나누는 짧은 대화입니다.</p>
+      <div class="pair-list">
+        <div class="pair-row" onclick="playAudio(this, 'dlg_1')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">你吃午饭了吗？</span>
+              <span class="hanja-note">你 너 니 · 吃 먹을 끽 · 午 낮 오 · 饭 밥 반 · 了 마칠 료 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Nǐ chī wǔfàn le ma?</span></div>
+              <div class="pair-meaning">점심 먹었어?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_2')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">还没呢，刚买了一杯咖啡。</span>
+              <span class="hanja-note">还 아직 환 · 没 없을 몰 · 呢 어기사 니 · 刚 방금 강 · 买 살 매 · 了 마칠 료 · 一 한 일 · 杯 잔 배 · 咖啡 커피 가·배(음차)</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Hái méi ne, gāng mǎi le yī bēi kāfēi.</span><span class="sandhi-note">yī → yì</span></div>
+              <div class="pair-meaning">아직이야, 방금 커피 한 잔 샀어.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_3')">
+          <div class="pair-tag">A</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">外面下雨了，带伞了吗？</span>
+              <span class="hanja-note">外面 바깥 외·면 면 · 下 내릴 하 · 雨 비 우 · 了 마칠 료 · 带 지닐 대 · 伞 우산 산 · 了 마칠 료 · 吗 의문조사 마</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">Wàimiàn xiàyǔ le, dài sǎn le ma?</span></div>
+              <div class="pair-meaning">밖에 비 오기 시작했는데, 우산 챙겼어?</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+        <div class="pair-row" onclick="playAudio(this, 'dlg_4')">
+          <div class="pair-tag">B</div>
+          <div class="pair-content">
+            <div class="zh-stack">
+              <span class="zh zh-md" lang="zh-CN">啊，我没带！那我不出去了。</span>
+              <span class="hanja-note">啊 감탄사 아 · 我 나 아 · 没 없을 몰 · 带 지닐 대 · 那 그럼 나 · 我 나 아 · 不 아닐 불 · 出去 나갈 출·갈 거 · 了 마칠 료</span>
+            </div>
+            <div class="pair-meta">
+              <div><span class="pinyin">À, wǒ méi dài! Nà wǒ bù chūqù le.</span></div>
+              <div class="pair-meaning">아, 안 챙겼어! 그럼 이제 안 나갈래.</div>
+            </div>
+          </div>
+          <div class="play-cue">듣기</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>듣기 확인 퀴즈</h2>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-controls">
+          <button class="quiz-btn" onclick="playQuizAudio()">문제 듣기</button>
+          <button class="quiz-btn" onclick="nextQuiz()">다음 문제</button>
+          <span class="quiz-score" id="quiz-score">정답 0 / 0</span>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <nav class="web-bottom-nav"><a class="nav-prev" href="../phase1/1-6_cafe_restaurant_order.html">&larr; 1-6. 카페, 식당 주문 및 계산</a><a href="../index.html">목차</a><a class="nav-next" href="2-2_guo_progressive.html">2-2. 경험과 진행 (过, 在...呢) &rarr;</a></nav>
+  </main>
+
+  <script>
+    const AUDIO_BASE = 'audio/2-1';
+    let currentVoice = 'female';
+    let currentRate = 1.0;
+    let currentAudio = null;
+    let activeRow = null;
+
+    function setVoice(v) {
+      currentVoice = v;
+      document.getElementById('voice-female').classList.toggle('active', v === 'female');
+      document.getElementById('voice-male').classList.toggle('active', v === 'male');
+    }
+
+    function setRate(r) {
+      currentRate = r;
+      document.getElementById('rate-1').classList.toggle('active', r === 1.0);
+      document.getElementById('rate-075').classList.toggle('active', r === 0.75);
+      if (currentAudio) currentAudio.playbackRate = r;
+    }
+
+    function playAudio(rowEl, key) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (activeRow) activeRow.classList.remove('playing');
+      activeRow = rowEl;
+      if (activeRow) activeRow.classList.add('playing');
+
+      const audio = new Audio(`${AUDIO_BASE}/${currentVoice}/${key}.mp3`);
+      audio.playbackRate = currentRate;
+      audio.onended = () => { if (activeRow) activeRow.classList.remove('playing'); };
+      currentAudio = audio;
+      audio.play();
+    }
+
+    const quizPool = [{"key": "wo_mai_le_kafei", "text": "我买了一杯咖啡。", "pinyin": "Wǒ mǎi le yī bēi kāfēi.", "answer": "커피 한 잔 샀어요.", "choices": ["커피 한 잔 샀어요.", "아직 점심을 안 먹었어요.", "이제 안 마실래요.", "비가 오기 시작했어요."]}, {"key": "xiayu_le", "text": "下雨了。", "pinyin": "Xiàyǔ le.", "answer": "비가 오기 시작했어요.", "choices": ["비가 오기 시작했어요.", "날씨가 추워졌어요.", "이제 이해했어요.", "아직요."]}, {"key": "wo_bu_he_le", "text": "我不喝了。", "pinyin": "Wǒ bù hē le.", "answer": "이제 안 마실래요.", "choices": ["이제 안 마실래요.", "커피 샀어요?", "그 영화 안 봤어요.", "두 시간 공부했어요."]}, {"key": "wo_mei_chi", "text": "我还没吃午饭。", "pinyin": "Wǒ hái méi chī wǔfàn.", "answer": "아직 점심을 안 먹었어요.", "choices": ["아직 점심을 안 먹었어요.", "점심을 먹었어요.", "그가 그 영상을 봤어요.", "아직요."]}, {"key": "wo_mingbai_le", "text": "我明白了。", "pinyin": "Wǒ míngbai le.", "answer": "이제 이해했어요.", "choices": ["이제 이해했어요.", "날씨가 추워졌어요.", "커피 한 잔 샀어요.", "그 영화 안 봤어요."]}];
+    let currentQ = quizPool[0];
+    let answered = false;
+    let score = 0;
+    let total = 0;
+
+    function pickRandomQuestion() {
+      const idx = Math.floor(Math.random() * quizPool.length);
+      currentQ = quizPool[idx];
+      answered = false;
+      const choices = [...currentQ.choices].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+      choices.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+      document.getElementById('quiz-feedback').innerHTML = '';
+    }
+
+    function playQuizAudio() { playAudio(null, currentQ.key); }
+    function nextQuiz() { pickRandomQuestion(); playQuizAudio(); }
+
+    function checkAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      total += 1;
+      const fb = document.getElementById('quiz-feedback');
+      if (choice === currentQ.answer) {
+        score += 1;
+        btn.classList.add('correct');
+        fb.innerHTML = `정답 — <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span> (${currentQ.answer})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.innerHTML = `<span class="em-accent">오답</span> — 정답은 <strong>${currentQ.answer}</strong>: <span class="zh" lang="zh-CN" style="font-size:24px;">${currentQ.text}</span> <span class="pinyin">${currentQ.pinyin}</span>`;
+      }
+      document.getElementById('quiz-score').textContent = `정답 ${score} / ${total}`;
+    }
+
+    pickRandomQuestion();
+  </script>
+</body>
+</html>
