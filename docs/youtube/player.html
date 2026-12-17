@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CI 플레이어</title>
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --surface-subtle: #f5f5f2;
+      --border: #e5e5e0;
+      --text: #0f172a;
+      --text-muted: #525866;
+      --text-faint: #94a3b8;
+      --accent: #1e293b;
+      --accent-soft: #eef2f6;
+      --accent-border: #cbd5e1;
+      --pinyin: #475569;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .source-link {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .source-link:hover {
+      color: var(--text);
+    }
+
+    .shortcuts-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shortcuts-hint kbd {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+    }
+
+    .workspace {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .left-col {
+      position: sticky;
+      top: 66px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .player-card {
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .player-card iframe,
+    #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .speed-select {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .right-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .tab-btn {
+      flex: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .scene-select {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      max-width: 250px;
+      min-width: 0;
+      cursor: pointer;
+      text-overflow: ellipsis;
+    }
+
+    .scene-select:hover {
+      border-color: var(--accent-border);
+    }
+
+    .track-badge {
+      display: none;
+      appearance: none;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .track-badge.visible {
+      display: inline-block;
+    }
+
+    .page-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .page-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .page-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .paged-cues {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cue-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      padding: 14px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .cue-row:hover {
+      background: var(--surface-subtle);
+    }
+
+    .cue-row.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .cue-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--text-faint);
+      padding-top: 5px;
+    }
+
+    .cue-row.active .cue-time {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cue-text {
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    body.lang-zh .cue-text {
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      font-size: 1.28rem;
+    }
+
+    .cue-py {
+      font-size: 0.88rem;
+      color: var(--pinyin);
+      margin-top: 3px;
+    }
+
+    .cue-ko {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .gloss-token {
+      border-bottom: 1px dotted #94a3b8;
+      padding-bottom: 1px;
+    }
+
+    .gloss-token:hover {
+      background: rgba(15, 23, 42, 0.06);
+      border-bottom-color: var(--text);
+      border-radius: 2px;
+    }
+
+    .popup-off .gloss-token {
+      border-bottom: none;
+    }
+
+    .blind-mode .cue-text,
+    .blind-mode .cue-py,
+    .blind-mode .cue-ko {
+      filter: blur(7px);
+      user-select: none;
+    }
+
+    .blind-mode .cue-row:hover .cue-text,
+    .blind-mode .cue-row:hover .cue-py,
+    .blind-mode .cue-row:hover .cue-ko {
+      filter: none;
+    }
+
+    .hide-pinyin .py-text {
+      display: none !important;
+    }
+
+    .hide-ko .ko-text {
+      display: none !important;
+    }
+
+    .vocab-search-wrap {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .vocab-search {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
+    }
+
+    .vocab-search:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .vocab-filter {
+      appearance: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .vocab-filter.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .vocab-list {
+      padding: 10px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+    }
+
+    .vocab-row {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vocab-row:last-child {
+      border-bottom: none;
+    }
+
+    .vocab-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vocab-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vocab-key {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .vocab-py {
+      font-size: 0.82rem;
+      color: var(--pinyin);
+    }
+
+    .vocab-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .vocab-ko {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .vocab-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .vocab-empty {
+      padding: 28px 12px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-faint);
+    }
+
+    .jump-btn {
+      appearance: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .jump-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .word-popover {
+      position: fixed;
+      z-index: 100;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      max-width: 280px;
+      pointer-events: none;
+      display: none;
+    }
+
+    .word-popover.visible {
+      display: block;
+    }
+
+    .pop-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .pop-key {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pop-py {
+      font-size: 0.82rem;
+      color: var(--pinyin);
+    }
+
+    .pop-ko {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pop-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .shortcuts-hint {
+        display: none;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 10px 12px 24px;
+        gap: 12px;
+      }
+
+      .left-col {
+        position: static;
+      }
+
+      .right-col {
+        min-height: auto;
+      }
+
+      .cue-text {
+        font-size: 1.1rem;
+      }
+    }
+
+    .video-select {
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text);
+      max-width: 240px;
+      cursor: pointer;
+    }
+
+    body.bed-cw,
+    body.bed-ccw {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transform-origin: center center;
+    }
+
+    body.bed-cw {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    body.bed-ccw {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+
+    body.bed-cw .workspace,
+    body.bed-ccw .workspace {
+      grid-template-columns: 1fr;
+      padding: 12px;
+      gap: 12px;
+    }
+
+    body.bed-cw .left-col,
+    body.bed-ccw .left-col {
+      position: static;
+    }
+
+    body.bed-cw .right-col,
+    body.bed-ccw .right-col {
+      min-height: auto;
+    }
+
+    body.bed-cw .shortcuts-hint,
+    body.bed-ccw .shortcuts-hint {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <select id="video-select" class="video-select" aria-label="영상 선택" style="display:none;"></select>
+      <h1 id="page-title">로딩 중...</h1>
+      <span id="range-label" class="meta-label"></span>
+      <a id="source-link" class="source-link" href="#" target="_blank" rel="noopener">원본 YouTube</a>
+    </div>
+    <div class="shortcuts-hint">
+      <span><kbd>Space</kbd> 재생/정지</span>
+      <span><kbd>←</kbd><kbd>→</kbd> 이전/다음</span>
+      <span><kbd>R</kbd> 반복</span>
+      <span><kbd>K</kbd> 한국어</span>
+      <span id="hint-pinyin"><kbd>P</kbd> 병음</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="left-col">
+      <div class="player-card">
+        <div id="yt-player"></div>
+      </div>
+
+      <div class="controls">
+        <div class="btn-group">
+          <button id="btn-pinyin" class="ctrl-btn active">병음 ON</button>
+          <button id="btn-ko" class="ctrl-btn active">한국어 ON</button>
+          <button id="btn-popup" class="ctrl-btn active">단어 팝업 ON</button>
+          <button id="btn-blind" class="ctrl-btn">블라인드</button>
+          <button id="btn-loop" class="ctrl-btn">한 문장 반복</button>
+          <button id="btn-bed-ccw" class="ctrl-btn" title="왼쪽 -90° 회전 토글">침대 좌 ↺</button>
+          <button id="btn-bed-cw" class="ctrl-btn" title="오른쪽 90° 회전 토글">침대 우 ↻</button>
+          <button id="btn-fs" class="ctrl-btn" title="전체화면 전환 (단축키 F)">전체화면</button>
+        </div>
+        <div class="btn-group">
+          <button id="btn-prev" class="ctrl-btn">← 이전</button>
+          <button id="btn-replay" class="ctrl-btn">↻ 다시</button>
+          <button id="btn-next" class="ctrl-btn">다음 →</button>
+          <select id="speed-select" class="speed-select" aria-label="재생 속도">
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
+        <button class="tab-btn" data-tab="vocab">단어·문법장 검색</button>
+      </div>
+
+      <div id="panel-subtitles" class="panel active">
+        <div class="section-bar">
+          <select id="scene-select" class="scene-select" aria-label="장면 선택"></select>
+          <div class="page-nav">
+            <button id="track-badge" class="track-badge" title="클릭하면 자동 트래킹 재개">트래킹 정지</button>
+            <button id="page-prev" class="page-btn">‹ 이전</button>
+            <span id="page-indicator">1 / 1</span>
+            <button id="page-next" class="page-btn">다음 ›</button>
+          </div>
+        </div>
+        <div id="paged-cues" class="paged-cues"></div>
+      </div>
+
+      <div id="panel-vocab" class="panel">
+        <div class="vocab-search-wrap">
+          <input
+            type="text"
+            id="vocab-search"
+            class="vocab-search"
+            placeholder="원어, 병음, 한국어 뜻으로 검색..."
+            autocomplete="off"
+          />
+          <button id="btn-grammar-only" class="vocab-filter">문법만</button>
+        </div>
+        <div id="vocab-list" class="vocab-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="word-popover" class="word-popover" role="tooltip">
+    <div class="pop-head">
+      <span id="pop-key" class="pop-key"></span>
+      <span id="pop-py" class="pop-py"></span>
+    </div>
+    <div id="pop-ko" class="pop-ko"></div>
+    <div id="pop-note" class="pop-note"></div>
+  </div>
+
+  <script>
+    let CURRENT_SLUG = "";
+    let VIDEO_ID = "";
+    let SEGMENT_START = 0;
+    let IS_ZH = true;
+    let SCENES = [];
+    let CUES = [];
+    let DICT = [];
+    let DICT_MAP = new Map();
+    let DICT_REGEX = null;
+
+    let ytApiReady = false;
+    let dataReady = false;
+    let player = null;
+    let isPlayerReady = false;
+    let activeIdx = -1;
+    let currentPage = -1;
+    let autoTrack = true;
+    let loopMode = false;
+    let popupEnabled = true;
+    let grammarOnly = false;
+    let pollTimer = null;
+    let hoverTimer = null;
+    let lastSavedSec = -1;
+
+    const PAGE_SIZE = 4;
+    const PREFS_KEY = "yt_ci_player_prefs_v1";
+
+    function loadPrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function savePrefs(patch) {
+      try {
+        const next = { ...loadPrefs(), ...patch };
+        localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+      } catch {}
+    }
+
+    function getSavedPos(slug) {
+      try {
+        const v = parseFloat(localStorage.getItem(`yt_ci_pos_${slug}`));
+        return Number.isFinite(v) && v > 0 ? v : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function savePos(slug, sec) {
+      try {
+        localStorage.setItem(`yt_ci_pos_${slug}`, String(Math.floor(sec)));
+      } catch {}
+    }
+
+    function stripTones(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function annotateText(text) {
+      if (!DICT_REGEX) return text;
+      return text.replace(DICT_REGEX, (match) => {
+        return `<span class="gloss-token" data-word="${match.toLowerCase()}">${match}</span>`;
+      });
+    }
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function getSceneIndexForCue(sec) {
+      if (!SCENES.length) return -1;
+      let matched = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        if (sec >= SCENES[i].start) matched = i;
+      }
+      return matched;
+    }
+
+    function setAutoTrack(enabled) {
+      autoTrack = enabled;
+      const badge = document.getElementById("track-badge");
+      if (badge) badge.classList.toggle("visible", !enabled);
+    }
+
+    const popoverEl = document.getElementById("word-popover");
+    const popKey = document.getElementById("pop-key");
+    const popPy = document.getElementById("pop-py");
+    const popKo = document.getElementById("pop-ko");
+    const popNote = document.getElementById("pop-note");
+
+    function showPopover(tokenEl) {
+      if (!popupEnabled) return;
+      const entry = DICT_MAP.get(tokenEl.dataset.word);
+      if (!entry) return;
+
+      popKey.textContent = entry.key;
+      popPy.textContent = IS_ZH && entry.py ? entry.py : "";
+      popKo.textContent = entry.ko;
+      if (entry.note) {
+        popNote.textContent = entry.note;
+        popNote.style.display = "block";
+      } else {
+        popNote.style.display = "none";
+      }
+
+      popoverEl.classList.add("visible");
+      const rect = tokenEl.getBoundingClientRect();
+      const popRect = popoverEl.getBoundingClientRect();
+
+      let top = rect.top - popRect.height - 8;
+      if (top < 8) top = rect.bottom + 8;
+
+      let left = rect.left + rect.width / 2 - popRect.width / 2;
+      left = Math.max(10, Math.min(window.innerWidth - popRect.width - 10, left));
+
+      popoverEl.style.top = `${top}px`;
+      popoverEl.style.left = `${left}px`;
+    }
+
+    function hidePopover() {
+      clearTimeout(hoverTimer);
+      popoverEl.classList.remove("visible");
+    }
+
+    const pagedCuesEl = document.getElementById("paged-cues");
+    pagedCuesEl.addEventListener("mouseover", (e) => {
+      const token = e.target.closest(".gloss-token");
+      if (!token || !popupEnabled) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => showPopover(token), 160);
+    });
+
+    pagedCuesEl.addEventListener("mouseout", (e) => {
+      if (e.target.closest(".gloss-token")) hidePopover();
+    });
+
+    function renderPage(pageIdx) {
+      hidePopover();
+      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      pageIdx = Math.max(0, Math.min(totalPages - 1, pageIdx));
+      currentPage = pageIdx;
+
+      const startIdx = pageIdx * PAGE_SIZE;
+      const endIdx = Math.min(CUES.length, startIdx + PAGE_SIZE);
+      pagedCuesEl.innerHTML = "";
+
+      if (CUES.length === 0) return;
+      const scIdx = getSceneIndexForCue(CUES[startIdx].s);
+      const sceneSelectEl = document.getElementById("scene-select");
+      if (sceneSelectEl && scIdx >= 0) sceneSelectEl.value = String(scIdx);
+      document.getElementById("page-indicator").textContent = `${pageIdx + 1} / ${totalPages}`;
+
+      for (let i = startIdx; i < endIdx; i++) {
+        const cue = CUES[i];
+        const row = document.createElement("div");
+        row.className = "cue-row" + (i === activeIdx ? " active" : "");
+        row.dataset.idx = i;
+        row.innerHTML = `
+          <div class="cue-time">${fmtTime(cue.s)}</div>
+          <div>
+            <div class="cue-text">${annotateText(cue.text)}</div>
+            ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
+            <div class="cue-ko ko-text">${cue.ko || ""}</div>
+          </div>
+        `;
+        row.addEventListener("click", () => {
+          setAutoTrack(true);
+          seekToCue(i, true);
+        });
+        pagedCuesEl.appendChild(row);
+      }
+    }
+
+    function renderVocabList(query = "") {
+      const container = document.getElementById("vocab-list");
+      const q = stripTones(query.trim());
+
+      const filtered = DICT.filter((item) => {
+        if (grammarOnly && !item.grammar) return false;
+        if (!q) return true;
+        return (
+          item.key.toLowerCase().includes(q) ||
+          stripTones(item.py || "").includes(q) ||
+          (item.ko || "").toLowerCase().includes(q) ||
+          (item.note && item.note.toLowerCase().includes(q))
+        );
+      });
+
+      container.innerHTML = "";
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="vocab-empty">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "vocab-row";
+        row.innerHTML = `
+          <div class="vocab-main">
+            <div class="vocab-head">
+              <span class="vocab-key">${item.key}</span>
+              ${IS_ZH && item.py ? `<span class="vocab-py py-text">${item.py}</span>` : ""}
+              ${item.grammar ? `<span class="vocab-tag">· 문법</span>` : ""}
+            </div>
+            <div class="vocab-ko ko-text">${item.ko}</div>
+            ${item.note ? `<div class="vocab-note">${item.note}</div>` : ""}
+          </div>
+          <button class="jump-btn">▶ ${fmtTime(item.t)}</button>
+        `;
+        row.querySelector(".jump-btn").addEventListener("click", () => seekToTime(item.t, true));
+        container.appendChild(row);
+      });
+    }
+
+    function setActiveCue(idx) {
+      if (idx === activeIdx) return;
+      activeIdx = idx;
+
+      const targetPage = Math.floor(idx / PAGE_SIZE);
+      if (targetPage !== currentPage) {
+        renderPage(targetPage);
+      } else {
+        document.querySelectorAll("#paged-cues .cue-row.active").forEach((el) => el.classList.remove("active"));
+        const row = document.querySelector(`#paged-cues .cue-row[data-idx="${idx}"]`);
+        if (row) row.classList.add("active");
+      }
+    }
+
+    function seekToCue(idx, autoPlay = true) {
+      if (idx < 0 || idx >= CUES.length) return;
+      setAutoTrack(true);
+      setActiveCue(idx);
+      seekToTime(CUES[idx].s, autoPlay);
+    }
+
+    function seekToTime(sec, autoPlay = true) {
+      if (!isPlayerReady || !player) return;
+      player.seekTo(sec, true);
+      if (autoPlay) player.playVideo();
+    }
+
+    function findCueAtTime(t) {
+      for (let i = 0; i < CUES.length; i++) {
+        if (t >= CUES[i].s && t <= CUES[i].e) return i;
+      }
+      for (let i = CUES.length - 1; i >= 0; i--) {
+        if (t >= CUES[i].s) return i;
+      }
+      return 0;
+    }
+
+    function startPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        if (!isPlayerReady || !player) return;
+        if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+
+        const t = player.getCurrentTime();
+        if (Math.abs(t - lastSavedSec) >= 3) {
+          lastSavedSec = t;
+          savePos(CURRENT_SLUG, t);
+        }
+
+        if (loopMode && activeIdx >= 0) {
+          const curr = CUES[activeIdx];
+          if (t >= curr.e - 0.05) {
+            player.seekTo(curr.s, true);
+            return;
+          }
+        }
+
+        if (autoTrack) {
+          const idx = findCueAtTime(t);
+          if (idx !== activeIdx) setActiveCue(idx);
+        }
+      }, 120);
+    }
+
+    function mountYTPlayer() {
+      if (!ytApiReady || !dataReady || !VIDEO_ID || player) return;
+      const pVars = { controls: 1, fs: 1, rel: 0, cc_load_policy: 0 };
+      if (window.location.protocol.startsWith("http")) {
+        pVars.origin = window.location.origin;
+      }
+      const savedPos = getSavedPos(CURRENT_SLUG);
+      const startAt = savedPos > 0 ? savedPos : SEGMENT_START;
+      if (startAt > 0) pVars.start = Math.floor(startAt);
+
+      player = new YT.Player("yt-player", {
+        host: "https://www.youtube-nocookie.com",
+        width: "100%",
+        height: "100%",
+        videoId: VIDEO_ID,
+        playerVars: pVars,
+        events: {
+          onReady: () => {
+            isPlayerReady = true;
+            const prefs = loadPrefs();
+            if (prefs.speed) player.setPlaybackRate(parseFloat(prefs.speed));
+            if (startAt > 0) setActiveCue(findCueAtTime(startAt));
+            startPolling();
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      mountYTPlayer();
+    };
+
+    const btnPinyin = document.getElementById("btn-pinyin");
+    const btnKo = document.getElementById("btn-ko");
+    const btnPopup = document.getElementById("btn-popup");
+    const btnBlind = document.getElementById("btn-blind");
+    const btnLoop = document.getElementById("btn-loop");
+    const btnBedCcw = document.getElementById("btn-bed-ccw");
+    const btnBedCw = document.getElementById("btn-bed-cw");
+    const btnFs = document.getElementById("btn-fs");
+    const speedSelect = document.getElementById("speed-select");
+    const vocabSearch = document.getElementById("vocab-search");
+    const btnGrammarOnly = document.getElementById("btn-grammar-only");
+
+    function applyPrefs() {
+      const prefs = loadPrefs();
+      if (prefs.hidePinyin && IS_ZH) {
+        document.body.classList.add("hide-pinyin");
+        btnPinyin.classList.remove("active");
+        btnPinyin.textContent = "병음 OFF";
+      }
+      if (prefs.hideKo) {
+        document.body.classList.add("hide-ko");
+        btnKo.classList.remove("active");
+        btnKo.textContent = "한국어 OFF";
+      }
+      if (prefs.popupEnabled === false) {
+        popupEnabled = false;
+        document.body.classList.add("popup-off");
+        btnPopup.classList.remove("active");
+        btnPopup.textContent = "단어 팝업 OFF";
+      }
+      if (prefs.speed) {
+        speedSelect.value = String(prefs.speed);
+      }
+    }
+
+    btnPinyin.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-pinyin");
+      btnPinyin.classList.toggle("active", !hidden);
+      btnPinyin.textContent = hidden ? "병음 OFF" : "병음 ON";
+      savePrefs({ hidePinyin: hidden });
+    });
+
+    btnKo.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-ko");
+      btnKo.classList.toggle("active", !hidden);
+      btnKo.textContent = hidden ? "한국어 OFF" : "한국어 ON";
+      savePrefs({ hideKo: hidden });
+    });
+
+    btnPopup.addEventListener("click", () => {
+      popupEnabled = !popupEnabled;
+      document.body.classList.toggle("popup-off", !popupEnabled);
+      btnPopup.classList.toggle("active", popupEnabled);
+      btnPopup.textContent = popupEnabled ? "단어 팝업 ON" : "단어 팝업 OFF";
+      if (!popupEnabled) hidePopover();
+      savePrefs({ popupEnabled });
+    });
+
+    btnBlind.addEventListener("click", () => {
+      const blind = document.body.classList.toggle("blind-mode");
+      btnBlind.classList.toggle("active", blind);
+    });
+
+    btnLoop.addEventListener("click", () => {
+      loopMode = !loopMode;
+      btnLoop.classList.toggle("active", loopMode);
+    });
+
+    let bedMode = "off";
+
+    function setBedMode(nextMode) {
+      bedMode = bedMode === nextMode ? "off" : nextMode;
+      document.body.classList.remove("bed-cw", "bed-ccw");
+      if (bedMode === "cw") document.body.classList.add("bed-cw");
+      if (bedMode === "ccw") document.body.classList.add("bed-ccw");
+      btnBedCcw.classList.toggle("active", bedMode === "ccw");
+      btnBedCw.classList.toggle("active", bedMode === "cw");
+      hidePopover();
+    }
+
+    btnBedCcw.addEventListener("click", () => setBedMode("ccw"));
+    btnBedCw.addEventListener("click", () => setBedMode("cw"));
+
+    btnFs.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const isFs = Boolean(document.fullscreenElement);
+      btnFs.classList.toggle("active", isFs);
+      btnFs.textContent = isFs ? "전체화면 해제" : "전체화면";
+    });
+
+    btnGrammarOnly.addEventListener("click", () => {
+      grammarOnly = !grammarOnly;
+      btnGrammarOnly.classList.toggle("active", grammarOnly);
+      renderVocabList(vocabSearch.value);
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => seekToCue(Math.max(0, activeIdx - 1), true));
+    document.getElementById("btn-replay").addEventListener("click", () => seekToCue(Math.max(0, activeIdx), true));
+    document.getElementById("btn-next").addEventListener("click", () => seekToCue(Math.min(CUES.length - 1, activeIdx + 1), true));
+
+    speedSelect.addEventListener("change", (e) => {
+      const val = parseFloat(e.target.value);
+      savePrefs({ speed: val });
+      if (isPlayerReady && player) player.setPlaybackRate(val);
+    });
+
+    document.getElementById("page-prev").addEventListener("click", () => {
+      if (currentPage > 0) {
+        setAutoTrack(false);
+        renderPage(currentPage - 1);
+      }
+    });
+    document.getElementById("page-next").addEventListener("click", () => {
+      const totalPages = Math.ceil(CUES.length / PAGE_SIZE);
+      if (currentPage < totalPages - 1) {
+        setAutoTrack(false);
+        renderPage(currentPage + 1);
+      }
+    });
+
+    document.getElementById("track-badge").addEventListener("click", () => {
+      setAutoTrack(true);
+      if (isPlayerReady && player) {
+        const idx = findCueAtTime(player.getCurrentTime());
+        activeIdx = -1;
+        setActiveCue(idx);
+      } else if (activeIdx >= 0) {
+        renderPage(Math.floor(activeIdx / PAGE_SIZE));
+      }
+    });
+
+    document.getElementById("scene-select").addEventListener("change", (e) => {
+      const scIdx = parseInt(e.target.value, 10);
+      const sc = SCENES[scIdx];
+      if (!sc) return;
+      const cueIdx = findCueAtTime(sc.start);
+      seekToCue(cueIdx, true);
+    });
+
+    let wheelAccum = 0;
+    let lastWheelAt = 0;
+    const panelSubtitlesEl = document.getElementById("panel-subtitles");
+    panelSubtitlesEl.addEventListener("wheel", (e) => {
+      if (e.target.closest("select")) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheelAt < 220) return;
+      if (Math.sign(e.deltaY) !== Math.sign(wheelAccum)) wheelAccum = 0;
+      wheelAccum += e.deltaY;
+      if (Math.abs(wheelAccum) < 35) return;
+
+      const dir = wheelAccum > 0 ? 1 : -1;
+      wheelAccum = 0;
+      lastWheelAt = now;
+
+      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      const nextPage = Math.max(0, Math.min(totalPages - 1, currentPage + dir));
+      setAutoTrack(false);
+      if (nextPage !== currentPage) renderPage(nextPage);
+    }, { passive: false });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    vocabSearch.addEventListener("input", (e) => renderVocabList(e.target.value));
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!isPlayerReady) return;
+        if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+        else player.playVideo();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        seekToCue(Math.max(0, activeIdx - 1), true);
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        seekToCue(Math.min(CUES.length - 1, activeIdx + 1), true);
+      } else if (e.key === "r" || e.key === "R") {
+        seekToCue(Math.max(0, activeIdx), true);
+      } else if (e.key === "k" || e.key === "K") {
+        btnKo.click();
+      } else if (IS_ZH && (e.key === "p" || e.key === "P")) {
+        btnPinyin.click();
+      } else if (e.key === "f" || e.key === "F") {
+        btnFs.click();
+      }
+    });
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      let slug = params.get("v");
+
+      try {
+        const mRes = await fetch("data/manifest.json");
+        if (mRes.ok) {
+          const manifest = await mRes.json();
+          const videos = manifest.videos || [];
+          if (!slug && videos.length > 0) {
+            slug = videos[0].slug;
+          }
+          if (videos.length > 0) {
+            const sel = document.getElementById("video-select");
+            sel.innerHTML = videos
+              .map((v) => `<option value="${v.slug}" ${v.slug === slug ? "selected" : ""}>${v.title} (${v.range_label})</option>`)
+              .join("");
+            sel.style.display = "inline-block";
+            sel.addEventListener("change", () => {
+              window.location.search = `?v=${encodeURIComponent(sel.value)}`;
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("manifest.json load failed:", err);
+      }
+
+      if (!slug) {
+        document.getElementById("page-title").textContent = "영상을 선택해 주세요 (?v=<slug>)";
+        return;
+      }
+
+      CURRENT_SLUG = slug;
+      const dRes = await fetch(`data/${encodeURIComponent(slug)}.json`);
+      if (!dRes.ok) {
+        document.getElementById("page-title").textContent = `데이터 로드 실패: data/${slug}.json`;
+        return;
+      }
+
+      const data = await dRes.json();
+      VIDEO_ID = data.video_id;
+      SEGMENT_START = Number(data.start) || 0;
+      IS_ZH = (data.lang || "zh") === "zh";
+      SCENES = data.scenes || [];
+      CUES = data.cues || [];
+      DICT = data.dict || [];
+
+      document.title = `${data.title} — CI 플레이어`;
+      document.getElementById("page-title").textContent = data.title;
+      document.getElementById("range-label").textContent = data.range_label || "";
+      document.getElementById("source-link").href = `https://youtu.be/${VIDEO_ID}`;
+      document.body.classList.add(IS_ZH ? "lang-zh" : "lang-en");
+
+      if (!IS_ZH) {
+        btnPinyin.style.display = "none";
+        document.getElementById("hint-pinyin").style.display = "none";
+        document.body.classList.add("hide-pinyin");
+      }
+
+      DICT_MAP = new Map(DICT.map((d) => [d.key.toLowerCase(), d]));
+      const keys = DICT.map((d) => d.key).sort((a, b) => b.length - a.length);
+      if (keys.length) {
+        const escaped = keys.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+        DICT_REGEX = new RegExp(IS_ZH ? `(${escaped})` : `\\b(${escaped})\\b`, IS_ZH ? "g" : "gi");
+      }
+
+      const sceneSelectEl = document.getElementById("scene-select");
+      if (SCENES.length > 0) {
+        sceneSelectEl.innerHTML = SCENES
+          .map((sc, i) => `<option value="${i}">${sc.title}</option>`)
+          .join("");
+      } else {
+        sceneSelectEl.innerHTML = `<option value="0">전체</option>`;
+      }
+
+      applyPrefs();
+      renderPage(0);
+      renderVocabList();
+
+      dataReady = true;
+      mountYTPlayer();
+    }
+
+    init();
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

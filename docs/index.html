@@ -157,6 +157,24 @@
       flex-shrink: 0;
     }
 
+    .yt-search {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-family: var(--font-ko);
+      color: var(--ink);
+      background: var(--hover-bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .yt-search:focus {
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
     @media (max-width: 640px) {
       .page {
         padding: 32px 16px 72px;
@@ -310,6 +328,76 @@
         </li>
       </ul>
     </section>
+
+    <section>
+      <div class="unit-head">
+        <span class="unit-tag">YOUTUBE CI</span>
+        <h2>실전 영상 쉐도잉 &amp; 자막 플레이어</h2>
+      </div>
+      <input
+        id="yt-ci-search"
+        class="yt-search"
+        type="search"
+        placeholder="영상 제목·구간 검색..."
+        autocomplete="off"
+      />
+      <ul id="yt-ci-list" class="lesson-list">
+        <li class="lesson-item">
+          <a class="lesson-link" href="youtube/player.html">
+            <span class="lesson-num">CI</span>
+            <span class="lesson-title">YouTube CI 플레이어 열기</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
+
+  <script>
+    (async function loadYouTubeManifest() {
+      const listEl = document.getElementById("yt-ci-list");
+      const searchEl = document.getElementById("yt-ci-search");
+      let videos = [];
+
+      function render(q = "") {
+        const kw = q.trim().toLowerCase();
+        const filtered = kw
+          ? videos.filter(
+              (v) =>
+                (v.title || "").toLowerCase().includes(kw) ||
+                (v.slug || "").toLowerCase().includes(kw) ||
+                (v.range_label || "").toLowerCase().includes(kw)
+            )
+          : videos;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">검색 결과가 없습니다.</span></div></li>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(
+            (v, i) => `
+          <li class="lesson-item">
+            <a class="lesson-link" href="youtube/player.html?v=${encodeURIComponent(v.slug)}">
+              <span class="lesson-num">Y-${i + 1}</span>
+              <span class="lesson-title">${v.title}</span>
+              <span class="lesson-status">${v.range_label || ""}</span>
+            </a>
+          </li>`
+          )
+          .join("");
+      }
+
+      try {
+        const res = await fetch("youtube/data/manifest.json");
+        if (!res.ok) return;
+        const manifest = await res.json();
+        videos = manifest.videos || [];
+        if (!videos.length) return;
+        render();
+        searchEl.addEventListener("input", (e) => render(e.target.value));
+      } catch {}
+    })();
+  </script>
 </body>
 </html>

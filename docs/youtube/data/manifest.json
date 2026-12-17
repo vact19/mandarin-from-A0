@@ -1,0 +1,14 @@
+{
+  "videos": [
+    {
+      "slug": "huanghuang",
+      "video_id": "47_ibn2MDLI",
+      "lang": "zh",
+      "title": "黄黄的一天",
+      "range_label": "전체 (0:00–31:31)",
+      "start": 0,
+      "end": 1900.0,
+      "cue_count": 658
+    }
+  ]
+}
