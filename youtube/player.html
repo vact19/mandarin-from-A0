@@ -580,26 +580,104 @@
     }
 
     @media (max-width: 960px) {
-      .shortcuts-hint {
+      header {
+        position: static;
+        padding: 8px 12px;
+      }
+
+      .title-group {
+        gap: 6px;
+      }
+
+      header h1 {
+        font-size: 0.92rem;
+      }
+
+      .shortcuts-hint,
+      #btn-bed-ccw,
+      #btn-bed-cw {
         display: none;
       }
 
       .workspace {
-        grid-template-columns: 1fr;
-        padding: 10px 12px 24px;
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 8px 20px;
+        gap: 8px;
+        align-items: stretch;
       }
 
       .left-col {
-        position: static;
+        display: contents;
+      }
+
+      .player-card {
+        order: 1;
       }
 
       .right-col {
+        order: 2;
         min-height: auto;
       }
 
-      .cue-text {
-        font-size: 1.1rem;
+      .controls {
+        order: 3;
+        padding: 8px 10px;
+        gap: 6px;
+      }
+
+      .ctrl-btn,
+      .speed-select {
+        font-size: 0.76rem;
+        padding: 5px 8px;
+      }
+
+      .tab-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+
+      .section-bar {
+        padding: 6px 10px;
+        gap: 6px;
+        font-size: 0.76rem;
+      }
+
+      .scene-select {
+        font-size: 0.76rem;
+        max-width: 170px;
+      }
+
+      .paged-cues {
+        padding: 6px 8px 10px;
+        gap: 4px;
+      }
+
+      .cue-row {
+        grid-template-columns: 36px 1fr;
+        gap: 6px;
+        padding: 8px 8px;
+      }
+
+      .cue-time {
+        font-size: 0.7rem;
+        padding-top: 3px;
+      }
+
+      .cue-text,
+      body.lang-zh .cue-text {
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+
+      .cue-py {
+        font-size: 0.78rem;
+        margin-top: 1px;
+      }
+
+      .cue-ko {
+        font-size: 0.82rem;
+        margin-top: 2px;
       }
     }
 
@@ -708,7 +786,7 @@
 
     <aside class="right-col">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
+        <button id="tab-subtitles" class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
         <button class="tab-btn" data-tab="vocab">단어·문법장 검색</button>
       </div>
 
@@ -775,8 +853,27 @@
     let hoverTimer = null;
     let lastSavedSec = -1;
 
-    const PAGE_SIZE = 4;
+    const mobileQuery = window.matchMedia("(max-width: 960px)");
+    function getPageSize() {
+      return mobileQuery.matches ? 3 : 4;
+    }
+    let PAGE_SIZE = getPageSize();
     const PREFS_KEY = "yt_ci_player_prefs_v1";
+
+    function syncPageSize() {
+      const next = getPageSize();
+      const tabSub = document.getElementById("tab-subtitles");
+      if (tabSub) tabSub.textContent = `자막 (${next}줄)`;
+      if (next !== PAGE_SIZE) {
+        PAGE_SIZE = next;
+        if (CUES.length > 0) {
+          const targetPage = activeIdx >= 0 ? Math.floor(activeIdx / PAGE_SIZE) : 0;
+          renderPage(targetPage);
+        }
+      }
+    }
+    mobileQuery.addEventListener("change", syncPageSize);
+    syncPageSize();
 
     function loadPrefs() {
       try {
