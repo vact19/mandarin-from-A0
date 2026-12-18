@@ -751,6 +751,19 @@
       color: var(--text-muted);
       font-size: 0.82rem;
     }
+
+    .note-dot {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      padding: 0 4px;
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
@@ -1055,12 +1068,22 @@
         const row = document.createElement("div");
         row.className = "cue-row" + (i === activeIdx ? " active" : "");
         row.dataset.idx = i;
+        const pointsHtml = (cue.points || []).length
+          ? `<div class="mining-section-title">핵심 포인트</div><ul class="mining-points">${cue.points
+              .map((p) => `<li>${p.key ? `<strong>${p.key}</strong>: ` : ""}${p.desc || ""}</li>`)
+              .join("")}</ul>`
+          : "";
+        const ctxHtml = cue.context
+          ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
+          : "";
+        const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
         row.innerHTML = `
-          <div class="cue-time">${fmtTime(cue.s)}</div>
+          <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
           <div>
             <div class="cue-text">${annotateText(cue.text)}</div>
             ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
             <div class="cue-ko ko-text">${cue.ko || ""}</div>
+            ${detailHtml}
           </div>
         `;
         row.addEventListener("click", () => {
