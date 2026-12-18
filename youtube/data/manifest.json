@@ -65,6 +65,26 @@
       "range_label": "핵심 5문장",
       "mode": "mining",
       "lang": "en"
+    },
+    {
+      "slug": "pliny-1",
+      "video_id": "5L5tjscy85U",
+      "lang": "en",
+      "title": "Pliny Explains it All (Books I-II) — Sam O'Nella",
+      "range_label": "전체 (0:00–24:27)",
+      "start": 0.0,
+      "end": 1467.16,
+      "cue_count": 368
+    },
+    {
+      "slug": "pliny-2",
+      "video_id": "_kgTL-Z9sBU",
+      "lang": "en",
+      "title": "Pliny Explains it All 2: MAN — Sam O'Nella",
+      "range_label": "전체 (0:00–22:56)",
+      "start": 0.0,
+      "end": 1378.44,
+      "cue_count": 339
     }
   ]
 }
