@@ -1,0 +1,235 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "VZ5z7QflNEs",
+  "title": "Baby Superpowers",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "Now I think we can all agree, generally babies suck at most things, either literally or figuratively.",
+      "ko": "이제 우리 모두 인정하겠지만, 대체로 아기들은 말 그대로든 비유적으로든 대부분의 일에 지독하게 무능해.",
+      "points": [
+        {
+          "key": "suck at ~",
+          "desc": "~을 지독하게 못하다, 서투르다 (원어민들이 구어로 정말 자주 쓰는 표현)"
+        },
+        {
+          "key": "either A or B",
+          "desc": "A이거나 B이거나"
+        },
+        {
+          "key": "literally or figuratively",
+          "desc": "말(문자) 그대로이거나, 아니면 비유적이거나 (영미권에서 언어유희나 논리 전개 시 단골로 쓰이는 대구 표현)"
+        }
+      ],
+      "context": "영상 인트로에서 아기가 젖이나 젖병을 입으로 빠는(suck) 물리적 행위와 무언가를 형편없이 못한다는 속어(suck)를 결합한 샘오넬라 특유의 위트 넘치는 언어유희로 청자의 주의를 단숨에 사로잡는 문장이야.",
+      "s": 10.6,
+      "e": 17.39
+    },
+    {
+      "text": "They're able to support their entire body weight with just one hand, which is more than a lot of adults can do.",
+      "ko": "아기들은 한 손만으로도 자기 체중 전체를 지탱할 수 있는데, 이건 성인들 중에서도 상당수가 못 해내는 일이지.",
+      "points": [
+        {
+          "key": "support one's weight",
+          "desc": "체중/무게를 지탱하다"
+        },
+        {
+          "key": ", which is more than ~",
+          "desc": "관계대명사 계속적 용법(, which)으로 앞 절 전체를 부연하면서 비교급(`more than`)으로 연결 (\"이는 ~가 할 수 있는 것 이상이다\")"
+        },
+        {
+          "key": "a lot of + 복수명사",
+          "desc": "많은 ~"
+        }
+      ],
+      "context": "아기의 놀라운 파악 반사(Palmar grasp reflex) 능력을 설명하며, 성인과 직관적으로 비교해 아기의 숨겨진 슈퍼파워를 팩트와 감탄을 담아 깔끔하게 전달해.",
+      "s": 63.91,
+      "e": 69.98
+    },
+    {
+      "text": "Anyway, because of this, it's speculated that babies actually got their firm grasp from our ape ancestors millions of years ago...",
+      "ko": "어쨌든 이 때문에, 아기들이 실은 수백만 년 전 우리 유인원 조상들로부터 그 단단한 악력을 물려받았을 것으로 추정돼.",
+      "points": [
+        {
+          "key": "it is speculated that + 절",
+          "desc": "~라고 추측/추정된다 (가설이나 학술적 견해를 객관적으로 전달할 때 격식체와 구어체 모두 애용되는 가주어 구문)"
+        },
+        {
+          "key": "firm grasp",
+          "desc": "단단한 악력/쥐기 (물리적인 악력 외에도 '지식에 대한 확고한 이해/장악'이라는 비유로도 자주 쓰임)"
+        },
+        {
+          "key": "ape ancestors",
+          "desc": "유인원 조상"
+        }
+      ],
+      "context": "아기가 왜 이런 힘을 갖고 태어났는지에 대한 진화론적 기원을 설명하면서, 학술적인 추론 표현(`it is speculated that`)을 스토리텔링에 자연스럽게 녹여낸 문장이야.",
+      "s": 81.98,
+      "e": 88.88
+    },
+    {
+      "text": "People are terrible at keeping their basic sense of right and wrong unless their society maintains it for them.",
+      "ko": "사람들은 사회가 대신 붙잡아주지 않는 한, 기본적인 옳고 그름에 대한 감각을 지키는 데 지극히 서툴러.",
+      "points": [
+        {
+          "key": "be terrible at ~ing",
+          "desc": "~하는 데 젬병이다, 극도로 서툴다 (`be bad at`보다 훨씬 강하고 생생한 구어적 뉘앙스)"
+        },
+        {
+          "key": "sense of right and wrong",
+          "desc": "시비분별력, 선악을 구분하는 도덕 감각"
+        },
+        {
+          "key": "unless + 주어 + 동사",
+          "desc": "~하지 않는 한 (if not과 같은 조건절 접속사)"
+        },
+        {
+          "key": "maintain",
+          "desc": "유지하다, 지속시키다"
+        }
+      ],
+      "context": "성인들이 스스로 도덕적이라 자부하지만, 실제로는 사회적 제도나 감시가 없으면 얼마나 쉽게 도덕적 판단력을 상실하는지 날카롭게 일침을 가하는 철학적 명문장이야.",
+      "s": 159.85,
+      "e": 165.59
+    },
+    {
+      "text": "You see, babies lack the mental capacity to justify atrocities with bullshit like 'it's about the greater good'.",
+      "ko": "보다시피 아기들은 '대의를 위해서' 같은 개소리로 잔학 행위를 정당화할 만한 (사악한) 정신적 능력이 결여되어 있거든.",
+      "points": [
+        {
+          "key": "lack the mental capacity to ~",
+          "desc": "~할 정신적/지적 역량이 부족하다 (보통 지능적 한계를 뜻하지만, 여기서는 '궤변을 늘어놓을 간사함이 없다'는 역설적인 칭찬으로 활용)"
+        },
+        {
+          "key": "justify atrocities",
+          "desc": "잔혹 행위/만행을 정당화하다"
+        },
+        {
+          "key": "the greater good",
+          "desc": "(공리주의적) 대의, 더 큰 공익 (정치인이나 독재자들이 희생을 합리화할 때 단골로 쓰는 명분)"
+        }
+      ],
+      "context": "정치적 선동이나 대의명분으로 학살과 폭력을 합리화하는 어른들의 위선적인 사회를 비판하며, 편견 없는 아기들의 순수함과 극적으로 대비시키는 이 영상의 최고 하이라이트 문장이야.",
+      "s": 181.12,
+      "e": 187.86
+    }
+  ],
+  "dict": [
+    {
+      "key": "suck at ~",
+      "ko": "~을 지독하게 못하다, 서투르다 (원어민들이 구어로 정말 자주 쓰는 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 10.6
+    },
+    {
+      "key": "either A or B",
+      "ko": "A이거나 B이거나",
+      "note": "",
+      "grammar": false,
+      "t": 10.6
+    },
+    {
+      "key": "literally or figuratively",
+      "ko": "말(문자) 그대로이거나, 아니면 비유적이거나 (영미권에서 언어유희나 논리 전개 시 단골로 쓰이는 대구 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 10.6
+    },
+    {
+      "key": "support one's weight",
+      "ko": "체중/무게를 지탱하다",
+      "note": "",
+      "grammar": false,
+      "t": 63.91
+    },
+    {
+      "key": ", which is more than ~",
+      "ko": "관계대명사 계속적 용법(, which)으로 앞 절 전체를 부연하면서 비교급(`more than`)으로 연결 (\"이는 ~가 할 수 있는 것 이상이다\")",
+      "note": "",
+      "grammar": false,
+      "t": 63.91
+    },
+    {
+      "key": "a lot of + 복수명사",
+      "ko": "많은 ~",
+      "note": "",
+      "grammar": false,
+      "t": 63.91
+    },
+    {
+      "key": "it is speculated that + 절",
+      "ko": "~라고 추측/추정된다 (가설이나 학술적 견해를 객관적으로 전달할 때 격식체와 구어체 모두 애용되는 가주어 구문)",
+      "note": "",
+      "grammar": false,
+      "t": 81.98
+    },
+    {
+      "key": "firm grasp",
+      "ko": "단단한 악력/쥐기 (물리적인 악력 외에도 '지식에 대한 확고한 이해/장악'이라는 비유로도 자주 쓰임)",
+      "note": "",
+      "grammar": false,
+      "t": 81.98
+    },
+    {
+      "key": "ape ancestors",
+      "ko": "유인원 조상",
+      "note": "",
+      "grammar": false,
+      "t": 81.98
+    },
+    {
+      "key": "be terrible at ~ing",
+      "ko": "~하는 데 젬병이다, 극도로 서툴다 (`be bad at`보다 훨씬 강하고 생생한 구어적 뉘앙스)",
+      "note": "",
+      "grammar": false,
+      "t": 159.85
+    },
+    {
+      "key": "sense of right and wrong",
+      "ko": "시비분별력, 선악을 구분하는 도덕 감각",
+      "note": "",
+      "grammar": false,
+      "t": 159.85
+    },
+    {
+      "key": "unless + 주어 + 동사",
+      "ko": "~하지 않는 한 (if not과 같은 조건절 접속사)",
+      "note": "",
+      "grammar": false,
+      "t": 159.85
+    },
+    {
+      "key": "maintain",
+      "ko": "유지하다, 지속시키다",
+      "note": "",
+      "grammar": false,
+      "t": 159.85
+    },
+    {
+      "key": "lack the mental capacity to ~",
+      "ko": "~할 정신적/지적 역량이 부족하다 (보통 지능적 한계를 뜻하지만, 여기서는 '궤변을 늘어놓을 간사함이 없다'는 역설적인 칭찬으로 활용)",
+      "note": "",
+      "grammar": false,
+      "t": 181.12
+    },
+    {
+      "key": "justify atrocities",
+      "ko": "잔혹 행위/만행을 정당화하다",
+      "note": "",
+      "grammar": false,
+      "t": 181.12
+    },
+    {
+      "key": "the greater good",
+      "ko": "(공리주의적) 대의, 더 큰 공익 (정치인이나 독재자들이 희생을 합리화할 때 단골로 쓰는 명분)",
+      "note": "",
+      "grammar": false,
+      "t": 181.12
+    }
+  ]
+}

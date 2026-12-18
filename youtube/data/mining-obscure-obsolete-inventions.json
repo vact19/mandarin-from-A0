@@ -1,0 +1,283 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "K_NRBkJtNAI",
+  "title": "Obscure Obsolete Inventions",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "If I learned anything from my middle school career, it's that what may seem like a good idea initially will often be remembered only as a foolish mistake.",
+      "ko": "내 중학교 시절에서 배운 게 하나라도 있다면, 처음에는 좋은 아이디어처럼 보이는 것도 결국엔 바보 같은 실수로만 기억되기 십상이라는 점이야.",
+      "points": [
+        {
+          "key": "If I learned anything from [A], it's that [B]",
+          "desc": "\"내가 A에서 배운 게 하나라도 있다면, 그건 바로 B라는 사실이다\" (자신의 경험에서 얻은 교훈이나 깨달음을 강조할 때 원어민들이 입버릇처럼 쓰는 매우 세련된 도입 구문이야. 발표나 일상 대화에서 유용함)"
+        },
+        {
+          "key": "what may seem like [명사]",
+          "desc": "\"~처럼 보일 수도 있는 것\" (관계대명사 `what`이 이끄는 명사절로 주어 역할을 해. `seem like + 명사`는 '~처럼 보이다/느껴지다'라는 뜻)"
+        },
+        {
+          "key": "initially",
+          "desc": "\"처음에는, 초기에는\" (`at first`보다 격식 있고 정돈된 부사로 시간의 흐름에 따른 변화를 대조할 때 자주 쓰임)"
+        },
+        {
+          "key": "be remembered only as [명사]",
+          "desc": "\"~로만 기억되다\" (수동태 표현으로 어떤 사건이나 대상의 씁쓸한 최종 평가를 나타냄)"
+        }
+      ],
+      "context": "영상 도입부에서 과거의 엉뚱하고 쓸모없는 발명품들을 소개하기 전, 화자가 자신의 흑역사 가득한 중학교 시절 경험에 빗대어 유머러스하게 밑밥을 까는 장면이야. '처음엔 다 그럴싸해 보여도 나중엔 흑역사가 된다'는 인생의 진리를 던지며 시청자의 흥미를 유발하고 있어.",
+      "s": 21.06,
+      "e": 28.67
+    },
+    {
+      "text": "These were in vogue for a while before falling out of style a bit of a way into the 20th century, because apparently society started deeming babies more valuable than air conditioners.",
+      "ko": "이것들은 20세기에 접어들어 얼마 지나지 않아 유행이 식기 전까지는 한동안 꽤 인기를 끌었는데, 보아하니 사회가 아기를 에어컨보다 더 귀하다고 여기기 시작했기 때문인 것 같아.",
+      "points": [
+        {
+          "key": "",
+          "desc": "`in vogue` vs `fall out of style`: '유행하는(in vogue)' 상태와 '유행이 지나다/인기가 식다(fall out of style)'라는 상반된 표현이 한 문장에서 대조를 이루는 고급 표현 조합이야. 트렌드 변화를 묘사할 때 필수 어휘야."
+        },
+        {
+          "key": "a bit of a way into [시대/장소]",
+          "desc": "\"~에 접어들어 어느 정도 지나서\" (특정 시점이나 공간 안으로 약간 진입한 지점을 묘사하는 자연스러운 구어적 시간/거리 표현)"
+        },
+        {
+          "key": "deem + 목적어 + 목적격보어(형용사)",
+          "desc": "5형식 구문으로 \"~를 ...하다고 여기다/간주하다\"라는 뜻이야 (`deeming babies more valuable than air conditioners`). `consider`보다 공식적이거나 단정적인 판단의 뉘앙스를 풍겨."
+        },
+        {
+          "key": "apparently",
+          "desc": "\"듣자하니 / 보아하니 / 겉보기에는\" (직접 확인한 게 아니거나, 살짝 비꼬거나 냉소적인 태도로 사실을 전할 때 자주 쓰는 단어)"
+        }
+      ],
+      "context": "창문 밖 철장에 아기를 넣어 공기를 쐬어주던 기괴한 발명품인 '베이비 케이지(Baby Cage)'가 왜 사라졌는지를 설명하는 장면이야. 아기의 안전을 생각해서 사라진 당연한 현상을 두고 \"사회가 아기를 에어컨보다 더 귀하게 여기기 시작해서\"라는 Sam O'Nella 특유의 삐딱하고 냉소적인 블랙 코미디 감성이 돋보여.",
+      "s": 114.59,
+      "e": 124.02
+    },
+    {
+      "text": "Of course, radar came along soon after, rendering these things completely useless beyond looking brutalist as hell.",
+      "ko": "물론 곧이어 레이더가 등장하면서, 이것들은 존나 투박해 보이는 외관 외에는 완전히 무용지물이 되어 버렸지.",
+      "points": [
+        {
+          "key": "come along",
+          "desc": "\"(기술/기회/사람이) 나타나다, 등장하다\" (`appear`보다 일상 대화와 서사에서 훨씬 자연스럽게 쓰이는 구동사)"
+        },
+        {
+          "key": "rendering [목적어] [형용사]",
+          "desc": "분사구문으로 쓰인 5형식 `render` 구문이야. `render + O + Adj`는 \"~를 어떤 상태로 만들다(=make something into a particular state)\"라는 고급 표현으로 격식 있는 글이나 독해에 자주 등장해."
+        },
+        {
+          "key": "beyond -ing",
+          "desc": "\"~하는 것 외에는 (아무것도 아닌)\" (`except for -ing`와 유사하게 한계를 긋는 표현)"
+        },
+        {
+          "key": "as hell",
+          "desc": "구어에서 형용사/부사 뒤에 붙어 \"존나게 / 무지막지하게\" 강조하는 슬랭이야 (`brutalist as hell` = 더럽게 투박하고 거친 콘크리트 덩어리 같은)."
+        }
+      ],
+      "context": "적기 소리를 모아 탐지하던 거대 콘크리트 집음벽 '음향 거울(Acoustic Mirror)'이 레이더 기술의 등장으로 단숨에 콘크리트 폐기물로 전락한 역사를 꼬집는 문장이야. 기능은 완전히 사라졌지만, 그 투박하고 기괴한 비주얼만큼은 록 밴드 앨범 커버처럼 힙하다는 Sam의 자조적인 유머가 담겨 있어.",
+      "s": 171.35,
+      "e": 176.91
+    },
+    {
+      "text": "Apparently, the women didn't like being strapped into a birdcage and having their every minute flaw meticulously laid out in front of them, so this thing never really took off in the end.",
+      "ko": "보아하니 여성들은 새장에 꽁꽁 묶인 채 자신들의 모든 미세한 결점이 눈앞에 낱낱이 까발려지는 걸 좋아하지 않았던 모양이고, 그래서 이 기계는 결국 제대로 뜨지도 못했지.",
+      "points": [
+        {
+          "key": "be strapped into [명사]",
+          "desc": "\"~에 (끈/벨트로) 단단히 묶이다/고정되다\" (안전벨트나 구속 장치에 묶인 답답한 상태를 묘사)"
+        },
+        {
+          "key": "minute flaw",
+          "desc": "여기서 `minute`는 '분(시간)'이 아니라 형용사 [maɪˈnjuːt]로 발음되며 \"극도로 미세한, 극소의\"라는 뜻이야. B2 이상 필수 어휘이자 토플/수능 단골 어휘니 발음과 뜻을 꼭 챙겨둬."
+        },
+        {
+          "key": "meticulously laid out",
+          "desc": "\"꼼꼼하고 치밀하게(meticulously) 펼쳐지다/드러나다(laid out)\" (자신의 외모 단점이 하나하나 데이터로 분석되어 눈앞에 들이밀어지는 상황을 생생하게 묘사)"
+        },
+        {
+          "key": "take off",
+          "desc": "(제품/아이디어가) \"대박 나다, 인기를 얻어 날아오르다\" (비행기가 이륙하듯 인기가 급상승할 때 쓰는 대표적인 필수 구동사)"
+        }
+      ],
+      "context": "여성의 얼굴 골격을 기계로 정밀 측정해 결점을 지적하던 1930년대 뷰티 기구 '뷰티 마이크로미터'가 망한 이유를 설명해. 마치 중세 고문 기구 같은 곳에 얼굴을 가두고 못생긴 부분을 하나하나 팩트 폭행하는데 누가 좋아하겠냐는 상식적인 반문을 유쾌하게 풀어냈어.",
+      "s": 217.03,
+      "e": 225.97
+    },
+    {
+      "text": "Now when you hear a gunshot in the middle of the night, you can rest easy knowing that one way or the other, there's one less pest for you to deal with in the morning.",
+      "ko": "이제 한밤중에 총소리가 들려도, 이러나저러나 아침에 처리해야 할 해충이 한 마리 줄었다는 걸 알고 편안하게 발 뻗고 잘 수 있지.",
+      "points": [
+        {
+          "key": "rest easy",
+          "desc": "\"안심하다, 발 뻗고 자다, 마음 편히 쉬다\" (`rest assured`와 함께 회화에서 걱정하는 상대방을 안심시키거나 스스로 안도할 때 자주 쓰임)"
+        },
+        {
+          "key": "knowing that ...",
+          "desc": "분사구문 (~라는 사실을 알고 있으므로 / 알면서)"
+        },
+        {
+          "key": "one way or the other",
+          "desc": "\"이러나저러나 / 어떻게 되든 간에\" (쥐가 총에 맞아 죽었든 빗나갔든 어쨌든 상황이 끝났다는 식의 뉘앙스)"
+        },
+        {
+          "key": "there is one less [명사]",
+          "desc": "\"~가 하나 줄어들다\" (수량 변화를 나타내는 매우 원어민스러운 패턴으로 `one more ~`의 반대표현)"
+        },
+        {
+          "key": "deal with",
+          "desc": "\"~를 상대하다, 처리하다, 다루다\" (골치 아픈 일이나 대상을 해결할 때 쓰는 필수 구동사)"
+        }
+      ],
+      "context": "쥐를 잡으려고 권총을 통째로 장착해 놓은 무지막지한 발명품 '리볼버 쥐덫'을 소개하며, 밤에 총소리가 탕 나면 \"아, 쥐가 뒤졌거나 적어도 뭔가 결판이 났겠구나\" 하고 안심하면 된다는 미국식 총기 만능주의와 극단적 과잉 대응(overkill)을 비꼬는 배꼽 잡는 명장면이야.",
+      "s": 284.74,
+      "e": 292.95
+    }
+  ],
+  "dict": [
+    {
+      "key": "If I learned anything from [A], it's that [B]",
+      "ko": "\"내가 A에서 배운 게 하나라도 있다면, 그건 바로 B라는 사실이다\" (자신의 경험에서 얻은 교훈이나 깨달음을 강조할 때 원어민들이 입버릇처럼 쓰는 매우 세련된 도입 구문이야. 발표나 일상 대화에서 유용함)",
+      "note": "",
+      "grammar": false,
+      "t": 21.06
+    },
+    {
+      "key": "what may seem like [명사]",
+      "ko": "\"~처럼 보일 수도 있는 것\" (관계대명사 `what`이 이끄는 명사절로 주어 역할을 해. `seem like + 명사`는 '~처럼 보이다/느껴지다'라는 뜻)",
+      "note": "",
+      "grammar": false,
+      "t": 21.06
+    },
+    {
+      "key": "initially",
+      "ko": "\"처음에는, 초기에는\" (`at first`보다 격식 있고 정돈된 부사로 시간의 흐름에 따른 변화를 대조할 때 자주 쓰임)",
+      "note": "",
+      "grammar": false,
+      "t": 21.06
+    },
+    {
+      "key": "be remembered only as [명사]",
+      "ko": "\"~로만 기억되다\" (수동태 표현으로 어떤 사건이나 대상의 씁쓸한 최종 평가를 나타냄)",
+      "note": "",
+      "grammar": false,
+      "t": 21.06
+    },
+    {
+      "key": "a bit of a way into [시대/장소]",
+      "ko": "\"~에 접어들어 어느 정도 지나서\" (특정 시점이나 공간 안으로 약간 진입한 지점을 묘사하는 자연스러운 구어적 시간/거리 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 114.59
+    },
+    {
+      "key": "deem + 목적어 + 목적격보어(형용사)",
+      "ko": "5형식 구문으로 \"~를 ...하다고 여기다/간주하다\"라는 뜻이야 (`deeming babies more valuable than air conditioners`). `consider`보다 공식적이거나 단정적인 판단의 뉘앙스를 풍겨.",
+      "note": "",
+      "grammar": false,
+      "t": 114.59
+    },
+    {
+      "key": "apparently",
+      "ko": "\"듣자하니 / 보아하니 / 겉보기에는\" (직접 확인한 게 아니거나, 살짝 비꼬거나 냉소적인 태도로 사실을 전할 때 자주 쓰는 단어)",
+      "note": "",
+      "grammar": false,
+      "t": 114.59
+    },
+    {
+      "key": "come along",
+      "ko": "\"(기술/기회/사람이) 나타나다, 등장하다\" (`appear`보다 일상 대화와 서사에서 훨씬 자연스럽게 쓰이는 구동사)",
+      "note": "",
+      "grammar": false,
+      "t": 171.35
+    },
+    {
+      "key": "rendering [목적어] [형용사]",
+      "ko": "분사구문으로 쓰인 5형식 `render` 구문이야. `render + O + Adj`는 \"~를 어떤 상태로 만들다(=make something into a particular state)\"라는 고급 표현으로 격식 있는 글이나 독해에 자주 등장해.",
+      "note": "",
+      "grammar": false,
+      "t": 171.35
+    },
+    {
+      "key": "beyond -ing",
+      "ko": "\"~하는 것 외에는 (아무것도 아닌)\" (`except for -ing`와 유사하게 한계를 긋는 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 171.35
+    },
+    {
+      "key": "as hell",
+      "ko": "구어에서 형용사/부사 뒤에 붙어 \"존나게 / 무지막지하게\" 강조하는 슬랭이야 (`brutalist as hell` = 더럽게 투박하고 거친 콘크리트 덩어리 같은).",
+      "note": "",
+      "grammar": false,
+      "t": 171.35
+    },
+    {
+      "key": "be strapped into [명사]",
+      "ko": "\"~에 (끈/벨트로) 단단히 묶이다/고정되다\" (안전벨트나 구속 장치에 묶인 답답한 상태를 묘사)",
+      "note": "",
+      "grammar": false,
+      "t": 217.03
+    },
+    {
+      "key": "minute flaw",
+      "ko": "여기서 `minute`는 '분(시간)'이 아니라 형용사 [maɪˈnjuːt]로 발음되며 \"극도로 미세한, 극소의\"라는 뜻이야. B2 이상 필수 어휘이자 토플/수능 단골 어휘니 발음과 뜻을 꼭 챙겨둬.",
+      "note": "",
+      "grammar": false,
+      "t": 217.03
+    },
+    {
+      "key": "meticulously laid out",
+      "ko": "\"꼼꼼하고 치밀하게(meticulously) 펼쳐지다/드러나다(laid out)\" (자신의 외모 단점이 하나하나 데이터로 분석되어 눈앞에 들이밀어지는 상황을 생생하게 묘사)",
+      "note": "",
+      "grammar": false,
+      "t": 217.03
+    },
+    {
+      "key": "take off",
+      "ko": "(제품/아이디어가) \"대박 나다, 인기를 얻어 날아오르다\" (비행기가 이륙하듯 인기가 급상승할 때 쓰는 대표적인 필수 구동사)",
+      "note": "",
+      "grammar": false,
+      "t": 217.03
+    },
+    {
+      "key": "rest easy",
+      "ko": "\"안심하다, 발 뻗고 자다, 마음 편히 쉬다\" (`rest assured`와 함께 회화에서 걱정하는 상대방을 안심시키거나 스스로 안도할 때 자주 쓰임)",
+      "note": "",
+      "grammar": false,
+      "t": 284.74
+    },
+    {
+      "key": "knowing that ...",
+      "ko": "분사구문 (~라는 사실을 알고 있으므로 / 알면서)",
+      "note": "",
+      "grammar": false,
+      "t": 284.74
+    },
+    {
+      "key": "one way or the other",
+      "ko": "\"이러나저러나 / 어떻게 되든 간에\" (쥐가 총에 맞아 죽었든 빗나갔든 어쨌든 상황이 끝났다는 식의 뉘앙스)",
+      "note": "",
+      "grammar": false,
+      "t": 284.74
+    },
+    {
+      "key": "there is one less [명사]",
+      "ko": "\"~가 하나 줄어들다\" (수량 변화를 나타내는 매우 원어민스러운 패턴으로 `one more ~`의 반대표현)",
+      "note": "",
+      "grammar": false,
+      "t": 284.74
+    },
+    {
+      "key": "deal with",
+      "ko": "\"~를 상대하다, 처리하다, 다루다\" (골치 아픈 일이나 대상을 해결할 때 쓰는 필수 구동사)",
+      "note": "",
+      "grammar": false,
+      "t": 284.74
+    }
+  ]
+}

@@ -332,13 +332,13 @@
     <section>
       <div class="unit-head">
         <span class="unit-tag">YOUTUBE CI</span>
-        <h2>실전 영상 쉐도잉 &amp; 자막 플레이어</h2>
+        <h2>중국어 실전 영상 쉐도잉 &amp; 자막 플레이어</h2>
       </div>
       <input
         id="yt-ci-search"
         class="yt-search"
         type="search"
-        placeholder="영상 제목·구간 검색..."
+        placeholder="중국어 영상 제목·구간 검색..."
         autocomplete="off"
       />
       <ul id="yt-ci-list" class="lesson-list">
@@ -350,52 +350,85 @@
         </li>
       </ul>
     </section>
+
+    <section>
+      <div class="unit-head">
+        <span class="unit-tag">EN MINING</span>
+        <h2>영어 Sentence Mining (핵심 문장 플레이어)</h2>
+      </div>
+      <input
+        id="yt-mining-search"
+        class="yt-search"
+        type="search"
+        placeholder="영어 영상 제목 검색..."
+        autocomplete="off"
+      />
+      <ul id="yt-mining-list" class="lesson-list">
+        <li class="lesson-item">
+          <div class="lesson-link is-pending">
+            <span class="lesson-title">불러오는 중...</span>
+          </div>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <script>
     (async function loadYouTubeManifest() {
-      const listEl = document.getElementById("yt-ci-list");
-      const searchEl = document.getElementById("yt-ci-search");
-      let videos = [];
+      const ciListEl = document.getElementById("yt-ci-list");
+      const ciSearchEl = document.getElementById("yt-ci-search");
+      const miningListEl = document.getElementById("yt-mining-list");
+      const miningSearchEl = document.getElementById("yt-mining-search");
 
-      function render(q = "") {
-        const kw = q.trim().toLowerCase();
-        const filtered = kw
-          ? videos.filter(
-              (v) =>
-                (v.title || "").toLowerCase().includes(kw) ||
-                (v.slug || "").toLowerCase().includes(kw) ||
-                (v.range_label || "").toLowerCase().includes(kw)
+      function bindList(listEl, searchEl, items, prefix) {
+        function render(q = "") {
+          const kw = q.trim().toLowerCase();
+          const filtered = kw
+            ? items.filter(
+                (v) =>
+                  (v.title || "").toLowerCase().includes(kw) ||
+                  (v.slug || "").toLowerCase().includes(kw) ||
+                  (v.range_label || "").toLowerCase().includes(kw)
+              )
+            : items;
+
+          if (!filtered.length) {
+            listEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">검색 결과가 없습니다.</span></div></li>`;
+            return;
+          }
+
+          listEl.innerHTML = filtered
+            .map(
+              (v, i) => `
+            <li class="lesson-item">
+              <a class="lesson-link" href="youtube/player.html?v=${encodeURIComponent(v.slug)}">
+                <span class="lesson-num">${prefix}-${i + 1}</span>
+                <span class="lesson-title">${v.title}</span>
+                <span class="lesson-status">${v.range_label || ""}</span>
+              </a>
+            </li>`
             )
-          : videos;
-
-        if (!filtered.length) {
-          listEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">검색 결과가 없습니다.</span></div></li>`;
-          return;
+            .join("");
         }
 
-        listEl.innerHTML = filtered
-          .map(
-            (v, i) => `
-          <li class="lesson-item">
-            <a class="lesson-link" href="youtube/player.html?v=${encodeURIComponent(v.slug)}">
-              <span class="lesson-num">Y-${i + 1}</span>
-              <span class="lesson-title">${v.title}</span>
-              <span class="lesson-status">${v.range_label || ""}</span>
-            </a>
-          </li>`
-          )
-          .join("");
+        render();
+        searchEl.addEventListener("input", (e) => render(e.target.value));
       }
 
       try {
         const res = await fetch("youtube/data/manifest.json");
         if (!res.ok) return;
         const manifest = await res.json();
-        videos = manifest.videos || [];
-        if (!videos.length) return;
-        render();
-        searchEl.addEventListener("input", (e) => render(e.target.value));
+        const videos = manifest.videos || [];
+        const ciVideos = videos.filter((v) => v.mode !== "mining");
+        const miningVideos = videos.filter((v) => v.mode === "mining");
+
+        if (ciVideos.length) bindList(ciListEl, ciSearchEl, ciVideos, "Y");
+        if (miningVideos.length) {
+          bindList(miningListEl, miningSearchEl, miningVideos, "M");
+        } else {
+          miningListEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">등록된 영어 마이닝 영상이 없습니다.</span></div></li>`;
+        }
       } catch {}
     })();
   </script>

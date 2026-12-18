@@ -1,0 +1,268 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "rZizVUKe4sQ",
+  "title": "Why Produce Used to Suck",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "As most of you probably know, fruit are a thing because nature figured out, 'Hey, if you put a little bit of deliciousness around your seed, it'll convince some idiot bird or something to carry your baby off to faraway lands,' right?",
+      "ko": "대부분 알겠지만, 과일이란 게 존재하는 이유는 자연이 '야, 씨앗 주변에 맛있는 걸 좀 둘러두면 어떤 멍청한 새 같은 놈이 홀려서 네 새끼(씨앗)를 먼 땅으로 실어 날라주지 않겠어?'라는 사실을 깨달았기 때문이지, 안 그래?",
+      "points": [
+        {
+          "key": "be a thing",
+          "desc": "실제로 존재하다, 유행하다, 하나의 온전한 개념이나 현상으로 자리 잡다 (원어민들이 구어에서 \"Is that a thing?\" / \"That's not even a thing!\" 형태로 엄청나게 자주 쓰는 표현)"
+        },
+        {
+          "key": "figure out",
+          "desc": "(생각 끝에 원리나 방법을) 알아내다, 고안하다"
+        },
+        {
+          "key": "convince [목적어] to [동사원형]",
+          "desc": "~를 설득/유도하여 ~하게 만들다"
+        },
+        {
+          "key": "carry ~ off to ...",
+          "desc": "~를 ...로 낚아채서/싣고 훌쩍 떠나가다"
+        }
+      ],
+      "context": "과일이 인간에게 맛있는 간식이 되려고 태어난 게 아니라, 원래 식물이 씨앗을 멀리 퍼뜨리려고 동물을 '단맛'으로 매수한 진화의 산물이라는 과학적 배경을 샘오넬라 특유의 찰진 입담으로 설명하는 도입부 명문장이야.",
+      "s": 52.52,
+      "e": 65.13
+    },
+    {
+      "text": "Listen, is it cool if we selectively breed you for thousands of years to give you horrific deformities to crank up that whole deliciousness part a couple hundred notches?",
+      "ko": "야 잘 들어봐, 우리가 그 맛있는 부분을 몇백 단계는 확 끌어올리기 위해 너희한테 끔찍한 기형을 안겨주면서 수천 년 동안 인위적으로 품종 개량을 해도 괜찮을까?",
+      "points": [
+        {
+          "key": "Is it cool if ~?",
+          "desc": "~해도 괜찮아? / 양해해 줄래? (`Is it okay if ~?`보다 훨씬 친근하고 캐주얼한 구어체 허락/동의 구문)"
+        },
+        {
+          "key": "selectively breed",
+          "desc": "(특정 형질을 얻기 위해) 인위적으로 교배하다, 품종 개량하다"
+        },
+        {
+          "key": "crank up ~ a couple (hundred) notches",
+          "desc": "~의 수준/강도를 (몇백) 단계나 대폭 끌어올리다 (`crank up` = 기계 다이얼을 돌려 소리나 출력을 높이다, `notch` = 눈금/단계)"
+        }
+      ],
+      "context": "인간이 자연의 야생 식물을 마주쳤을 때 능청스럽게 \"야, 우리가 몇천 년 동안 너희 몸을 흉측하게 비틀어서 단맛만 폭발하게 개조해도 되지?\"라며 일방적인 통보를 친근한 부탁인 양 포장하는 전형적인 블랙코미디 대사야. 실생활에서 부탁할 때 `Is it cool if ~?`나 수준을 높일 때 `crank it up a notch`는 정말 유용하게 쓸 수 있어.",
+      "s": 66.63,
+      "e": 76.29
+    },
+    {
+      "text": "It had just enough flesh in there to make it worth some smelly primate's time to crack open a yellow one with the boys.",
+      "ko": "그 안에는 냄새나는 영장류 조상들이 친구들과 노란 바나나 하나 까먹는 데 시간을 쏟을 만한 가치가 있을 딱 그만큼의 과육만 들어있었어.",
+      "points": [
+        {
+          "key": "just enough [명사] to [동사원형]",
+          "desc": "딱 ~할 만큼만 충분한 양의 [명사]"
+        },
+        {
+          "key": "make it worth one's time to ~",
+          "desc": "~가 시간을 들여 ~할 만한 가치가 있게 만들다 (비즈니스와 일상 회화에서 \"시간 낭비가 아니게 해주다\"라는 뜻으로 필수적인 패턴)"
+        },
+        {
+          "key": "flesh",
+          "desc": "(과일의) 과육, (인체나 동물의) 살"
+        },
+        {
+          "key": "crack open a cold one with the boys",
+          "desc": "\"친구들과 시원한 맥주 한 캔 따다\"라는 유명 인터넷 밈을 바나나(`a yellow one`)로 비튼 언어유희"
+        }
+      ],
+      "context": "과거의 야생 바나나는 씨앗이 빽빽하고 과육이 쥐꼬리만큼 들어있었지만, 원시 영장류들이 굳이 시간을 내서 까먹을 정도의 최소한의 과육은 있었다는 점을 맥주 밈에 빗대어 유쾌하게 묘사하고 있어.",
+      "s": 103.38,
+      "e": 109.15
+    },
+    {
+      "text": "That's because, like a lot of cultivated fruit, culinary bananas are so inbred and malformed that they can't produce offspring even if they wanted to.",
+      "ko": "그건 재배되는 많은 과일들이 그렇듯, 식용 바나나 역시 너무 근친교배되고 기형화되어서 번식을 하고 싶어도 할 수 없기 때문이야.",
+      "points": [
+        {
+          "key": "so [형용사] that [결과절]",
+          "desc": "너무 ~해서 [결과절]하다 (원인과 결과를 나타내는 핵심 상관 접속 구문)"
+        },
+        {
+          "key": "cultivated / culinary",
+          "desc": "재배된 / 요리용의, 식용의"
+        },
+        {
+          "key": "produce offspring",
+          "desc": "자손/후손을 번식시키다 (동식물 생식 관련 표준 표현)"
+        },
+        {
+          "key": "even if they wanted to",
+          "desc": "설령 그러고 싶다 하더라도 (현재 상태의 불가능을 가정하는 가정법 과거 표현)"
+        }
+      ],
+      "context": "우리가 마트에서 사 먹는 노랗고 씨 없는 바나나는 자연 상태의 정상적인 생명체가 아니라, 인간의 끝없는 인위 교배 때문에 스스로는 씨앗을 맺어 번식할 수 없는 '돌연변이 식물'이라는 충격적인 사실을 논리정연하게 설명해 주는 문장이야.",
+      "s": 127.65,
+      "e": 136.25
+    },
+    {
+      "text": "The fact that people decided to domesticate it in the first place makes sense once you realize that most grains are basically the same thing.",
+      "ko": "일단 대부분의 곡물이 근본적으로 다 같은 식물이라는 걸 깨닫고 나면, 사람들이 애초에 그걸 작물화하기로 결심했다는 사실이 이해가 가기 시작해.",
+      "points": [
+        {
+          "key": "The fact that [절] makes sense",
+          "desc": "~라는 사실은 일리가 있다 / 납득이 된다 (긴 사실 명사절을 주어로 삼아 논리적 타당성을 부여하는 고급 회화/영작 패턴)"
+        },
+        {
+          "key": "in the first place",
+          "desc": "애초에, 애당초 (과거의 최초 결정이나 원인을 되짚을 때 빈출)"
+        },
+        {
+          "key": "domesticate",
+          "desc": "(야생 동물을) 길들이다, (야생 식물을) 작물화/재배화하다"
+        },
+        {
+          "key": "once you realize ~",
+          "desc": "일단 ~라는 것을 깨닫고 나면 (접속사 once = 일단 ~하자마자/하면)"
+        }
+      ],
+      "context": "돌처럼 딱딱하고 알갱이가 몇 개 없던 쓰레기 같던 야생 옥수수(테오신테)를 왜 고대인들이 굳이 힘들게 길들이기 시작했을까 의아해하다가, 고대 곡물들의 공통된 특성을 고려하면 그들의 선택이 납득된다는 통찰을 제시하는 문장이야.",
+      "s": 334.88,
+      "e": 342.09
+    }
+  ],
+  "dict": [
+    {
+      "key": "be a thing",
+      "ko": "실제로 존재하다, 유행하다, 하나의 온전한 개념이나 현상으로 자리 잡다 (원어민들이 구어에서 \"Is that a thing?\" / \"That's not even a thing!\" 형태로 엄청나게 자주 쓰는 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 52.52
+    },
+    {
+      "key": "figure out",
+      "ko": "(생각 끝에 원리나 방법을) 알아내다, 고안하다",
+      "note": "",
+      "grammar": false,
+      "t": 52.52
+    },
+    {
+      "key": "convince [목적어] to [동사원형]",
+      "ko": "~를 설득/유도하여 ~하게 만들다",
+      "note": "",
+      "grammar": false,
+      "t": 52.52
+    },
+    {
+      "key": "carry ~ off to ...",
+      "ko": "~를 ...로 낚아채서/싣고 훌쩍 떠나가다",
+      "note": "",
+      "grammar": false,
+      "t": 52.52
+    },
+    {
+      "key": "Is it cool if ~?",
+      "ko": "~해도 괜찮아? / 양해해 줄래? (`Is it okay if ~?`보다 훨씬 친근하고 캐주얼한 구어체 허락/동의 구문)",
+      "note": "",
+      "grammar": false,
+      "t": 66.63
+    },
+    {
+      "key": "selectively breed",
+      "ko": "(특정 형질을 얻기 위해) 인위적으로 교배하다, 품종 개량하다",
+      "note": "",
+      "grammar": false,
+      "t": 66.63
+    },
+    {
+      "key": "crank up ~ a couple (hundred) notches",
+      "ko": "~의 수준/강도를 (몇백) 단계나 대폭 끌어올리다 (`crank up` = 기계 다이얼을 돌려 소리나 출력을 높이다, `notch` = 눈금/단계)",
+      "note": "",
+      "grammar": false,
+      "t": 66.63
+    },
+    {
+      "key": "just enough [명사] to [동사원형]",
+      "ko": "딱 ~할 만큼만 충분한 양의 [명사]",
+      "note": "",
+      "grammar": false,
+      "t": 103.38
+    },
+    {
+      "key": "make it worth one's time to ~",
+      "ko": "~가 시간을 들여 ~할 만한 가치가 있게 만들다 (비즈니스와 일상 회화에서 \"시간 낭비가 아니게 해주다\"라는 뜻으로 필수적인 패턴)",
+      "note": "",
+      "grammar": false,
+      "t": 103.38
+    },
+    {
+      "key": "flesh",
+      "ko": "(과일의) 과육, (인체나 동물의) 살",
+      "note": "",
+      "grammar": false,
+      "t": 103.38
+    },
+    {
+      "key": "crack open a cold one with the boys",
+      "ko": "\"친구들과 시원한 맥주 한 캔 따다\"라는 유명 인터넷 밈을 바나나(`a yellow one`)로 비튼 언어유희",
+      "note": "",
+      "grammar": false,
+      "t": 103.38
+    },
+    {
+      "key": "so [형용사] that [결과절]",
+      "ko": "너무 ~해서 [결과절]하다 (원인과 결과를 나타내는 핵심 상관 접속 구문)",
+      "note": "",
+      "grammar": false,
+      "t": 127.65
+    },
+    {
+      "key": "cultivated / culinary",
+      "ko": "재배된 / 요리용의, 식용의",
+      "note": "",
+      "grammar": false,
+      "t": 127.65
+    },
+    {
+      "key": "produce offspring",
+      "ko": "자손/후손을 번식시키다 (동식물 생식 관련 표준 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 127.65
+    },
+    {
+      "key": "even if they wanted to",
+      "ko": "설령 그러고 싶다 하더라도 (현재 상태의 불가능을 가정하는 가정법 과거 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 127.65
+    },
+    {
+      "key": "The fact that [절] makes sense",
+      "ko": "~라는 사실은 일리가 있다 / 납득이 된다 (긴 사실 명사절을 주어로 삼아 논리적 타당성을 부여하는 고급 회화/영작 패턴)",
+      "note": "",
+      "grammar": false,
+      "t": 334.88
+    },
+    {
+      "key": "in the first place",
+      "ko": "애초에, 애당초 (과거의 최초 결정이나 원인을 되짚을 때 빈출)",
+      "note": "",
+      "grammar": false,
+      "t": 334.88
+    },
+    {
+      "key": "domesticate",
+      "ko": "(야생 동물을) 길들이다, (야생 식물을) 작물화/재배화하다",
+      "note": "",
+      "grammar": false,
+      "t": 334.88
+    },
+    {
+      "key": "once you realize ~",
+      "ko": "일단 ~라는 것을 깨닫고 나면 (접속사 once = 일단 ~하자마자/하면)",
+      "note": "",
+      "grammar": false,
+      "t": 334.88
+    }
+  ]
+}

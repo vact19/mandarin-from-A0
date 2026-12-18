@@ -1,0 +1,246 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "n1hR9rpvS74",
+  "title": "Creative Weapons of the Medieval Era",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "In fact, I would argue that the Medieval Era saw just as much genius as any other period in time.",
+      "ko": "사실 나는 중세 시대도 다른 어느 시대 못지않게 많은 천재성을 보여주었다고(천재들이 존재했다고) 주장하고 싶어.",
+      "points": [
+        {
+          "key": "I would argue that ~",
+          "desc": "내 주장을 정중하면서도 논리적으로 피력할 때 쓰는 격식 있는 의견 제시 패턴 (\"~라고 주장하고 싶다 / ~라고 본다\")"
+        },
+        {
+          "key": "see (동사 의인화)",
+          "desc": "무생물인 시대나 장소(`the Medieval Era`)가 주어로 쓰여 특정 사건이나 현상을 '목격하다/겪다'라는 뜻으로 영미권에서 매우 애용하는 표현"
+        },
+        {
+          "key": "just as [much + 불가산명사] as ~",
+          "desc": "~와 꼭 마찬가지로 많은 양의 (원급 비교 구문)"
+        }
+      ],
+      "context": "중세를 단순히 암흑기이자 인류의 멍청했던 사춘기 시절로만 치부하는 사람들의 고정관념을 반박하며, 중세인들도 살상 무기를 만들 때는 기가 막힌 천재성을 발휘했다는 블랙유머러스한 반전을 깔아두는 인트로 문장이야.",
+      "s": 18.98,
+      "e": 24.57
+    },
+    {
+      "text": "Why are we wasting our time building all these regular-sized trebuchets when we could just build one giant one and call it a day?",
+      "ko": "\"그냥 초대형 투석기 하나 딱 만들어서 끝내버리면 되는데, 왜 일반 크기 투석기들을 일일이 만들면서 시간 낭비를 하고 있는 거지?\"",
+      "points": [
+        {
+          "key": "Why are we wasting our time -ing when we could ~?",
+          "desc": "\"~하면 훨씬 간단할 텐데 왜 미련하게 시간 낭비하고 있어?\"라며 비효율을 꼬집고 대안을 던질 때 입에 착 붙는 실전 회화 패턴"
+        },
+        {
+          "key": "regular-sized",
+          "desc": "표준 규격의, 보통 크기의"
+        },
+        {
+          "key": "call it a day",
+          "desc": "일이나 고민을 여기서 그만 마무리 짓다/끝내다 (원어민 초빈출. 관용구)"
+        }
+      ],
+      "context": "몇 달째 스코틀랜드 성을 못 뚫어 골머리를 앓던 잉글랜드 국왕 에드워드 1세가 어느 날 아침 번뜩이는 영감을 얻고는, 자잘한 것 여러 개 만들지 말고 6층 건물 높이의 괴물 투석기 딱 하나로 한 방에 끝장을 보자고 신하들에게 제안하는 유쾌한 대목이야.",
+      "s": 73.1,
+      "e": 80.54
+    },
+    {
+      "text": "Basically, picture a giant ape launching boulders like they're baseballs, and you've got a pretty good idea of what the Warwolf was capable of.",
+      "ko": "쉽게 말해서 거대한 유인원이 바위를 야구공 던지듯 휙휙 날려대는 모습을 상상해 봐. 그러면 그 '워울프'가 대체 어느 정도의 괴물이었는지 감이 딱 올 거야.",
+      "points": [
+        {
+          "key": "picture [명사] [V-ing]",
+          "desc": "~가 ...하고 있는 모습을 머릿속에 그려보다/상상하다"
+        },
+        {
+          "key": "like they're ~",
+          "desc": "마치 그것들이 ~인 것처럼"
+        },
+        {
+          "key": "have a pretty good idea of ~",
+          "desc": "~에 대해 대충 감을 잡다, 윤곽을 파악하다"
+        },
+        {
+          "key": "what [something] was capable of",
+          "desc": "~가 무엇을 해낼 수 있었는지 / 어떤 능력을 가졌는지"
+        }
+      ],
+      "context": "초대형 투석기 워울프의 압도적인 크기와 파괴력을 시청자들이 단번에 체감할 수 있도록, 킹콩이 바위를 야구공처럼 집어던지는 장면에 빗대어 위트 있게 묘사하는 문장이야.",
+      "s": 90.59,
+      "e": 98.27
+    },
+    {
+      "text": "These were retired pretty quickly though, mostly because when you put the words 'makeshift' and 'flamethrower' next to each other, you're bound to run into some problems eventually.",
+      "ko": "하지만 이것들은 꽤 금방 퇴출당했어. 주로 '임시변통의(조잡한)'와 '화염방사기'라는 두 단어를 나란히 붙여놓으면, 결국 어딘가에서 사달이 나기 마련이기 때문이지.",
+      "points": [
+        {
+          "key": "be retired",
+          "desc": "퇴역하다, 현역에서 물러나다/폐기되다"
+        },
+        {
+          "key": "makeshift",
+          "desc": "임시변통의, 조잡하게 얼기설기 만든"
+        },
+        {
+          "key": "put [A] and [B] next to each other",
+          "desc": "A와 B를 한데 묶다/나란히 놓다"
+        },
+        {
+          "key": "be bound to + 동사원형",
+          "desc": "필연적으로/틀림없이 ~하게 되어 있다"
+        },
+        {
+          "key": "run into problems",
+          "desc": "문제나 난관에 봉착하다"
+        }
+      ],
+      "context": "배 앞머리에 사이폰 관을 달아 불을 뿜던 비잔틴 제국의 원시 화염방사기가 왜 역사 속으로 금방 사라졌는지를 특유의 위트로 꼬집는 부분이야. 위험천만한 화염방사기를 조잡하게 날림으로 만들었으니 배가 안 터지고 배기겠냐는 블랙코미디지.",
+      "s": 143.29,
+      "e": 152.09
+    },
+    {
+      "text": "She had quite a track record for being just a total badass.",
+      "ko": "그녀는 말 그대로 완전 화끈하고 무자비한 '상여자/끝판왕'으로 이미 전력과 명성이 자자했어.",
+      "points": [
+        {
+          "key": "have quite a track record for ~",
+          "desc": "~로 이미 상당한 전력/이력/명성을 보유하고 있다 (`quite a + 명사`로 화려함이나 대단함을 강조)"
+        },
+        {
+          "key": "badass",
+          "desc": "(비격식/슬랭) 타협 따윈 없고 거침없이 상대를 제압하는 카리스마 넘치는 강자, 대단한 인물"
+        }
+      ],
+      "context": "키예프의 올가 공비가 자신에게 음흉한 꿍꿍이를 품고 접근한 구혼 사절단 20명을 산 채로 생매장하는 등, 잔혹무도한 복수극을 차례차례 집행하기 전 그녀의 살벌한 성격과 화려한 전력을 단 한 줄로 요약해 주는 명문장이야.",
+      "s": 160.88,
+      "e": 165.07
+    }
+  ],
+  "dict": [
+    {
+      "key": "I would argue that ~",
+      "ko": "내 주장을 정중하면서도 논리적으로 피력할 때 쓰는 격식 있는 의견 제시 패턴 (\"~라고 주장하고 싶다 / ~라고 본다\")",
+      "note": "",
+      "grammar": false,
+      "t": 18.98
+    },
+    {
+      "key": "see (동사 의인화)",
+      "ko": "무생물인 시대나 장소(`the Medieval Era`)가 주어로 쓰여 특정 사건이나 현상을 '목격하다/겪다'라는 뜻으로 영미권에서 매우 애용하는 표현",
+      "note": "",
+      "grammar": false,
+      "t": 18.98
+    },
+    {
+      "key": "just as [much + 불가산명사] as ~",
+      "ko": "~와 꼭 마찬가지로 많은 양의 (원급 비교 구문)",
+      "note": "",
+      "grammar": false,
+      "t": 18.98
+    },
+    {
+      "key": "Why are we wasting our time -ing when we could ~?",
+      "ko": "\"~하면 훨씬 간단할 텐데 왜 미련하게 시간 낭비하고 있어?\"라며 비효율을 꼬집고 대안을 던질 때 입에 착 붙는 실전 회화 패턴",
+      "note": "",
+      "grammar": false,
+      "t": 73.1
+    },
+    {
+      "key": "regular-sized",
+      "ko": "표준 규격의, 보통 크기의",
+      "note": "",
+      "grammar": false,
+      "t": 73.1
+    },
+    {
+      "key": "call it a day",
+      "ko": "일이나 고민을 여기서 그만 마무리 짓다/끝내다 (원어민 초빈출. 관용구)",
+      "note": "",
+      "grammar": false,
+      "t": 73.1
+    },
+    {
+      "key": "picture [명사] [V-ing]",
+      "ko": "~가 ...하고 있는 모습을 머릿속에 그려보다/상상하다",
+      "note": "",
+      "grammar": false,
+      "t": 90.59
+    },
+    {
+      "key": "like they're ~",
+      "ko": "마치 그것들이 ~인 것처럼",
+      "note": "",
+      "grammar": false,
+      "t": 90.59
+    },
+    {
+      "key": "have a pretty good idea of ~",
+      "ko": "~에 대해 대충 감을 잡다, 윤곽을 파악하다",
+      "note": "",
+      "grammar": false,
+      "t": 90.59
+    },
+    {
+      "key": "what [something] was capable of",
+      "ko": "~가 무엇을 해낼 수 있었는지 / 어떤 능력을 가졌는지",
+      "note": "",
+      "grammar": false,
+      "t": 90.59
+    },
+    {
+      "key": "be retired",
+      "ko": "퇴역하다, 현역에서 물러나다/폐기되다",
+      "note": "",
+      "grammar": false,
+      "t": 143.29
+    },
+    {
+      "key": "makeshift",
+      "ko": "임시변통의, 조잡하게 얼기설기 만든",
+      "note": "",
+      "grammar": false,
+      "t": 143.29
+    },
+    {
+      "key": "put [A] and [B] next to each other",
+      "ko": "A와 B를 한데 묶다/나란히 놓다",
+      "note": "",
+      "grammar": false,
+      "t": 143.29
+    },
+    {
+      "key": "be bound to + 동사원형",
+      "ko": "필연적으로/틀림없이 ~하게 되어 있다",
+      "note": "",
+      "grammar": false,
+      "t": 143.29
+    },
+    {
+      "key": "run into problems",
+      "ko": "문제나 난관에 봉착하다",
+      "note": "",
+      "grammar": false,
+      "t": 143.29
+    },
+    {
+      "key": "have quite a track record for ~",
+      "ko": "~로 이미 상당한 전력/이력/명성을 보유하고 있다 (`quite a + 명사`로 화려함이나 대단함을 강조)",
+      "note": "",
+      "grammar": false,
+      "t": 160.88
+    },
+    {
+      "key": "badass",
+      "ko": "(비격식/슬랭) 타협 따윈 없고 거침없이 상대를 제압하는 카리스마 넘치는 강자, 대단한 인물",
+      "note": "",
+      "grammar": false,
+      "t": 160.88
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "7XUHmxx4_dY",
+  "title": "How to Gain Weight -- Tips Tuesday",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "Quick disclaimer: I am not a nutritionist, I'm mostly talking out my ass here, but I'm reasonably sure that most of the claims I make in this video are factually correct.",
+      "ko": "사전 고지 하나 하자면, 난 영양사가 아니야. 여기서 대부분 근거 없는 뇌피셜을 지껄이고 있는 거지만, 그래도 이 영상에서 내가 주장하는 대부분의 내용은 사실에 부합한다고 꽤 확신해.",
+      "points": [
+        {
+          "key": "Quick disclaimer",
+          "desc": "본격적인 발표나 영상 시작 전 \"참고로 미리 밝혀두자면\"이라는 뉘앙스로 덧붙이는 면책 고지/사전 경고"
+        },
+        {
+          "key": "talk out of one's ass",
+          "desc": "(비속어) 전문 지식이나 근거 없이 주둥이만 살아서 아무 말 대잔치를 하다"
+        },
+        {
+          "key": "be reasonably sure that ~",
+          "desc": "~라고 합리적으로/어느 정도 확신하다 (`fairly certain`보다 논리적이고 현실적인 확신을 나타냄)"
+        },
+        {
+          "key": "claims I make",
+          "desc": "내가 내세우는 주장들 (목적격 관계대명사 that/which 생략)"
+        },
+        {
+          "key": "factually correct",
+          "desc": "사실에 기반하여 정확한, 팩트상 오류가 없는"
+        }
+      ],
+      "context": "자신이 의학이나 영양학 학위가 있는 전문가가 아니라는 점을 솔직하게 털어놓으며 비속어로 웃음을 유발하는 동시에, 본인이 경험하고 조사한 팁들은 충분히 믿을 만하다고 너스레를 떠는 전형적인 샘 오넬라식 오프닝 펀치라인이야.",
+      "s": 28.19,
+      "e": 38.91
+    },
+    {
+      "text": "Any nutritionist will tell you that a balance of carbohydrates, proteins, and fats is necessary for a healthy diet — peanut butter is that balance.",
+      "ko": "어떤 영양사든 건강한 식단에는 탄수화물, 단백질, 지방의 균형이 필수적이라고 말해줄 텐데, 땅콩버터가 바로 그 완벽한 균형체야.",
+      "points": [
+        {
+          "key": "Any [단수명사] will tell you that ~",
+          "desc": "어떤 ~에게 물어봐도 다 ~라고 말할 것이다 (누구나 인정하는 자명한 상식을 강조할 때 쓰는 원어민들의 단골 화법)"
+        },
+        {
+          "key": "a balance of A, B, and C",
+          "desc": "A, B, C의 균형/조화"
+        },
+        {
+          "key": "be necessary for ~",
+          "desc": "~에 필수적이다/꼭 필요하다"
+        },
+        {
+          "key": "that balance",
+          "desc": "단순 지시대명사를 넘어 \"네가 바로 찾는 바로 그 균형(the very balance)\"이라는 강한 설득의 뉘앙스를 부여함"
+        }
+      ],
+      "context": "영양학의 기본 3대 영양소(탄·단·지) 균형을 거론하며 매우 학술적인 근거를 대는 척하더니, 결국 무지성으로 땅콩버터를 숟가락으로 퍼먹으라는 결론으로 직행하는 능청스러운 코믹 설득이야.",
+      "s": 57.9,
+      "e": 69.79
+    },
+    {
+      "text": "You're going to want to opt for chunk style rather than smooth, as it is closer to raw peanuts.",
+      "ko": "부드러운 크림 타입보다는 알갱이가 씹히는 청크 타입을 고르는 게 좋을 거야. 그게 날땅콩 본래 상태에 더 가까우니까.",
+      "points": [
+        {
+          "key": "You're going to want to + 동사원형",
+          "desc": "직역하면 \"~하기를 원하게 될 것이다\"이지만, 실제 회화에서는 \"꼭 ~하는 게 좋을 거다 / ~하기를 강력히 권한다\"라며 세련되고 부드럽게 조언할 때 입에 달고 사는 필수 패턴"
+        },
+        {
+          "key": "opt for ~ rather than ...",
+          "desc": "...대신에 ~을 선택하다/고르다"
+        },
+        {
+          "key": "as ~",
+          "desc": "(이유 접속사) ~이기 때문에 (`because`보다 맥락상 자연스러운 인과관계를 차분하게 서술할 때 자주 씀)"
+        },
+        {
+          "key": "closer to ~",
+          "desc": "~에 더 가까운"
+        }
+      ],
+      "context": "마트에서 땅콩버터를 고를 때 설탕이나 첨가물이 많이 들어간 부드러운 제품 대신 알갱이가 살아있는 거친 청크 스타일을 사야 살찌우는 데 더 건강하고 유리하다는 팁을 친절한 조언 톤으로 전달하고 있어.",
+      "s": 72.54,
+      "e": 79.29
+    },
+    {
+      "text": "They might laugh now, but they won't be laughing once they see your sick gains.",
+      "ko": "지금이야 걔들이 널 비웃을지 몰라도, 네가 일궈낸 미친 근육 떡대를 보고 나면 아무도 못 웃을걸.",
+      "points": [
+        {
+          "key": "might [동사원형] now, but won't be [현재분사] once ~",
+          "desc": "(대조 및 반전 구문) \"지금은 ~할지 몰라도, 일단 ~하고 나면 결코 그러지 못할 것이다\"라는 강렬한 대비 효과"
+        },
+        {
+          "key": "once + 주어 + 동사",
+          "desc": "(조건/시간 접속사) 일단 ~하기만 하면, ~하는 순간"
+        },
+        {
+          "key": "sick gains",
+          "desc": "(헬스 은어) 대박 득근, 폭발적인 근육량 성장 (`sick` = 끝내주는/미친, `gains` = 웨이트 트레이닝을 통해 얻은 근육 성과)"
+        }
+      ],
+      "context": "\"다 큰 놈이 유치하게 무슨 우유냐\"며 주변 친구들이 놀리더라도 굴하지 말고 마시라면서, 나중에 헐크 같은 몸을 만들어서 제대로 기를 죽여주라는 유쾌한 동기부여 대사야.",
+      "s": 155.1,
+      "e": 159.94
+    },
+    {
+      "text": "Obviously, you're going to want to lift, but you should definitely get some cardio in there as well.",
+      "ko": "당연히 웨이트 트레이닝을 하고 싶겠지만, 유산소 운동도 반드시 거기에 끼워 넣어서 병행해야 해.",
+      "points": [
+        {
+          "key": "Obviously",
+          "desc": "당연히, 두말할 필요 없이 (문두 부사)"
+        },
+        {
+          "key": "lift",
+          "desc": "(구어/헬스) 쇠질하다, 웨이트 트레이닝을 하다 (`lift weights`의 축약)"
+        },
+        {
+          "key": "get [something] in there",
+          "desc": "어떤 루틴이나 조합 속에 ~를 집어넣다/끼워 넣다/포함시키다 (운동 루틴이나 식단 등에 무언가를 병행할 때 애용하는 구어 표현)"
+        },
+        {
+          "key": "should definitely",
+          "desc": "반드시 ~해야 한다 (강한 추천)"
+        },
+        {
+          "key": "cardio",
+          "desc": "유산소 운동 (`cardiovascular exercise`의 줄임말)"
+        },
+        {
+          "key": "as well",
+          "desc": "또한, 마찬가지로"
+        }
+      ],
+      "context": "벌크업한다고 무거운 쇠만 들다가 심폐 건강을 망치는 헬린이들에게 \"근손실 난다고 유산소 기피하지 말고 둘 다 챙겨라\"라며 균형 잡힌 운동 루틴을 강조하는 실전 조언이야.",
+      "s": 245.3,
+      "e": 251.97
+    }
+  ],
+  "dict": [
+    {
+      "key": "Quick disclaimer",
+      "ko": "본격적인 발표나 영상 시작 전 \"참고로 미리 밝혀두자면\"이라는 뉘앙스로 덧붙이는 면책 고지/사전 경고",
+      "note": "",
+      "grammar": false,
+      "t": 28.19
+    },
+    {
+      "key": "talk out of one's ass",
+      "ko": "(비속어) 전문 지식이나 근거 없이 주둥이만 살아서 아무 말 대잔치를 하다",
+      "note": "",
+      "grammar": false,
+      "t": 28.19
+    },
+    {
+      "key": "be reasonably sure that ~",
+      "ko": "~라고 합리적으로/어느 정도 확신하다 (`fairly certain`보다 논리적이고 현실적인 확신을 나타냄)",
+      "note": "",
+      "grammar": false,
+      "t": 28.19
+    },
+    {
+      "key": "claims I make",
+      "ko": "내가 내세우는 주장들 (목적격 관계대명사 that/which 생략)",
+      "note": "",
+      "grammar": false,
+      "t": 28.19
+    },
+    {
+      "key": "factually correct",
+      "ko": "사실에 기반하여 정확한, 팩트상 오류가 없는",
+      "note": "",
+      "grammar": false,
+      "t": 28.19
+    },
+    {
+      "key": "Any [단수명사] will tell you that ~",
+      "ko": "어떤 ~에게 물어봐도 다 ~라고 말할 것이다 (누구나 인정하는 자명한 상식을 강조할 때 쓰는 원어민들의 단골 화법)",
+      "note": "",
+      "grammar": false,
+      "t": 57.9
+    },
+    {
+      "key": "a balance of A, B, and C",
+      "ko": "A, B, C의 균형/조화",
+      "note": "",
+      "grammar": false,
+      "t": 57.9
+    },
+    {
+      "key": "be necessary for ~",
+      "ko": "~에 필수적이다/꼭 필요하다",
+      "note": "",
+      "grammar": false,
+      "t": 57.9
+    },
+    {
+      "key": "that balance",
+      "ko": "단순 지시대명사를 넘어 \"네가 바로 찾는 바로 그 균형(the very balance)\"이라는 강한 설득의 뉘앙스를 부여함",
+      "note": "",
+      "grammar": false,
+      "t": 57.9
+    },
+    {
+      "key": "You're going to want to + 동사원형",
+      "ko": "직역하면 \"~하기를 원하게 될 것이다\"이지만, 실제 회화에서는 \"꼭 ~하는 게 좋을 거다 / ~하기를 강력히 권한다\"라며 세련되고 부드럽게 조언할 때 입에 달고 사는 필수 패턴",
+      "note": "",
+      "grammar": false,
+      "t": 72.54
+    },
+    {
+      "key": "opt for ~ rather than ...",
+      "ko": "...대신에 ~을 선택하다/고르다",
+      "note": "",
+      "grammar": false,
+      "t": 72.54
+    },
+    {
+      "key": "as ~",
+      "ko": "(이유 접속사) ~이기 때문에 (`because`보다 맥락상 자연스러운 인과관계를 차분하게 서술할 때 자주 씀)",
+      "note": "",
+      "grammar": false,
+      "t": 72.54
+    },
+    {
+      "key": "closer to ~",
+      "ko": "~에 더 가까운",
+      "note": "",
+      "grammar": false,
+      "t": 72.54
+    },
+    {
+      "key": "might [동사원형] now, but won't be [현재분사] once ~",
+      "ko": "(대조 및 반전 구문) \"지금은 ~할지 몰라도, 일단 ~하고 나면 결코 그러지 못할 것이다\"라는 강렬한 대비 효과",
+      "note": "",
+      "grammar": false,
+      "t": 155.1
+    },
+    {
+      "key": "once + 주어 + 동사",
+      "ko": "(조건/시간 접속사) 일단 ~하기만 하면, ~하는 순간",
+      "note": "",
+      "grammar": false,
+      "t": 155.1
+    },
+    {
+      "key": "sick gains",
+      "ko": "(헬스 은어) 대박 득근, 폭발적인 근육량 성장 (`sick` = 끝내주는/미친, `gains` = 웨이트 트레이닝을 통해 얻은 근육 성과)",
+      "note": "",
+      "grammar": false,
+      "t": 155.1
+    },
+    {
+      "key": "Obviously",
+      "ko": "당연히, 두말할 필요 없이 (문두 부사)",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    },
+    {
+      "key": "lift",
+      "ko": "(구어/헬스) 쇠질하다, 웨이트 트레이닝을 하다 (`lift weights`의 축약)",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    },
+    {
+      "key": "get [something] in there",
+      "ko": "어떤 루틴이나 조합 속에 ~를 집어넣다/끼워 넣다/포함시키다 (운동 루틴이나 식단 등에 무언가를 병행할 때 애용하는 구어 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    },
+    {
+      "key": "should definitely",
+      "ko": "반드시 ~해야 한다 (강한 추천)",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    },
+    {
+      "key": "cardio",
+      "ko": "유산소 운동 (`cardiovascular exercise`의 줄임말)",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    },
+    {
+      "key": "as well",
+      "ko": "또한, 마찬가지로",
+      "note": "",
+      "grammar": false,
+      "t": 245.3
+    }
+  ]
+}

@@ -9,6 +9,62 @@
       "start": 0,
       "end": 1900.0,
       "cue_count": 658
+    },
+    {
+      "slug": "mining-a-childhood-story-miscellaneous-mondays",
+      "title": "A Childhood Story - - Miscellaneous mondays",
+      "range_label": "핵심 5문장 · 완료",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-baby-superpowers",
+      "title": "Baby Superpowers",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-beginner-s-guide-to-unicycling-tips-tuesdays",
+      "title": "Beginner's Guide to Unicycling -- Tips Tuesdays",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-creative-weapons-of-the-medieval-era",
+      "title": "Creative Weapons of the Medieval Era",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-how-to-gain-weight-tips-tuesday",
+      "title": "How to Gain Weight -- Tips Tuesday",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-obscure-obsolete-inventions",
+      "title": "Obscure Obsolete Inventions",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-the-different-kinds-of-straws",
+      "title": "The Different Kinds of Straws",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
+    },
+    {
+      "slug": "mining-why-produce-used-to-suck",
+      "title": "Why Produce Used to Suck",
+      "range_label": "핵심 5문장",
+      "mode": "mining",
+      "lang": "en"
     }
   ]
 }

@@ -1,0 +1,312 @@
+{
+  "mode": "mining",
+  "lang": "en",
+  "video_id": "yhRQsBICnPY",
+  "title": "Beginner's Guide to Unicycling -- Tips Tuesdays",
+  "channel": "Sam O'Nella Academy",
+  "range_label": "핵심 5문장",
+  "start": 0,
+  "scenes": [],
+  "cues": [
+    {
+      "text": "If you put them on backwards, it could make it so they unscrew while you're riding — trust me, I learned the hard way.",
+      "ko": "페달을 거꾸로 조립하면 네가 타고 달리는 동안 나사가 저절로 풀려버릴 수 있어. 날 믿어라, 내가 직접 호되게 굴러보고 뼈저리게 배웠으니까.",
+      "points": [
+        {
+          "key": "put ~ on backwards",
+          "desc": "~을 반대로/거꾸로 장착하다 (앞뒤나 방향이 뒤집혔을 때 쓰는 일상 표현)"
+        },
+        {
+          "key": "make it so (that) ~",
+          "desc": "~한 결과/상황이 되게 만들다 (원인으로 인해 특정 상태가 초래됨을 부드럽게 나타내는 구어체 인과 구문)"
+        },
+        {
+          "key": "unscrew",
+          "desc": "(나사/볼트 등이) 풀리다"
+        },
+        {
+          "key": "learn the hard way",
+          "desc": "직접 낭패나 고통을 겪은 뒤에야 비로소 뼈저리게 깨닫다/배우다 (원어민들이 과거의 실수를 자조하며 단골로 쓰는 명표현)"
+        }
+      ],
+      "context": "자전거 조립 설명서를 무시하고 페달을 반대로 끼웠다가 주행 중 페달이 쑥 빠져 바닥에 팽개쳐졌던 자신의 쓰라린 흑역사를 털어놓으며 시청자에게 진심 어린(?) 경고를 날리는 대목이야.",
+      "s": 58.22,
+      "e": 65.27
+    },
+    {
+      "text": "In my experience, however, I found that those things that are hardest to mount are oftentimes the most rewarding.",
+      "ko": "하지만 내 경험상, 올라타기 가장 까다로운 것들이 대개 가장 큰 보람을 가져다준다는 걸 알게 되었지.",
+      "points": [
+        {
+          "key": "in one's experience",
+          "desc": "~의 경험상"
+        },
+        {
+          "key": "find that ~",
+          "desc": "(경험을 통해) ~라는 사실을 깨닫다/알게 되다"
+        },
+        {
+          "key": "those things that are ~",
+          "desc": "~한 것들 (선행사 those things를 관계대명사 that절로 수식)"
+        },
+        {
+          "key": "the hardest to + 동사원형",
+          "desc": "가장 ~하기 힘든/까다로운"
+        },
+        {
+          "key": "oftentimes",
+          "desc": "흔히, 대개의 경우 (`often`보다 격식 있거나 이야기조로 강조할 때 자주 쓰임)"
+        },
+        {
+          "key": "rewarding",
+          "desc": "보람 있는, 값진"
+        }
+      ],
+      "context": "외발자전거를 타는(mount) 행위와 이성과의 관계를 짓궂게 결합한 섹드립 비유이지만, 문장 자체만 떼어놓고 보면 \"극복하기 어려운 도전일수록 결과는 더욱 값지다\"라는 훌륭한 인생 격언으로 손색없는 멋진 대구 표현이야.",
+      "s": 79.02,
+      "e": 86.36
+    },
+    {
+      "text": "Well, forget that for a moment, because you want your junk to have as little involvement with the unicycle as possible.",
+      "ko": "자, 그 얘기는 잠깐 접어두자. 왜냐면 넌 네 소중한 중요 부위가 외발자전거와 가능한 한 접촉하지 않길 원할 테니까.",
+      "points": [
+        {
+          "key": "forget that for a moment",
+          "desc": "그 얘기는 잠깐 잊어버리고/접어두고 (화제를 전환할 때 구어에서 아주 유용하게 쓰임)"
+        },
+        {
+          "key": "have involvement with ~",
+          "desc": "~와 연관/관여/접촉이 있다"
+        },
+        {
+          "key": "as little + [불가산명사] + as possible",
+          "desc": "가능한 한 적은 양의 ~ (셀 수 없는 명사 `involvement` 앞에는 few가 아닌 little 사용)"
+        },
+        {
+          "key": "junk",
+          "desc": "(슬랭) 남성의 급소, 생식기"
+        }
+      ],
+      "context": "앞서 외발자전거를 여자에 비유하며 섹드립을 치다가, \"아니다, 방금 그 비유는 잊어라! 안장에 급소가 눌려 거세당하기 싫으면 거길 절대 닿게 하지 마라\"라며 정색하고 안전 경고로 급커브를 트는 유쾌한 코미디 전환점이야.",
+      "s": 126.46,
+      "e": 133.12
+    },
+    {
+      "text": "Riding a uni is a lot like riding a bike, except instead of just balancing on your left-right axis, you've got to worry about your front-back axis as well.",
+      "ko": "외발자전거를 타는 건 일반 자전거를 타는 것과 매우 비슷해. 좌우 축으로만 균형을 잡는 대신 앞뒤 축까지 신경 써야 한다는 점만 빼면 말이지.",
+      "points": [
+        {
+          "key": "be a lot like ~",
+          "desc": "~와 매우 비슷하다/흡사하다"
+        },
+        {
+          "key": "except (that) ~",
+          "desc": "~라는 점만 제외하면"
+        },
+        {
+          "key": "instead of + ~ing",
+          "desc": "~하는 대신에"
+        },
+        {
+          "key": "you've got to + 동사원형",
+          "desc": "~해야만 한다 (`you have to`의 대표적인 구어적 강조 형태)"
+        },
+        {
+          "key": "as well",
+          "desc": "또한, 마찬가지로"
+        }
+      ],
+      "context": "외발자전거 주행 메커니즘을 물리학적 좌표축 개념(`left-right axis`, `front-back axis`)을 가져와서 누구나 이해하기 쉽게 일반 자전거와 명쾌하게 대조 설명해 주는 핵심 설명문이야.",
+      "s": 173.49,
+      "e": 182.86
+    },
+    {
+      "text": "Fortunately, with the uni, it's very easy to dismount whenever things go wrong.",
+      "ko": "다행히도 외발자전거는 상황이 뭔가 잘못 꼬일 때마다 언제든지 뛰어내려 발을 딛기가 아주 수월해.",
+      "points": [
+        {
+          "key": "fortunately",
+          "desc": "다행스럽게도"
+        },
+        {
+          "key": "dismount",
+          "desc": "(탈것/말 등에서) 내리다, 발을 딛다 (올라타는 `mount`의 반의어)"
+        },
+        {
+          "key": "whenever ~",
+          "desc": "~할 때마다, ~할 때는 언제든지 (양보/조건 접속사)"
+        },
+        {
+          "key": "things go wrong",
+          "desc": "일이 잘못되다, 문제가 생기다, 삐끗하다 (일상 회화에서 위기 상황이나 오작동을 말할 때 기본으로 쓰이는 필수 관용구)"
+        }
+      ],
+      "context": "자전거가 넘어지려 할 때 핸들이나 프레임에 몸이 걸리는 일반 자전거와 달리, 외발자전거는 그냥 안장에서 툭 발을 딛고 탈출하면 그만이라 크게 다칠 위험이 적다고 초보자들을 안심시켜 주는 실용적인 조언이야.",
+      "s": 198.87,
+      "e": 204.38
+    }
+  ],
+  "dict": [
+    {
+      "key": "put ~ on backwards",
+      "ko": "~을 반대로/거꾸로 장착하다 (앞뒤나 방향이 뒤집혔을 때 쓰는 일상 표현)",
+      "note": "",
+      "grammar": false,
+      "t": 58.22
+    },
+    {
+      "key": "make it so (that) ~",
+      "ko": "~한 결과/상황이 되게 만들다 (원인으로 인해 특정 상태가 초래됨을 부드럽게 나타내는 구어체 인과 구문)",
+      "note": "",
+      "grammar": false,
+      "t": 58.22
+    },
+    {
+      "key": "unscrew",
+      "ko": "(나사/볼트 등이) 풀리다",
+      "note": "",
+      "grammar": false,
+      "t": 58.22
+    },
+    {
+      "key": "learn the hard way",
+      "ko": "직접 낭패나 고통을 겪은 뒤에야 비로소 뼈저리게 깨닫다/배우다 (원어민들이 과거의 실수를 자조하며 단골로 쓰는 명표현)",
+      "note": "",
+      "grammar": false,
+      "t": 58.22
+    },
+    {
+      "key": "in one's experience",
+      "ko": "~의 경험상",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "find that ~",
+      "ko": "(경험을 통해) ~라는 사실을 깨닫다/알게 되다",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "those things that are ~",
+      "ko": "~한 것들 (선행사 those things를 관계대명사 that절로 수식)",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "the hardest to + 동사원형",
+      "ko": "가장 ~하기 힘든/까다로운",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "oftentimes",
+      "ko": "흔히, 대개의 경우 (`often`보다 격식 있거나 이야기조로 강조할 때 자주 쓰임)",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "rewarding",
+      "ko": "보람 있는, 값진",
+      "note": "",
+      "grammar": false,
+      "t": 79.02
+    },
+    {
+      "key": "forget that for a moment",
+      "ko": "그 얘기는 잠깐 잊어버리고/접어두고 (화제를 전환할 때 구어에서 아주 유용하게 쓰임)",
+      "note": "",
+      "grammar": false,
+      "t": 126.46
+    },
+    {
+      "key": "have involvement with ~",
+      "ko": "~와 연관/관여/접촉이 있다",
+      "note": "",
+      "grammar": false,
+      "t": 126.46
+    },
+    {
+      "key": "as little + [불가산명사] + as possible",
+      "ko": "가능한 한 적은 양의 ~ (셀 수 없는 명사 `involvement` 앞에는 few가 아닌 little 사용)",
+      "note": "",
+      "grammar": false,
+      "t": 126.46
+    },
+    {
+      "key": "junk",
+      "ko": "(슬랭) 남성의 급소, 생식기",
+      "note": "",
+      "grammar": false,
+      "t": 126.46
+    },
+    {
+      "key": "be a lot like ~",
+      "ko": "~와 매우 비슷하다/흡사하다",
+      "note": "",
+      "grammar": false,
+      "t": 173.49
+    },
+    {
+      "key": "except (that) ~",
+      "ko": "~라는 점만 제외하면",
+      "note": "",
+      "grammar": false,
+      "t": 173.49
+    },
+    {
+      "key": "instead of + ~ing",
+      "ko": "~하는 대신에",
+      "note": "",
+      "grammar": false,
+      "t": 173.49
+    },
+    {
+      "key": "you've got to + 동사원형",
+      "ko": "~해야만 한다 (`you have to`의 대표적인 구어적 강조 형태)",
+      "note": "",
+      "grammar": false,
+      "t": 173.49
+    },
+    {
+      "key": "as well",
+      "ko": "또한, 마찬가지로",
+      "note": "",
+      "grammar": false,
+      "t": 173.49
+    },
+    {
+      "key": "fortunately",
+      "ko": "다행스럽게도",
+      "note": "",
+      "grammar": false,
+      "t": 198.87
+    },
+    {
+      "key": "dismount",
+      "ko": "(탈것/말 등에서) 내리다, 발을 딛다 (올라타는 `mount`의 반의어)",
+      "note": "",
+      "grammar": false,
+      "t": 198.87
+    },
+    {
+      "key": "whenever ~",
+      "ko": "~할 때마다, ~할 때는 언제든지 (양보/조건 접속사)",
+      "note": "",
+      "grammar": false,
+      "t": 198.87
+    },
+    {
+      "key": "things go wrong",
+      "ko": "일이 잘못되다, 문제가 생기다, 삐끗하다 (일상 회화에서 위기 상황이나 오작동을 말할 때 기본으로 쓰이는 필수 관용구)",
+      "note": "",
+      "grammar": false,
+      "t": 198.87
+    }
+  ]
+}
