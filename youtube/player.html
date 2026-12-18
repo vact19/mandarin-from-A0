@@ -580,26 +580,111 @@
     }
 
     @media (max-width: 960px) {
+      header {
+        position: static;
+        padding: 10px 12px;
+      }
+
       .shortcuts-hint {
         display: none;
       }
 
       .workspace {
         grid-template-columns: 1fr;
-        padding: 10px 12px 24px;
-        gap: 12px;
+        padding: 0 0 24px;
+        gap: 10px;
       }
 
       .left-col {
-        position: static;
+        display: contents;
+      }
+
+      .player-card {
+        order: 1;
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
       }
 
       .right-col {
+        order: 2;
         min-height: auto;
+        margin: 0 10px;
+      }
+
+      .right-col .panel {
+        order: 1;
+      }
+
+      .right-col .tabs {
+        order: 2;
+        border-bottom: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .right-col .tab-btn {
+        border-bottom: none;
+        border-top: 2px solid transparent;
+      }
+
+      .right-col .tab-btn.active {
+        border-top-color: var(--accent);
+      }
+
+      #panel-subtitles .paged-cues {
+        order: 1;
+      }
+
+      #panel-subtitles .section-bar,
+      #panel-subtitles .mining-bar {
+        order: 2;
+        border-bottom: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .controls {
+        order: 3;
+        margin: 0 10px;
+      }
+
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.84rem;
+      }
+
+      .section-bar {
+        padding: 8px 12px;
+      }
+
+      .paged-cues {
+        padding: 10px 12px 12px;
+        gap: 6px;
+      }
+
+      .cue-row {
+        padding: 10px 10px;
+        gap: 8px;
       }
 
       .cue-text {
-        font-size: 1.1rem;
+        font-size: 1.06rem;
+        line-height: 1.4;
+      }
+
+      body.lang-zh .cue-text {
+        font-size: 1.12rem;
+      }
+
+      .cue-py {
+        font-size: 0.82rem;
+      }
+
+      .cue-ko {
+        font-size: 0.86rem;
       }
     }
 
@@ -880,6 +965,7 @@
     let isPlayerReady = false;
     let activeIdx = -1;
     let currentPage = -1;
+    let pageRanges = [];
     let autoTrack = true;
     let loopMode = false;
     let popupEnabled = true;
@@ -1008,6 +1094,127 @@
       if (e.target.closest(".gloss-token")) hidePopover();
     });
 
+    function isMobileViewport() {
+      return window.innerWidth <= 960;
+    }
+
+    function createCueRow(i, bindClick = true) {
+      const cue = CUES[i];
+      const row = document.createElement("div");
+      row.className = "cue-row" + (i === activeIdx ? " active" : "");
+      row.dataset.idx = i;
+      const pointsHtml = (cue.points || []).length
+        ? `<div class="mining-section-title">핵심 포인트</div><ul class="mining-points">${cue.points
+            .map((p) => `<li>${p.key ? `<strong>${p.key}</strong>: ` : ""}${p.desc || ""}</li>`)
+            .join("")}</ul>`
+        : "";
+      const ctxHtml = cue.context
+        ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
+        : "";
+      const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
+      row.innerHTML = `
+        <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
+        <div>
+          <div class="cue-text">${annotateText(cue.text)}</div>
+          ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
+          <div class="cue-ko ko-text">${cue.ko || ""}</div>
+          ${detailHtml}
+        </div>
+      `;
+      if (bindClick) {
+        row.addEventListener("click", () => {
+          setAutoTrack(true);
+          seekToCue(i, true);
+        });
+      }
+      return row;
+    }
+
+    function buildPageRanges() {
+      if (IS_MINING || CUES.length === 0) {
+        pageRanges = [];
+        return;
+      }
+
+      const subTabBtn = document.querySelector('.tab-btn[data-tab="subtitles"]');
+      if (!isMobileViewport()) {
+        if (subTabBtn) subTabBtn.textContent = `자막 (${PAGE_SIZE}줄)`;
+        pageRanges = [];
+        for (let i = 0; i < CUES.length; i += PAGE_SIZE) {
+          pageRanges.push({ start: i, end: Math.min(CUES.length, i + PAGE_SIZE) });
+        }
+        return;
+      }
+
+      if (subTabBtn) subTabBtn.textContent = "자막";
+
+      const playerEl = document.querySelector(".player-card");
+      const tabsEl = document.querySelector(".right-col .tabs");
+      const sectionBarEl = document.querySelector(".section-bar");
+      const playerH = playerEl ? playerEl.getBoundingClientRect().height : window.innerWidth * (9 / 16);
+      const tabsH = tabsEl ? tabsEl.getBoundingClientRect().height : 40;
+      const sectionBarH = sectionBarEl ? sectionBarEl.getBoundingClientRect().height : 44;
+      const maxCuesH = Math.max(140, window.innerHeight - playerH - tabsH - sectionBarH - 22);
+
+      const measurer = document.createElement("div");
+      measurer.className = "paged-cues";
+      measurer.style.position = "fixed";
+      measurer.style.left = "-9999px";
+      measurer.style.top = "0";
+      measurer.style.visibility = "hidden";
+      measurer.style.pointerEvents = "none";
+      measurer.style.width = `${pagedCuesEl.clientWidth || Math.max(280, window.innerWidth - 22)}px`;
+      document.body.appendChild(measurer);
+
+      const rows = [];
+      for (let i = 0; i < CUES.length; i++) {
+        const r = createCueRow(i, false);
+        measurer.appendChild(r);
+        rows.push(r);
+      }
+
+      const style = getComputedStyle(measurer);
+      const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+      const gap = parseFloat(style.rowGap || style.gap) || 6;
+      const heights = rows.map((r) => r.offsetHeight);
+      measurer.remove();
+
+      pageRanges = [];
+      let start = 0;
+      while (start < CUES.length) {
+        let used = padY;
+        let end = start;
+        while (end < CUES.length) {
+          const h = heights[end] + (end > start ? gap : 0);
+          if (end > start && used + h > maxCuesH) break;
+          used += h;
+          end++;
+        }
+        pageRanges.push({ start, end });
+        start = end;
+      }
+    }
+
+    function findPageForCue(idx) {
+      if (!pageRanges.length) return 0;
+      for (let p = 0; p < pageRanges.length; p++) {
+        if (idx >= pageRanges[p].start && idx < pageRanges[p].end) return p;
+      }
+      return Math.max(0, pageRanges.length - 1);
+    }
+
+    function recomputeLayoutAndRender() {
+      if (IS_MINING || CUES.length === 0) return;
+      const anchorIdx =
+        activeIdx >= 0
+          ? activeIdx
+          : pageRanges[currentPage]
+            ? pageRanges[currentPage].start
+            : 0;
+      buildPageRanges();
+      renderPage(findPageForCue(anchorIdx));
+    }
+
     function renderPage(pageIdx) {
       hidePopover();
       pagedCuesEl.innerHTML = "";
@@ -1051,12 +1258,14 @@
         return;
       }
 
-      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      if (!pageRanges.length) buildPageRanges();
+      const totalPages = Math.max(1, pageRanges.length);
       pageIdx = Math.max(0, Math.min(totalPages - 1, pageIdx));
       currentPage = pageIdx;
 
-      const startIdx = pageIdx * PAGE_SIZE;
-      const endIdx = Math.min(CUES.length, startIdx + PAGE_SIZE);
+      const range = pageRanges[pageIdx] || { start: 0, end: 0 };
+      const startIdx = range.start;
+      const endIdx = range.end;
 
       const scIdx = getSceneIndexForCue(CUES[startIdx].s);
       const sceneSelectEl = document.getElementById("scene-select");
@@ -1064,33 +1273,7 @@
       document.getElementById("page-indicator").textContent = `${pageIdx + 1} / ${totalPages}`;
 
       for (let i = startIdx; i < endIdx; i++) {
-        const cue = CUES[i];
-        const row = document.createElement("div");
-        row.className = "cue-row" + (i === activeIdx ? " active" : "");
-        row.dataset.idx = i;
-        const pointsHtml = (cue.points || []).length
-          ? `<div class="mining-section-title">핵심 포인트</div><ul class="mining-points">${cue.points
-              .map((p) => `<li>${p.key ? `<strong>${p.key}</strong>: ` : ""}${p.desc || ""}</li>`)
-              .join("")}</ul>`
-          : "";
-        const ctxHtml = cue.context
-          ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
-          : "";
-        const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
-        row.innerHTML = `
-          <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
-          <div>
-            <div class="cue-text">${annotateText(cue.text)}</div>
-            ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
-            <div class="cue-ko ko-text">${cue.ko || ""}</div>
-            ${detailHtml}
-          </div>
-        `;
-        row.addEventListener("click", () => {
-          setAutoTrack(true);
-          seekToCue(i, true);
-        });
-        pagedCuesEl.appendChild(row);
+        pagedCuesEl.appendChild(createCueRow(i, true));
       }
     }
 
@@ -1149,7 +1332,7 @@
         return;
       }
 
-      const targetPage = Math.floor(idx / PAGE_SIZE);
+      const targetPage = findPageForCue(idx);
       if (targetPage !== currentPage) {
         renderPage(targetPage);
       } else {
@@ -1282,6 +1465,7 @@
       btnPinyin.classList.toggle("active", !hidden);
       btnPinyin.textContent = hidden ? "병음 OFF" : "병음 ON";
       savePrefs({ hidePinyin: hidden });
+      if (isMobileViewport()) recomputeLayoutAndRender();
     });
 
     btnKo.addEventListener("click", () => {
@@ -1289,6 +1473,7 @@
       btnKo.classList.toggle("active", !hidden);
       btnKo.textContent = hidden ? "한국어 OFF" : "한국어 ON";
       savePrefs({ hideKo: hidden });
+      if (isMobileViewport()) recomputeLayoutAndRender();
     });
 
     btnPopup.addEventListener("click", () => {
@@ -1362,7 +1547,7 @@
       }
     });
     document.getElementById("page-next").addEventListener("click", () => {
-      const totalPages = Math.ceil(CUES.length / PAGE_SIZE);
+      const totalPages = Math.max(1, pageRanges.length);
       if (currentPage < totalPages - 1) {
         setAutoTrack(false);
         renderPage(currentPage + 1);
@@ -1376,7 +1561,7 @@
         activeIdx = -1;
         setActiveCue(idx);
       } else if (activeIdx >= 0) {
-        renderPage(Math.floor(activeIdx / PAGE_SIZE));
+        renderPage(findPageForCue(activeIdx));
       }
     });
 
@@ -1405,7 +1590,7 @@
       wheelAccum = 0;
       lastWheelAt = now;
 
-      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      const totalPages = Math.max(1, pageRanges.length);
       const nextPage = Math.max(0, Math.min(totalPages - 1, currentPage + dir));
       setAutoTrack(false);
       if (nextPage !== currentPage) renderPage(nextPage);
@@ -1538,8 +1723,15 @@
       }
 
       applyPrefs();
+      buildPageRanges();
       renderPage(0);
       renderVocabList();
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => recomputeLayoutAndRender(), 120);
+      });
 
       dataReady = true;
       mountYTPlayer();
