@@ -331,22 +331,43 @@
 
     <section>
       <div class="unit-head">
-        <span class="unit-tag">YOUTUBE CI</span>
+        <span class="unit-tag">YOUTUBE CI · ZH</span>
         <h2>중국어 실전 영상 쉐도잉 &amp; 자막 플레이어</h2>
       </div>
       <input
-        id="yt-ci-search"
+        id="yt-zh-search"
         class="yt-search"
         type="search"
         placeholder="중국어 영상 제목·구간 검색..."
         autocomplete="off"
       />
-      <ul id="yt-ci-list" class="lesson-list">
+      <ul id="yt-zh-list" class="lesson-list">
         <li class="lesson-item">
           <a class="lesson-link" href="youtube/player.html">
             <span class="lesson-num">CI</span>
             <span class="lesson-title">YouTube CI 플레이어 열기</span>
           </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="unit-head">
+        <span class="unit-tag">YOUTUBE CI · EN</span>
+        <h2>영어 실전 영상 쉐도잉 &amp; 자막 플레이어</h2>
+      </div>
+      <input
+        id="yt-en-search"
+        class="yt-search"
+        type="search"
+        placeholder="영어 영상 제목·구간 검색..."
+        autocomplete="off"
+      />
+      <ul id="yt-en-list" class="lesson-list">
+        <li class="lesson-item">
+          <div class="lesson-link is-pending">
+            <span class="lesson-title">불러오는 중...</span>
+          </div>
         </li>
       </ul>
     </section>
@@ -375,12 +396,19 @@
 
   <script>
     (async function loadYouTubeManifest() {
-      const ciListEl = document.getElementById("yt-ci-list");
-      const ciSearchEl = document.getElementById("yt-ci-search");
+      const zhListEl = document.getElementById("yt-zh-list");
+      const zhSearchEl = document.getElementById("yt-zh-search");
+      const enListEl = document.getElementById("yt-en-list");
+      const enSearchEl = document.getElementById("yt-en-search");
       const miningListEl = document.getElementById("yt-mining-list");
       const miningSearchEl = document.getElementById("yt-mining-search");
 
-      function bindList(listEl, searchEl, items, prefix) {
+      function bindList(listEl, searchEl, items, prefix, emptyMsg) {
+        if (!items.length) {
+          listEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">${emptyMsg}</span></div></li>`;
+          return;
+        }
+
         function render(q = "") {
           const kw = q.trim().toLowerCase();
           const filtered = kw
@@ -420,15 +448,13 @@
         if (!res.ok) return;
         const manifest = await res.json();
         const videos = manifest.videos || [];
-        const ciVideos = videos.filter((v) => v.mode !== "mining");
+        const zhVideos = videos.filter((v) => v.lang === "zh" && v.mode !== "mining");
+        const enCiVideos = videos.filter((v) => v.lang === "en" && v.mode !== "mining");
         const miningVideos = videos.filter((v) => v.mode === "mining");
 
-        if (ciVideos.length) bindList(ciListEl, ciSearchEl, ciVideos, "Y");
-        if (miningVideos.length) {
-          bindList(miningListEl, miningSearchEl, miningVideos, "M");
-        } else {
-          miningListEl.innerHTML = `<li class="lesson-item"><div class="lesson-link is-pending"><span class="lesson-title">등록된 영어 마이닝 영상이 없습니다.</span></div></li>`;
-        }
+        bindList(zhListEl, zhSearchEl, zhVideos, "ZH", "등록된 중국어 CI 영상이 없습니다.");
+        bindList(enListEl, enSearchEl, enCiVideos, "EN", "등록된 영어 CI 영상이 없습니다.");
+        bindList(miningListEl, miningSearchEl, miningVideos, "M", "등록된 영어 마이닝 영상이 없습니다.");
       } catch {}
     })();
   </script>
