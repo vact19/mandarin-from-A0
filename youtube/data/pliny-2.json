@@ -1,1 +1,3803 @@
-{"slug":"pliny-2","video_id":"_kgTL-Z9sBU","lang":"en","title":"Pliny Explains it All 2: MAN — Sam O'Nella","range_label":"전체 (0:00–22:56)","start":0.0,"end":1378.44,"scenes":[{"id":1,"title":"인트로: 책 홍보와 3~6권 요약 스킵","start":1.68},{"id":2,"title":"7권 시작: 인간의 특징과 기이한 세계 민족들","start":118.48},{"id":3,"title":"개인의 기적: 다태아, 임신 속설과 유전","start":349.92},{"id":4,"title":"인간의 신체적 기이함 (닮은꼴, 월경, 치아, 신장)","start":484.92},{"id":5,"title":"놀라운 인간 능력 (괴력, 달리기, 시력, 기억력)","start":697.76},{"id":6,"title":"역사상 가장 위대한 인물들과 로마의 효녀","start":814.16},{"id":7,"title":"아스클레피아데스와 최고의 노예","start":989.56},{"id":8,"title":"행복의 역설과 수명 논쟁","start":1049.32},{"id":9,"title":"죽음의 징후, 화장, 그리고 사후세계","start":1196.32}],"cues":[{"s":1.68,"e":3.15,"text":"Hello, the new version of my short story collection Still Lost is coming out","ko":"안녕, 내 단편집 《Still Lost》의 개정판이"},{"s":3.16,"e":6.15,"text":"September 1st and I'm going on a small tour to promote it. So, if you live near","ko":"9월 1일에 나오는데, 홍보차 소규모 투어를 돌 예정이다. 그러니 이 동네 근처에 산다면"},{"s":6.16,"e":11.19,"text":"one of these places, come hang out. It's free. Link's in the description. Anyway, onto the video.","ko":"놀러 와라. 공짜다. 링크는 더보기란에 있다. 아무튼, 본론으로 들어가자."},{"s":11.2,"e":15.03,"text":"Hey seniors, it's finally happened. I've actually followed up on a promise for a","ko":"자, 여러분, 드디어 그날이 왔다. 내가 진짜로 후속편 약속을 지켰다."},{"s":15.04,"e":19.63,"text":"sequel. Welcome back to Pliny Explains It All, the Historia Naturalis Abridged.","ko":"〈플리니우스가 다 설명해 드립니다: 박물지 요약편〉에 다시 온 걸 환영한다.","context":"영상 제목 'Pliny Explains It All'은 1990년대 미국 니켈로디언의 인기 청소년 시트콤 〈Clarissa Explains It All〉을 패러디한 것이다. 대 플리니우스(Pliny the Elder)는 1세기 로마의 군인이자 박물학자로, 당시의 자연과학과 지리·역사 지식을 망라한 백과사전 《박물지(Historia Naturalis)》를 남겼다."},{"s":19.64,"e":22.03,"text":"If you don't know what I'm talking about, go watch the first one. Today,","ko":"무슨 소린지 모르겠다면 1편부터 보고 와라. 오늘은"},{"s":22.04,"e":26.63,"text":"we'll be taking a look at book seven titled Man, His Birth, His Organization,","ko":"《인간, 그 탄생과 신체 구조,"},{"s":26.64,"e":31.15,"text":"and the Invention of the Arts. Now, you may be saying, \"Sam, we left off on book","ko":"그리고 기술의 발명》이라는 제목의 7권을 살펴볼 거다. 아마 \"샘, 저번에 2권에서 끝났는데"},{"s":31.16,"e":35.27,"text":"two. So, what the hell happened to three through six?\" Well, I read them. Boy,","ko":"3권부터 6권까지는 대체 어쩌고 건너뛴 거야?\"라고 할 텐데. 나도 읽긴 읽었다."},{"s":35.28,"e":39.51,"text":"howdy did I read them. Let me give you just a general idea of their contents. I","ko":"아주 징글징글하게 읽었지. 대충 무슨 내용인지 감만 좀 잡아주겠다.","context":"'Boy, howdy'는 주로 미국 남부나 중서부에서 감탄이나 강조를 나타낼 때 쓰는 구수한 구어체 표현이다. 여기서는 앞선 3~6권의 방대한 지명 나열을 정말 진절머리 나게 다 읽었다는 뉘앙스로 쓰였다."},{"s":39.52,"e":43.19,"text":"want you to imagine a map in front of you. It's a map of the world containing","ko":"눈앞에 지도가 한 장 있다고 상상해 보자. 세상의"},{"s":43.2,"e":47.99,"text":"every nation, every region, every city and town, every mountain, sea, lake, and","ko":"모든 나라, 모든 지역, 모든 도시와 마을, 그리고 인간이 아는 모든 산, 바다, 호수,"},{"s":48.0,"e":51.43,"text":"river known to man. Each with their locations and borders precisely marked","ko":"강이 담긴 세계지도다. 각각의 위치와 경계도 서로의 상대적 위치에 맞춰"},{"s":51.44,"e":55.03,"text":"in relation to one another. Now, imagine you get a call from a cartographer who","ko":"정확히 표시되어 있다. 자, 이제 지도 제작자한테 전화가 와서"},{"s":55.04,"e":58.31,"text":"wants to make a reconstruction of your map. So, you're like, \"All right, I will","ko":"네 지도를 똑같이 복원하고 싶다고 한다. 그래서 네가 \"오케이, 정상인처럼"},{"s":58.32,"e":62.03,"text":"send it to you like a normal person.\" He goes, \"Nah, let's just do it over the","ko":"지도를 보내줄게\" 했더니, 그놈이 \"아니, 그냥 전화로 불러줘\"라고 하는 거다."},{"s":62.04,"e":65.71,"text":"phone. Write down the next 100,000 words out of your mouth and you've got a","ko":"네 입에서 나오는 다음 10만 단어를 그대로 받아 적으면, 그게 바로"},{"s":65.72,"e":69.23,"text":"decent approximation of books three through six.\" Pliny even goes out of his","ko":"3권부터 6권까지의 얼추 정확한 모습이다. 플리니우스는 심지어 서문에서"},{"s":69.24,"e":74.63,"text":"way in the intro to say, \"Right, I'm just going to be naming places. Everything even remotely interesting","ko":"대놓고 \"자, 지금부턴 지명만 주구장창 부를 겁니다. 조금이라도 흥미로운 내용은"},{"s":74.64,"e":78.19,"text":"about them, I'm saving for later.\" So, believe you me, I am doing us both a","ko":"다 나중에 풀겠습니다\"라고 못 박아 둔다. 그러니 날 믿어라. 내가 이걸 건너뛴 건"},{"s":78.2,"e":82.23,"text":"favor by skipping ahead. But, on the other hand, book seven was fascinating.","ko":"너랑 나 둘 다를 위한 선행이다. 반면에 7권은 꽤 흥미진진했다."},{"s":82.24,"e":85.55,"text":"Just like last time, I'll be taking you through in the exact gloriously","ko":"지난번과 마찬가지로, 이 책이 쓰인 그 영광스럽게도"},{"s":85.56,"e":88.83,"text":"scatterbrained order it was written in. We're keeping the same format as well","ko":"두서없는 순서 그대로 따라가 볼 거다. 진행 방식도 그대로 유지해서,"},{"s":88.84,"e":92.31,"text":"with the original text up here and my own amateur evaluation in the form of","ko":"위쪽에는 원문을 띄우고, 여기에는 체스닷컴 분석 아이콘을 빌린"},{"s":92.32,"e":96.15,"text":"chess.com analysis icons here. I should add the disclaimer that Pliny makes a","ko":"내 나름의 아마추어 평가를 달아둘 거다. 미리 말하자면 플리니우스는 이 책에서","context":"체스 플랫폼 Chess.com의 복기 분석 아이콘(정석수 Book Move, 탁월함 Brilliant, 실수 Mistake, 블런더 Blunder 등)을 빗댄 인터넷 밈 포맷이다. 플리니우스의 주장이 역사적으로 그럴듯하면 '이론수(book move)' 아이콘을, 황당하면 실수·블런더 아이콘을 붙여 평가하겠다는 뜻이다."},{"s":96.16,"e":100.43,"text":"lot of very specific historical claims in this book which, unfortunately, he's","ko":"아주 구체적인 역사적 주장들을 엄청나게 많이 하는데, 안타깝게도"},{"s":100.44,"e":103.75,"text":"kind of one of the only sources we have for this time period. So, a certain","ko":"이 시대에 관해 우리가 가진 거의 유일한 사료 중 하나가 바로 이 사람 책이다. 그래서 그가 묘사하는"},{"s":103.76,"e":107.51,"text":"event he describes, if it's entirely plausible that it may be happen, it gets","ko":"어떤 사건이 실제로 일어났을 법한 일이라면,"},{"s":107.52,"e":111.67,"text":"the book move icon. Otherwise, we'll dip into these guys. With that, let us","ko":"이론수(Book move) 아이콘을 줄 거다. 그 외엔 이 녀석들을 꺼내 들 거고. 그럼 이제"},{"s":111.68,"e":117.11,"text":"begin.","ko":"시작해 보자."},{"s":118.48,"e":120.31,"text":"All right, so now that I've described the entire Earth, let's move on to all","ko":"자, 이제 온 지구를 다 설명했으니, 그 위를 돌아다니는"},{"s":120.32,"e":123.47,"text":"those little things moving around on it. The most important of which is, of","ko":"자잘한 생명체들로 넘어가 보자. 그중 가장 중요한 존재는 물론"},{"s":123.48,"e":127.47,"text":"course, man. With everything she's created for us, nature is like a mother","ko":"인간이다. 자연은 우리를 위해 창조한 모든 것을 보면 인류에게 어머니와 같다."},{"s":127.48,"e":131.99,"text":"to humanity. Sometimes a good mother, other times kind of a First off,","ko":"때로는 좋은 어머니지만, 어떤 때는 좀... 아무튼 첫째로,"},{"s":132.0,"e":137.59,"text":"every other living thing starts out with some level of protection from the elements. Shells, furs, feathers,","ko":"다른 모든 생물은 태어날 때부터 자연환경에 맞설 보호 장비를 어느 정도 갖추고 나온다. 껍데기, 털, 깃털,"},{"s":137.6,"e":143.03,"text":"scales, hides, bark. Not humans. We arrive naked and cold and screaming and","ko":"비늘, 가죽, 나무껍질 같은 거 말이다. 인간은 아니다. 우리는 벌거벗고 춥고 울부짖는"},{"s":143.04,"e":148.63,"text":"pathetic. But despite living through such embarrassment, some babies later go on to become narcissists. They might not","ko":"한심한 꼴로 세상에 나온다. 그런데도 그런 흑역사를 겪고 나중에 나르시시스트가 되는 아기들이 있다. 자기들이"},{"s":148.64,"e":152.11,"text":"remember where they came from, but I do. Most animals are born with instinctive","ko":"어디서 왔는지 기억 못 할지 몰라도, 난 똑똑히 기억한다. 대부분의 동물은 걷든, 날든,"},{"s":152.12,"e":155.67,"text":"knowledge of how to navigate the world, be that through walking or flight or","ko":"헤엄치든, 세상을 헤쳐 나갈 본능적인 지식을 타고난다."},{"s":155.68,"e":159.95,"text":"swimming. Meanwhile, a baby doesn't know Literally, all it can do is weep.","ko":"반면 갓난아기는 쥐뿔도 모른다. 말 그대로 할 줄 아는 건 우는 것뿐이다."},{"s":159.96,"e":163.47,"text":"For this reason, many people believe they'd be better off not being born at","ko":"이런 이유로 많은 이들이 인간은 아예 태어나지 않는 편이 낫거나,"},{"s":163.48,"e":168.11,"text":"all, or barring that, being annihilated at the first possible moment. But man is","ko":"그게 안 된다면 가능한 한 빨리 소멸되는 게 낫다고 믿는다. 하지만 인간은"},{"s":168.12,"e":172.11,"text":"unique among the animals in all kinds of ways. He's the only one to experience","ko":"여러모로 동물들 사이에서 독보적이다. 야망과 탐욕, 슬픔과 미신을 경험하는"},{"s":172.12,"e":176.39,"text":"ambition and greed and grief and superstition. And he's the only one who","ko":"유일한 존재이고,"},{"s":176.4,"e":179.99,"text":"cares about what happens after he dies. Also, while an animal's problems are","ko":"죽은 뒤에 무슨 일이 일어날지 신경 쓰는 유일한 존재다. 또 동물의 골칫거리는"},{"s":180.0,"e":183.79,"text":"generally caused by other species, most of a human's problems come from other","ko":"대개 다른 종 때문에 생기지만, 인간의 문제 대부분은 다른 인간에게서 비롯된다."},{"s":183.8,"e":187.47,"text":"humans. And man, are there a lot of other humans. The Earth is covered with","ko":"그리고 세상에나, 다른 인간들은 정말 드글드글하다. 지구는 저마다의 언어와 풍습을 지닌"},{"s":187.48,"e":190.91,"text":"all kinds of different nations, each with their own languages and customs.","ko":"온갖 다양한 민족들로 뒤덮여 있다."},{"s":190.92,"e":195.59,"text":"For example, there are many tribes that eat human flesh. Now, before you judge,","ko":"예를 들어 인육을 먹는 부족도 많다. 자, 괜히 손가락질하기 전에"},{"s":195.6,"e":198.79,"text":"you should remember that there used to be people who did the exact same thing","ko":"기억해 둬야 할 게, 바로 여기 이탈리아에서도 똑같은 짓을 하던 족속이 예전에 있었다는 거다."},{"s":198.8,"e":202.39,"text":"right here in Italy. Those being, of course, the Cyclopes. And anyway, just","ko":"물론 키클롭스들 말이다. 그리고 어쨌든 알프스산맥만 넘어가도","context":"키클롭스(Cyclopes)는 그리스·로마 신화의 외눈박이 거인 종족으로, 고대에는 이들이 시칠리아를 비롯한 이탈리아 지역에 살았다고 여겨졌다. 뒤이어 언급되는 '알프스 너머(across the Alps)'는 당시 로마인들이 인신공양 풍습을 행한다고 본 갈리아(켈트)족 등을 가리킨다."},{"s":202.4,"e":207.87,"text":"across the Alps, there are still people doing human sacrifices, which is basically the same thing as cannibalism.","ko":"여전히 인신공양을 하는 사람들이 있는데, 그거 사실상 식인이랑 다를 바 없다."},{"s":207.88,"e":211.59,"text":"But let's take a look at just a few of the world's myriad peoples. Up north","ko":"아무튼 세상의 무수한 민족 중 몇몇만 살펴보자. 북쪽에는"},{"s":211.6,"e":215.87,"text":"dwell the Arimaspi, a one-eyed race who constantly wage war with the Griffins in","ko":"아리마스피족이 사는데, 황금 더미를 훔치려고 그리핀들과 끊임없이 전쟁을 벌이는","context":"아리마스포이(Arimaspi)는 헤로도토스의 《역사》에도 등장하는 북방 스키타이 지역의 전설적 외눈박이 부족이다. 이들은 황금을 지키는 신화 속 동물 그리핀(Griffin)과 황금을 쟁탈하기 위해 끊임없이 전쟁을 벌인다고 전해졌다."},{"s":215.88,"e":219.23,"text":"order to steal their hordes of gold. In the valley of Mount Immaus live the","ko":"외눈박이 종족이다. 이마우스산 계곡에는"},{"s":219.24,"e":223.71,"text":"Abarimon, a savage people whose feet are on backwards. They're capable of running","ko":"발이 뒤로 돌아가 있는 야만인, 아바리몬족이 산다. 이들은 믿을 수 없을 만큼","context":"아바리몬(Abarimon)은 히말라야산맥(이마우스산) 골짜기에 산다고 전해진 전설의 부족이다. 발이 뒤로 돌아가 있어 매우 빠르게 달리지만, 고향 골짜기 밖에서는 숨을 쉬지 못해 산 채로 잡을 수 없다는 이야기가 《박물지》에 실려 있다."},{"s":223.72,"e":226.99,"text":"at incredible speeds, but if you take them out of their home valley, they'll","ko":"빠르게 달릴 수 있지만, 고향 계곡 밖으로 데리고 나오면"},{"s":227.0,"e":231.03,"text":"suffocate, which is why few people have ever seen them. But if If that's crazy,","ko":"질식해 버려서 본 사람이 거의 없다. 근데 이게 미친 소리 같으면,"},{"s":231.04,"e":235.43,"text":"wait till you hear about this. Over in Albania, there are men with green eyes","ko":"이 얘기도 한번 들어 봐라. 저쪽 알바니아에는 평생 녹색 눈과 백발을 지닌"},{"s":235.44,"e":239.07,"text":"and white hair their whole lives, and also they see better at night than","ko":"사람들이 사는데, 낮보다 밤에 앞을 더 잘 본다."},{"s":239.08,"e":242.35,"text":"during the day. Along the Greater Syrtis, there used to be a tribe called","ko":"대시르티스만 연안에는 프실리족이라는 부족이 살았다."},{"s":242.36,"e":246.11,"text":"the Psylli. Their bodies produced a substance that was poisonous to snakes.","ko":"이들의 몸에서는 뱀에게 치명적인 독성 물질이 나왔다.","context":"프실리족(Psylli)은 오늘날 리비아 북부 시르테 만(Greater Syrtis) 연안에 살던 고대 부족으로, 몸에서 뱀을 쫓고 독을 무력화하는 물질이 나온다고 알려졌다. 고대 로마에서는 이들을 뱀 독 해독사나 주술사로 활용하기도 했다."},{"s":246.12,"e":249.83,"text":"It was thus a custom of theirs to put a bunch of snakes next to their newborns.","ko":"그래서 갓난아기 옆에 뱀을 한 무더기 갖다 놓는 풍습이 있었다."},{"s":249.84,"e":253.35,"text":"If the snakes weren't repelled, they knew the kid was a product of adultery.","ko":"만약 뱀들이 도망치지 않으면, 그 애는 불륜으로 낳은 자식인 줄 알았던 거다."},{"s":253.36,"e":257.43,"text":"Among the Triballi in Illyria, there are enchanters with two pupils in each eye","ko":"일리리아의 트리발리족 중에는 양쪽 눈에 눈동자가 두 개씩 달린 주술사들이 있는데,"},{"s":257.44,"e":260.79,"text":"that can literally kill you with a mean look. Plenty of other people are known","ko":"말 그대로 째려보는 것만으로 사람을 죽일 수 있다. 이 밖에도 마법 같은 신체 부위를"},{"s":260.8,"e":264.51,"text":"to have magical body parts like this. For example, King Pyrrhus could cure","ko":"지닌 걸로 알려진 사람들이 수두룩하다. 예를 들어 피로스 왕은 오른발 엄지발가락을","context":"피로스(Pyrrhus)는 로마와 싸워 이기고도 막대한 피해를 입어 '피로스의 승리(상처뿐인 영광)'라는 말의 유래가 된 고대 그리스 에페이로스의 왕이다. 《박물지》에는 그의 오른쪽 엄지발가락이 비장 질환을 고치는 영험한 힘이 있어 화장 후에도 불타지 않았다는 전설이 전한다."},{"s":264.52,"e":268.23,"text":"diseases of the spleen simply by touching the patient with the big toe of","ko":"환자에게 갖다 대는 것만으로 비장 질환을 고칠 수 있었다."},{"s":268.24,"e":271.99,"text":"his right foot. When they cremated him, said big toe was not consumed by the","ko":"왕을 화장했을 때도 그 엄지발가락만큼은 불길에 타지 않아서,"},{"s":272.0,"e":275.83,"text":"flames, so they put it in a little box for safekeeping. On certain mountains,","ko":"작은 상자에 담아 소중히 보관했다고 한다. 어떤 산에는"},{"s":275.84,"e":279.75,"text":"there are men with the heads of dogs who bark instead of speaking, and they use","ko":"말 대신 짖어 대는 개 머리의 인간들이 사는데, 웬일인지 개 발톱으로"},{"s":279.76,"e":283.51,"text":"their dog claws to catch and eat birds for some reason. There's also the","ko":"새를 잡아먹고 산다. 또 모노콜리족이라고,"},{"s":283.52,"e":287.63,"text":"Monocoli, a one-legged race who, as you might expect, are really good at","ko":"다리가 하나뿐인 종족도 있는데, 예상대로 깡충깡충 뛰어다니는 데"},{"s":287.64,"e":291.95,"text":"hopping. Near the mouth of the Ganges live the Astomi, a hairy people with no","ko":"도가 텄다. 갠지스강 어귀 근처에는 아스토미족이라는 털복숭이 종족이 사는데,","context":"아스토미(Astomi)는 그리스어로 '입이 없는'이라는 뜻으로, 갠지스강 하구에 살며 음식 대신 꽃과 뿌리의 향기만 맡고 살다가 독한 냄새를 맡으면 죽는다고 전해진 상상 속 부족이다. 직전에 언급된 모노콜리(Monocoli) 역시 거대한 외다리로 껑충 뛰어다니는 고대 전설의 종족이다."},{"s":291.96,"e":297.59,"text":"mouths at all. Instead of eating or drinking, they subsist entirely on smells, carrying scented roots or","ko":"입이 아예 없다. 먹고 마시는 대신 오로지 냄새만 맡고 연명해서, 어디를 가든 향기로운 뿌리나"},{"s":297.6,"e":300.99,"text":"flowers with them wherever they go. And if they take a whiff of something too","ko":"꽃을 들고 다닌다. 그러다 너무 자극적인 냄새를 한 번이라도 맡으면"},{"s":301.0,"e":304.75,"text":"pungent, they just straight-up die. Beyond the Astomi are the Pygmies, who","ko":"그 자리에서 즉사한다. 아스토미족 너머에는 피그미족이 사는데,"},{"s":304.76,"e":309.35,"text":"are a mere 27 in tall. These people wage war with the cranes, which you'd feel","ko":"키가 고작 27인치밖에 안 된다. 이들은 두루미들과 전쟁을 벌이는데,","context":"고대 그리스·로마 신화에는 키 작은 피그미족(Pygmies)이 매년 봄 두루미(학) 떼와 전쟁을 벌인다는 '게라노마키아(두루미 전쟁)' 전설이 있다. 바로 이어서 나오는 'yay big'은 손으로 크기를 가늠해 보이며 \"이만큼 작다\"라고 말할 때 쓰는 미국식 구어체 표현이다."},{"s":309.36,"e":313.03,"text":"threatened too if you were yay big. Every spring, they descend on Goat Back","ko":"너도 키가 요만했으면 충분히 위협을 느꼈을 거다. 매년 봄이면 염소 등을 타고"},{"s":313.04,"e":316.51,"text":"to the seashore where they smash the cranes' eggs and young to prevent them","ko":"바닷가로 내려가 두루미 알과 새끼들을 박살 내서 개체 수가 불어나는 걸 막는다."},{"s":316.52,"e":322.15,"text":"from multiplying. The lifespans of different races can vary significantly. Remember that place in India I talked","ko":"인종마다 수명도 천차만별이다. 아까 내가 말했던 인도의 그 지역 기억나냐,"},{"s":322.16,"e":325.15,"text":"about earlier, the one where there aren't any shadows ever? Well, the","ko":"그림자가 단 한 번도 생기지 않는다는 그곳 말이다. 글쎄, 거기"},{"s":325.16,"e":329.27,"text":"people there are 8 ft tall and live to be 130, and even then, they still look","ko":"사람들은 키가 8피트에 130살까지 살면서, 죽을 때조차 여전히"},{"s":329.28,"e":332.39,"text":"middle-aged when they die. But, that's not the longest on record. There's a","ko":"중년처럼 보인단다. 하지만 그게 기록상 최장수는 아니다."},{"s":332.4,"e":336.67,"text":"tribe called the Pandorei who live to be 200. These guys are actually born with","ko":"판도레이족이라는 부족은 200살까지 산다. 이 양반들은 아예 백발로 태어났다가"},{"s":336.68,"e":340.19,"text":"white hair that turns black when they get old. On the other side of lifespans,","ko":"늙으면 머리카락이 까맣게 변한다. 반대로 수명이 짧은 쪽을 보면,"},{"s":340.2,"e":343.95,"text":"some races never make it past 40. Some bang animals to make human-animal","ko":"40살을 못 넘기는 종족도 있고, 동물과 짝짓기해서 반인반수 혼종을 만드는 종족도 있으며,"},{"s":343.96,"e":349.91,"text":"hybrids, and among the Colingi of India, the women conceive at age five and die at age eight.","ko":"인도의 콜린기족 여자들은 다섯 살에 임신해서 여덟 살에 죽는다."},{"s":349.92,"e":353.87,"text":"So, as we've already seen, the marvels of nature are many and varied. Let's now","ko":"이렇듯 앞서 봤듯이 자연의 경이로움은 참으로 많고도 다양하다. 이제는"},{"s":353.88,"e":359.27,"text":"turn from interesting groups to interesting individuals, starting with some facts about birth. It's fairly","ko":"흥미로운 집단에서 흥미로운 개인들로 눈을 돌려, 출산에 관한 사실부터 살펴보자. 한 번에"},{"s":359.28,"e":362.83,"text":"common to give birth to up to three children at once. Any more than that is","ko":"최대 세 명까지 낳는 건 꽤 흔한 일이다. 그보다 많으면"},{"s":362.84,"e":366.23,"text":"usually an omen of some kind. Except in Egypt, that's just normal there. They","ko":"대개 무슨 징조로 여겨진다. 이집트만 빼고 말이다. 거긴 그냥 일상이다."},{"s":366.24,"e":369.59,"text":"got something in the water. During the reign of Augustus, a woman named Fausta","ko":"수돗물에 뭔가 탄 게 분명하다. 아우구스투스 치세에 파우스타라는 여자가"},{"s":369.6,"e":373.59,"text":"gave birth to two boys and two girls at once, which was no doubt a warning sign","ko":"한꺼번에 아들 둘, 딸 둘을 낳았는데, 그 직후 터진 기근을 알리는 경고 신호였음이"},{"s":373.6,"e":377.15,"text":"of the famine that happened right after. As for the most babies had in one","ko":"틀림없었다. 한 배에서 가장 많은 아기를 낳은 사례로 말하자면,"},{"s":377.16,"e":382.35,"text":"sitting, the current record is seven, which was of course set in Egypt. Occasionally, people are born belonging","ko":"현재 기록은 일곱 명이고, 당연히 이집트에서 세워졌다. 가끔 양쪽 성별을"},{"s":382.36,"e":386.15,"text":"to both sexes at once. We call them hermaphrodites. They were formerly","ko":"동시에 타고나는 사람들도 있다. 우린 이들을 자웅동체라고 부른다. 예전에는"},{"s":386.16,"e":391.23,"text":"looked upon as monsters, but at the present day, they are employed for sensual purposes.","ko":"괴물 취급을 받았지만, 요즘에는 성적 쾌락을 위한 용도로 쓰인다."},{"s":391.24,"e":394.83,"text":"Now and then, people are even born belonging to multiple species. Pliny the","ko":"간혹 여러 종이 섞여 태어나는 경우까지 있다. 대 플리니우스의 기록에 따르면"},{"s":394.84,"e":398.67,"text":"Elder wrote that one time in Thessaly, a centaur was born and then immediately","ko":"한때 테살리아에서 켄타우로스 한 마리가 태어나자마자 바로 죽었다고 한다."},{"s":398.68,"e":402.31,"text":"died. I even saw one of them myself, brought up from Egypt and preserved in a","ko":"나도 직접 하나 본 적이 있는데, 이집트에서 실어 와서 커다란 꿀단지에 절여 보관해 뒀더라."},{"s":402.32,"e":407.79,"text":"big thing of honey. Anyway, human birthing habits are unusual among the animals. While most other creatures only","ko":"아무튼 인간의 출산 습성은 동물 중에서도 특이하다. 다른 생물 대부분은"},{"s":407.8,"e":414.55,"text":"reproduce during set seasons, humans do it year-round. A successful pregnancy typically lasts 7 to 11 months. Any","ko":"정해진 계절에만 번식하지만, 인간은 연중무휴다. 무사히 출산하는 임신 기간은 보통 7개월에서 11개월이다."},{"s":414.56,"e":417.75,"text":"earlier and ah, sorry, kid's not going to make it. A woman once claimed to","ko":"그보다 일찍 나오면, 어휴 유감이네, 애는 가망이 없다. 한번은 어떤 여자가"},{"s":417.76,"e":422.43,"text":"carry a kid for 13 months, but it was during a weird inheritance lawsuit and I","ko":"애를 13개월이나 배 속에 품고 있었다고 주장했는데, 기묘한 유산 상속 소송 중에 나온 얘기라"},{"s":422.44,"e":426.11,"text":"don't know, I smell shenanigans. So, the health of an unborn child is dependent","ko":"글쎄다, 뭔가 수작 부리는 냄새가 진동한다. 자, 태아의 건강은"},{"s":426.12,"e":429.87,"text":"on the lifestyle of the mother. For example, if she eats too much salted","ko":"산모의 생활 습관에 달려 있다. 예를 들어 소금에 절인 고기를 너무 많이 먹으면"},{"s":429.88,"e":433.91,"text":"meat, the child will be born with no fingernails. Also, if she yawns during","ko":"아이가 손톱 없이 태어난다. 또 출산 중에 하품을 하면"},{"s":433.92,"e":440.83,"text":"labor, she will die. And if she sneezes right after sex, instant abortion. Babies normally emerge headfirst. Those","ko":"산모가 죽는다. 그리고 관계 직후에 재채기를 하면 즉시 유산된다. 아기는 보통 머리부터 나온다."},{"s":440.84,"e":443.91,"text":"who come out feet first we call Agrippae, and they all grow up to be","ko":"발부터 나오는 아기들은 '아그리파'라고 부르는데, 죄다 골칫덩어리로 자란다."},{"s":443.92,"e":448.07,"text":"troublemakers. You know that piece of Nero? Not only did he slither out","ko":"그 개자식 네로 알지? 녀석은 발부터 기어 나왔을 뿐 아니라","context":"다리가 먼저 나오는 역아를 뜻하는 라틴어 아그리파(Agrippa)는 '어렵게 태어난(aegre partus)'에서 유래했다는 고대 민간어원이 있었고, 이런 아이는 불운한 말썽쟁이가 된다고 믿어졌다. 악명 높은 로마 황제 네로(Nero) 역시 역아로 태어난 데다 어머니 이름까지 아그리피나(Agrippina)였음을 비꼰 농담이다."},{"s":448.08,"e":451.71,"text":"feet first, but his mom's name, Agrippina. On the other hand, babies","ko":"엄마 이름마저 '아그리피나'였다. 반면에 어미 배를 가르고 꺼내야 하는"},{"s":451.72,"e":455.19,"text":"that have to be cut out of their mom tend to be upstanding gentlemen. Scipio","ko":"아기들은 대개 훌륭하고 바른 신사가 되는 경향이 있다. 스키피오","context":"스키피오 아프리카누스(Scipio Africanus)는 제2차 포에니 전쟁에서 한니발을 격파한 로마의 명장이다. 뒤의 'a certain Caesarian fellow'는 율리우스 카이사르(Julius Caesar)를 가리키며, 제왕절개(Caesarean section)가 라틴어 '자르다(caedere)' 및 카이사르의 출생에서 유래했다는 통속 어원설을 활용한 말장난이다."},{"s":455.2,"e":459.55,"text":"Africanus was one, as well as a certain Caesarian fellow. It's well known that","ko":"아프리카누스가 그랬고, '카이사르'라는 어떤 양반도 마찬가지였다."},{"s":459.56,"e":465.71,"text":"children inherit certain traits from their parents, such as facial features, birthmarks, moles, and scars. Sometimes","ko":"아이들이 부모로부터 이목구비나 모반, 점, 흉터 같은 특징을 물려받는 건 잘 알려진 사실이다. 때로는"},{"s":465.72,"e":470.39,"text":"these traits even skip generations. That's what happened with a Byzantine woman who had an affair with an","ko":"이런 특징이 세대를 건너뛰기도 한다. 에티오피아 남자와 바람을 피운 한 비잔틴 여인에게 일어난 일이 딱 그랬다."},{"s":470.4,"e":473.95,"text":"Ethiopian man. Though her daughter shared her complexion, her grandson came","ko":"딸은 엄마와 피부색이 같았지만, 손자는 외할아버지와 똑같은"},{"s":473.96,"e":477.75,"text":"out the same color as his granddad. He then became a famous wrestler. A child's","ko":"피부색으로 태어났다. 그리고 그는 훗날 유명한 레슬러가 되었다. 아이의"},{"s":477.76,"e":481.39,"text":"facial features are strongly influenced by the minds and imaginations of the","ko":"생김새는 부모의 정신 상태와 상상력에 크게 좌우된다."},{"s":481.4,"e":484.91,"text":"parents. This is why humans with their powers of intellect look all kinds of","ko":"지성을 갖춘 인간이 온갖"},{"s":484.92,"e":489.63,"text":"different ways, whereas say a lion is dumb and therefore looks like any lion.","ko":"다양한 방식으로 생겼는데, 반면에 가령 사자는 멍청해서 그냥 다 똑같이 생긴 거죠."},{"s":489.64,"e":493.39,"text":"Sometimes people look just like other people even when they're not related.","ko":"가끔은 남남인데도 다른 사람과 똑같이 닮은 사람들이 있어요."},{"s":493.4,"e":497.11,"text":"This was the case with two slave boys of remarkable beauty purchased by Mark","ko":"마르쿠스 안토니우스가 사들인, 유난히 잘생긴 두 노예 소년의 경우가","context":"마크 앤서니(Mark Antony)는 본명 마르쿠스 안토니우스로, 카이사르 사후 로마 제2차 삼두정치를 이끈 장군이자 클레오파트라의 연인이다. 당시 로마 부유층 사이에서는 외모가 똑같은 쌍둥이 노예를 비싼 값에 사들이는 사치 풍조가 있었다."},{"s":497.12,"e":500.39,"text":"Antony. He bought them under the impression that they were twins, only to","ko":"그랬죠. 그는 둘이 쌍둥이라고 철석같이 믿고 샀는데, 알고 보니"},{"s":500.4,"e":504.07,"text":"then hear them speak wildly different languages. Needless to say, he was","ko":"완전히 다른 언어를 쓰는 거 아니겠어요. 말할 것도 없이, 그는"},{"s":504.08,"e":507.31,"text":"pissed. He went back to the slave dealer like, \"What the hell, dude? You charged","ko":"개빡쳤죠. 노예상에게 돌아가서 따졌어요. \"야, 이게 뭐야? 넌 나한테"},{"s":507.32,"e":511.03,"text":"me twin prices for two completely unrelated boys.\" But the slave dealer","ko":"전혀 상관없는 애 둘을 두고 쌍둥이 값을 받았잖아.\" 하지만 노예상은"},{"s":511.04,"e":514.79,"text":"was clever. He replied, \"Listen, pal. Of course a pair of twins would look like","ko":"머리가 잘 돌아갔어요. 이렇게 받아쳤죠. \"이봐요, 친구. 쌍둥이면 당연히 서로 닮았겠죠."},{"s":514.8,"e":519.59,"text":"each other. Nothing special about that. These boys came from two different continents, which is way more","ko":"그건 별것도 아니에요. 이 애들은 서로 다른 두 대륙에서 왔는데도 닮았으니 훨씬 더"},{"s":519.6,"e":522.67,"text":"remarkable. So really, you got a good deal here. I could have charged you","ko":"신기한 거잖아요. 그러니까 사실 엄청 싸게 사신 거예요. 기적 프리미엄을 붙일 수도"},{"s":522.68,"e":526.19,"text":"miracle prices.\" Mark Antony was like, \"Huh. You know, when you put it that","ko":"있었는데.\" 그러자 안토니우스가 말했죠. \"어라. 듣고 보니 또"},{"s":526.2,"e":529.87,"text":"way, I guess this is cooler. Thanks.\" Anyway, men are capable of making","ko":"그게 더 쩌는 것 같네. 고마워.\" 아무튼, 남자는 평생 동안"},{"s":529.88,"e":533.87,"text":"children their whole lives. Just look at King Masinissa. He had a son when he was","ko":"아이를 가질 수 있어요. 마시니사 왕만 봐도 알죠. 그는 86세에"},{"s":533.88,"e":538.79,"text":"86. Meanwhile, women can't bear children past 50, and their monthly discharge","ko":"아들을 봤거든요. 반면 여자는 50세가 넘으면 아이를 낳을 수 없고, 매달 나오는 분비물은"},{"s":538.8,"e":542.87,"text":"tends to stop at around the age of 40. Fun fact, of all living things, female","ko":"보통 40세 무렵에 멈추죠. 재미있는 사실은, 모든 생명체 중에서 인간 여성만이"},{"s":542.88,"e":546.51,"text":"humans are the only ones to go through menses. And what incredible effects it","ko":"유일하게 생리를 겪는다는 거예요. 그리고 그 영향력이 실로"},{"s":546.52,"e":550.95,"text":"has. For starters, the very presence of a woman on her period will cause must to","ko":"엄청나죠. 일단, 생리 중인 여자가 거기 있기만 해도 포도즙이","context":"여기서 'must'는 조동사가 아니라 '발효하기 전 갓 짜낸 포도즙(머스트)'을 뜻하는 양조 전문 명사다. 고대 로마인들은 생리 중인 여성이 가까이 가면 포도즙이 시어지고 금속이 녹슨다는 등의 미신을 믿었다."},{"s":550.96,"e":555.87,"text":"go sour, seeds to go sterile, and plants to wither away. What's more, her gaze","ko":"시고, 씨앗은 불임이 되며, 식물은 시들어 죽어요. 게다가 그녀의 시선은"},{"s":555.88,"e":559.87,"text":"will dim the brightness of mirrors, blunt the edge of steel, and cause brass","ko":"거울의 광택을 흐리게 만들고, 강철 칼날을 무디게 하며, 놋쇠와"},{"s":559.88,"e":564.07,"text":"and iron to rust. And if she looks at a swarm of bees, they will immediately","ko":"철을 녹슬게 만들죠. 그리고 벌 떼를 쳐다보면 벌들이 그 자리에서"},{"s":564.08,"e":569.03,"text":"die. Also, one taste of the fallen goo will give a dog rabies. For most women,","ko":"즉사합니다. 또 그 떨어진 점액을 개가 한 번 맛보면 광견병에 걸려요. 대부분의 여성은"},{"s":569.04,"e":573.59,"text":"menses occurs every 30 days with a really big one every 3 months. However,","ko":"30일마다 생리를 하고, 3개월마다 엄청나게 큰 거 한 방이 와요. 하지만"},{"s":573.6,"e":579.23,"text":"in some individuals, it never happens. These women are incapable of bearing children, and that's because said fallen","ko":"아예 안 하는 사람들도 있죠. 이런 여성들은 아이를 낳을 수 없는데, 왜냐하면 아까 말한 그 떨어진"},{"s":579.24,"e":583.47,"text":"goo is what babies are made out of. Hey, let's talk about teeth. Normal infants","ko":"점액이 바로 아기를 만드는 재료이기 때문이래요. 자, 이제 치아 얘기를 해봅시다. 정상적인 아기는"},{"s":583.48,"e":586.67,"text":"get their first teeth at the seventh month of life. On the seventh year,","ko":"생후 7개월째에 첫 치아가 나요. 그리고 7살이 되면,"},{"s":586.68,"e":590.75,"text":"these fall out and new teeth take their place. Occasionally, a baby is born with","ko":"이게 빠지고 새 치아가 그 자리를 채우죠. 가끔은 아예 치아가 난 채로 태어나는"},{"s":590.76,"e":595.11,"text":"its teeth already erupted. If it's male, great sign. That's how Manius Curius","ko":"아기도 있어요. 남자아이라면 대박 길조죠. 마니우스 쿠리우스","context":"마니우스 쿠리우스 덴타투스(Manius Curius Dentatus)는 로마 공화정 초기의 청렴한 명장이자 정치가로, 피로스 왕을 물리친 인물로 유명하다. 성씨인 'Dentatus'는 라틴어로 '이빨이 난'이라는 뜻이다."},{"s":595.12,"e":598.63,"text":"Dentatus got his last name, and he grew up to be a distinguished statesman. If","ko":"덴타투스도 그렇게 성을 얻었고, 자라서 훌륭한 정치가가 됐어요. 만약"},{"s":598.64,"e":602.95,"text":"it's female, terrible omen of things to come. A girl named Valeria was born with","ko":"여자아이라면, 다가올 재앙의 끔찍한 징조죠. 발레리아라는 여자아이가 치아를"},{"s":602.96,"e":605.99,"text":"a full set, and the soothsayers were like, \"Yeah, that means the city's going","ko":"풀세트로 달고 태어났는데, 예언자들이 이러는 거예요. \"응, 저건 이 도시가"},{"s":606.0,"e":609.11,"text":"to be destroyed.\" Out of fear, her family then sent her out to the","ko":"멸망한다는 뜻이야.\" 겁에 질린 가족들은 결국 그녀를 번영하던"},{"s":609.12,"e":612.71,"text":"flourishing city of Suessa Pometia, which was razed to the ground by war","ko":"수에사 포메티아라는 도시로 쫓아냈고, 그 도시는 얼마 안 가 전쟁으로"},{"s":612.72,"e":616.71,"text":"shortly after. Some people are even born with one continuous bone where their","ko":"완전히 쑥대밭이 됐죠. 어떤 사람들은 심지어 치아가 있어야 할 자리에 통짜 뼈 하나만 달고"},{"s":616.72,"e":620.47,"text":"teeth should be, which isn't a sign of anything in particular. All men have at","ko":"태어나기도 하는데, 이건 딱히 무슨 징조는 아니래요. 모든 남자는 최소"},{"s":620.48,"e":625.39,"text":"least 32 teeth, except in Spain. Women, meanwhile, have fewer. How many fewer?","ko":"32개의 치아를 가집니다, 스페인만 빼고요. 반면 여자는 더 적죠. 얼마나 적냐고요?"},{"s":625.4,"e":629.19,"text":"Can't say. Human beings grow to a variety of heights. It's observed that","ko":"노코멘트하겠습니다. 인간은 아주 다양한 키로 자라요. 관찰 결과"},{"s":629.2,"e":632.55,"text":"men are getting shorter over time, with sons rarely growing taller than their","ko":"남자는 시간이 갈수록 작아지고 있으며, 아들이 아버지보다 크게 자라는 경우는 드물대요."},{"s":632.56,"e":636.51,"text":"fathers. This is no doubt a sign of the fire storm said to consume the world any","ko":"이건 틀림없이 곧 세상을 집어삼킬 거라는 불의 폭풍이 임박했다는"},{"s":636.52,"e":639.71,"text":"day now. Homer had the same complaint a thousand years ago, which makes you","ko":"징조겠죠. 호메로스도 천 년 전에 똑같은 불평을 했는데, 그러면 도대체"},{"s":639.72,"e":643.27,"text":"wonder how tall people must have been back then. After an earthquake in Crete,","ko":"그 시절 사람들은 키가 얼마나 컸던 건지 궁금해지네요. 크레타에서 지진이 난 뒤,"},{"s":643.28,"e":647.59,"text":"an upright body was exposed measuring 46 cubits in height. This was commonly","ko":"똑바로 선 시신 하나가 드러났는데 키가 무려 46큐빗이었대요. 사람들은 흔히 이걸","context":"큐빗(cubit)은 팔꿈치에서 가운뎃손가락 끝까지의 길이를 기준으로 삼은 고대 길이 단위로 약 45cm에 해당한다. 46큐빗이면 약 20m가 넘는 거대 유골이었기에, 당시 사람들은 이를 그리스 신화 속 거인 사냥꾼 오리온(Orion)의 시신이라고 여겼다."},{"s":647.6,"e":651.15,"text":"thought to be the corpse of Orion. The tallest guy in modern times was a man","ko":"오리온의 시체라고 여겼죠. 현대에서 가장 키가 컸던 사람은"},{"s":651.16,"e":655.39,"text":"named Gabaras, who was 9 ft 9. On the flip side was a man named Canopus. He","ko":"가바라스라는 남자로, 9피트 9인치(약 297cm)였어요. 정반대로 카노푸스라는 남자가 있었는데, 그는"},{"s":655.4,"e":659.51,"text":"was a mere 2 ft and a palm in height, and was kept as a pet by Augustus'","ko":"키가 고작 2피트 한 뼘밖에 안 돼서, 아우구스투스의 손녀가 애완동물처럼"},{"s":659.52,"e":663.71,"text":"granddaughter. Also noteworthy was the 3-year-old who hit puberty, growing to 3","ko":"데리고 다녔대요. 또 주목할 만한 사례로, 3살에 사춘기가 와서 3큐빗까지 자라고"},{"s":663.72,"e":667.95,"text":"cubits and speaking like a grown man. He died the following year. Men are","ko":"성인 남성처럼 말하던 애도 있었어요. 그다음 해에 죽었지만요. 남자는"},{"s":667.96,"e":671.39,"text":"generally heavier than women, and the bodies of all animals get heavier when","ko":"대체로 여자보다 무겁고, 모든 동물의 몸은 죽거나 잠이 들면"},{"s":671.4,"e":675.75,"text":"they die or go to sleep. Some men are born with solid bones devoid of marrow.","ko":"더 무거워집니다. 어떤 남자들은 골수가 전혀 없는 꽉 찬 뼈를 갖고 태어나요."},{"s":675.76,"e":679.47,"text":"They can be identified by the fact that they never sweat and never get thirsty.","ko":"절대 땀을 흘리지 않고 목마름도 느끼지 않는다는 특징으로 구별할 수 있죠."},{"s":679.48,"e":682.59,"text":"Also, Big Weld doesn't want you to know this, but you can just stop drinking","ko":"또, 빅 웰드(거대 식수 업계)가 여러분이 알길 원치 않는 사실인데, 마음만 먹으면 물 마시는 걸"},{"s":682.6,"e":686.03,"text":"water forever if you set your mind to it. There was once a noble named Julius","ko":"영원히 끊어버릴 수도 있어요. 옛날에 율리우스 비아토르라는 귀족이"},{"s":686.04,"e":689.75,"text":"Viator who got dropsy in his youth. His physicians told him that the cure for","ko":"젊었을 때 수종에 걸렸어요. 의사들이 말하길, 몸에 물이 차는 병의"},{"s":689.76,"e":693.87,"text":"fluid buildup up body is, naturally, to stop putting fluids in your body. By the","ko":"치료법은 당연히 몸에 물 넣는 걸 멈추는 거라고 했죠. 그가"},{"s":693.88,"e":697.75,"text":"time he got better, Julius was so used to not drinking that he just kept going.","ko":"다 나을 때쯤엔 물 안 마시는 게 너무 익숙해져서 그냥 계속 안 마셨답니다."},{"s":697.76,"e":701.31,"text":"Let's take a look at some other instances of remarkable human abilities.","ko":"자, 놀라운 인간 능력의 다른 사례들도 좀 살펴봅시다."},{"s":701.32,"e":704.67,"text":"To begin with, history has no shortage of strong men. There was a guy who","ko":"우선, 역사에는 힘센 남자들이 차고 넘쳐요. 손가락 하나로"},{"s":704.68,"e":708.39,"text":"killed a man with a single finger, another who won a one-handed tug-of-war","ko":"사람을 죽인 놈도 있고, 마차랑 한 손으로 줄다리기를 해서 이긴 놈도 있으며,"},{"s":708.4,"e":713.91,"text":"with a carriage, and let's not forget Philetus, nicknamed the Bumpkin Hercules, who had a habit of carrying","ko":"'촌뜨기 헤라클레스'라는 별명의 필레투스도 빼놓을 수 없죠. 그는 자기 노새를"},{"s":713.92,"e":717.87,"text":"his own mule around, just, you know, because. I personally once saw a dude","ko":"들고 다니는 버릇이 있었는데, 이유요? 그냥, 뭐, 그러고 싶어서죠. 난 개인적으로 가슴에 500파운드,"},{"s":717.88,"e":722.95,"text":"with 500 lb on his chest and another 500 on his feet walk across the stage. Real","ko":"발에도 500파운드를 얹고 무대를 걸어가는 남자를 본 적이 있어요. 진짜"},{"s":722.96,"e":726.51,"text":"it was crazy. How about agility? If I asked you to name the greatest","ko":"미쳤었죠. 그럼 민첩성은 어떨까요? 여러분에게 역사상 최고의"},{"s":726.52,"e":732.27,"text":"runner, you might say Philippides of marathon fame. Let me tell you, that's nothing. One of Alexander's couriers","ko":"달리기 선수를 대보라고 하면 마라톤으로 유명한 페이디피데스를 말할지 모르지만, 걘 아무것도 아니에요. 알렉산더의 전령 중 한 명은","context":"'Philippides'는 기원전 490년 마라톤 전투의 승전보를 아테네에 전하고 쓰러졌다는 전령 페이디피데스(Pheidippides, 고대 사료에 따라 필리피데스로도 표기)를 가리킨다. 현대 육상 종목인 마라톤이 바로 이 일화에서 유래했다."},{"s":732.28,"e":736.39,"text":"once ran 150 mi in a single day, and there's some freaks at the circus who","ko":"하루 만에 150마일을 뛰었고, 서커스단에는 160마일도 거뜬한"},{"s":736.4,"e":741.75,"text":"can manage 160. Hell, even an 8-year-old once ran 75 mi from dawn to dusk. Some","ko":"괴물들도 있어요. 세상에, 심지어 8살짜리 애도 동틀 녘부터 해 질 녘까지 75마일을 뛰었다니까요. 어떤"},{"s":741.76,"e":745.39,"text":"men are blessed with acuteness of sight. Cicero informs us that the Iliad","ko":"사람들은 예리한 시력을 타고납니다. 키케로가 전하길, 호메로스의","context":"키케로가 전한 일화는 《일리아스》를 호두 껍질(nutshell) 안에 들어갈 만큼 작은 양피지에 깨알같이 베껴 적은 필사가의 예리한 시력을 언급한 것이다."},{"s":745.4,"e":749.03,"text":"of Homer was written on a piece of parchment so small as to be enclosed in","ko":"일리아스가 호두 껍데기 안에 쏙 들어갈 만큼 작은 양피지 조각에"},{"s":749.04,"e":753.31,"text":"a nutshell. You know, Homer, famous for his good eyes. Also, during the Punic","ko":"적혀 있었다네요. 알다시피 호메로스, 시력 좋기로 유명한 양반이잖아요. 또 포에니 전쟁","context":"앞 대사에서 '좋은 눈으로 유명한 호메로스(Homer)'라고 말한 것은 호메로스가 전승에서 앞을 보지 못하는 맹인 시인으로 알려져 있음을 비꼰 반어법 유머다. 이어지는 포에니 전쟁(Punic Wars)은 로마와 카르타고가 지중해 패권을 두고 벌인 전쟁으로, 시칠리아 끝에서 바다 건너 카르타고 함대를 육안으로 봤다는 전설을 소개하는 대목이다."},{"s":753.32,"e":756.91,"text":"Wars, there was a man named Strabo who would sit at the tip of Sicily to keep","ko":"당시에는 스트라보라는 남자가 시칠리아 끝에 앉아서 약 90마일 떨어진"},{"s":756.92,"e":761.83,"text":"watch on Carthage, around 90 mi away. He'd be like, \"Oh, they're coming.\"","ko":"카르타고를 감시하곤 했어요. 이런 식이었죠. \"어, 쟤들 온다."},{"s":761.84,"e":765.75,"text":"I'm seeing 15 galleys in a canoe. Meanwhile, we have one example of good","ko":"갤리선 15척에 카누 한 척 보이네.\" 한편, 청력이 좋았던 기록도 하나"},{"s":765.76,"e":769.43,"text":"hearing on record. On the day the city of Sybaris was destroyed, there was a","ko":"남아 있어요. 시바리스라는 도시가 멸망하던 날, 올림피아에 있던","context":"시바리스(Sybaris)는 이탈리아 남부에 있던 고대 그리스 식민 도시로, 극도의 사치와 향락으로 악명 높아 영어 단어 'sybarite(사치와 쾌락을 탐하는 사람)'의 어원이 되었다. 기원전 510년 이웃 도시 크로톤에 의해 파괴되었는데, 이를 들었다는 올림피아는 바다 건너 수백 km나 떨어진 곳이다."},{"s":769.44,"e":772.95,"text":"person in Olympia who was like, \"Uh guys, I think uh Sybaris is getting","ko":"어떤 사람이 이랬다네요. \"어, 얘들아, 내 생각엔 지금 시바리스가"},{"s":772.96,"e":776.67,"text":"mugged.\" Others have an unusually high tolerance for pain. A man named","ko":"털리고 있는 것 같은데.\" 또 어떤 사람들은 고통에 대한 내성이 유난히 강해요."},{"s":776.68,"e":780.59,"text":"Anaxarchus was once tortured in order to extract information from him. In","ko":"아낙사르코스라는 사람은 정보를 캐내려는 고문을 당한 적이 있었죠."},{"s":780.6,"e":784.35,"text":"response, he chewed off his own tongue and spat it at the torturer, thus","ko":"그러자 그는 자기 혀를 깨물어 잘라서 고문자한테 뱉어버렸고, 그렇게"},{"s":784.36,"e":788.23,"text":"ensuring he wouldn't say anything useful at all. Still others have exceptional","ko":"도움 되는 말은 단 한마디도 못 하게 원천 봉쇄했답니다. 그런가 하면 비범한"},{"s":788.24,"e":792.27,"text":"memories. King Cyrus knew all of his soldiers by name, and one L. Scipio","ko":"기억력을 가진 사람들도 있어요. 키루스 왕은 모든 병사의 이름을 다 외웠고, 스키피오는","context":"키루스 대제(King Cyrus)는 고대 페르시아 아케메네스 왕조를 세운 정복 군주이며, 루키우스 스키피오(L. Scipio)는 로마의 정치가이자 장군이다."},{"s":792.28,"e":796.71,"text":"could name every Roman. Period. The act of memorization has actually been made","ko":"모든 로마인의 이름을 댈 수 있었대요. 얄짤없이 전부 다요. 암기라는 행위는 실제로"},{"s":796.72,"e":800.39,"text":"into an art form by certain lyric poets, such that with practice they could","ko":"일부 서정 시인들에 의해 예술의 경지로 승화되었는데, 연습을 통해 그들은"},{"s":800.4,"e":806.55,"text":"remember any arbitrary sequence of words. But memory is a delicate thing, being damaged by disease, injuries, and","ko":"아무렇게나 나열된 단어들도 전부 외울 수 있었죠. 하지만 기억력이란 참 연약한 거라 질병이나 부상, 심지어"},{"s":806.56,"e":810.59,"text":"even fear. One time a guy got hit with a rock and forgot the alphabet. Another","ko":"공포로도 망가집니다. 한 번은 돌에 맞고 알파벳을 까먹은 사람이 있고, 다른"},{"s":810.6,"e":814.15,"text":"guy fell off a roof and forgot who his mom was. Since we're on the subject,","ko":"사람은 지붕에서 떨어져서 자기 엄마가 누군지도 까먹었대요. 얘기가 나온 김에,"},{"s":814.16,"e":817.39,"text":"let's take a look at some of the greatest minds to ever live. The award","ko":"역사상 가장 위대한 정신의 소유자들도 몇 명 살펴봅시다. '정신적 활력' 부문"},{"s":817.4,"e":821.59,"text":"for vigor of mind goes to Julius Caesar. He could dictate seven letters at the","ko":"수상자는 율리우스 카이사르입니다. 그는 왠지 모르게 편지 일곱 통을 동시에"},{"s":821.6,"e":825.75,"text":"same time somehow, and he fought in 50 battles, which is a record. Between all","ko":"받아쓰게 할 수 있었고, 50번의 전투를 치렀는데 이게 신기록이에요. 그 모든 전투를 합쳐"},{"s":825.76,"e":832.35,"text":"of them, Caesar was responsible for the death of 1,192,000 men. Some might glorify him for this,","ko":"카이사르는 119만 2천 명의 죽음에 책임이 있습니다. 어떤 사람들은 이걸로 그를 찬양할지 모르지만,"},{"s":832.36,"e":835.71,"text":"but actually it's kind of messed up if you think about it. Meanwhile, the award","ko":"사실 곰곰이 생각해 보면 좀 선 넘은 거죠. 한편, '관대함과 넓은 도량'"},{"s":835.72,"e":839.91,"text":"for clemency and greatness of mind is a tie between Pompey the Great and Caesar","ko":"부문상은 폼페이우스 대제와 또다시 카이사르의 공동 수상입니다."},{"s":839.92,"e":844.03,"text":"again. It's close, though. Pompey was an all-timer. He was about as epic as","ko":"막상막하긴 하네요. 폼페이우스는 역대급 인물이었어요. 알렉산더 대왕이나"},{"s":844.04,"e":848.71,"text":"Alexander the Great and Hercules and maybe even Bacchus. Early in his career,","ko":"헤라클레스, 어쩌면 바쿠스급으로 비범했죠. 커리어 초반에는"},{"s":848.72,"e":852.67,"text":"he conquered oh, the entirety of Africa. That's how he got the great added to his","ko":"어디 보자, 아프리카 전역을 정복해 버렸어요. 그렇게 이름 뒤에 '대제'라는 호칭이"},{"s":852.68,"e":856.83,"text":"name, and brother, he was just getting started. Dude ended the Civil War, ended","ko":"붙게 됐고, 형씨, 그건 시작에 불과했죠. 이 양반은 내전을 끝내고, 해적질을"},{"s":856.84,"e":863.03,"text":"piracy, subjugated all kinds of places, defeated like 12 million men, captured 1,538","ko":"끝장내고, 온갖 지역을 정복하고, 대충 1,200만 명을 격파하고, 1,538개의"},{"s":863.04,"e":866.79,"text":"cities and fortresses, and commissioned the statue that I read all this from.","ko":"도시와 요새를 함락시킨 뒤, 제가 방금 이 모든 내용을 읽은 그 동상을 직접 주문 제작했답니다."},{"s":866.8,"e":870.79,"text":"Honorable mention goes to Cato. There are three great things a guy can be: an","ko":"아차상은 카토에게 돌아갑니다. 남자가 이룰 수 있는 위대한 직업이 세 가지 있는데, 바로","context":"카토(Cato)는 '대 카토(Cato the Elder)'로 불리는 로마 공화정의 강직한 정치가 겸 군인으로, 모든 원로원 연설 끝마다 \"카르타고는 멸망해야 한다\"라고 외친 인물로 유명하다. 44번이나 정적들에게 고발당해 재판을 받고도 모두 무죄로 풀려났을 만큼 치열한 로마 정치판의 중심에 있었다."},{"s":870.8,"e":874.63,"text":"orator, a general, and a politician. Cato kicked ass at all of them, which is","ko":"웅변가, 장군, 정치가입니다. 카토는 이 셋을 다 씹어 먹었고, 그 덕분에"},{"s":874.64,"e":878.75,"text":"why he was acquitted from all 44 of his impeachment hearings. As for history's","ko":"44번의 탄핵 심판에서 전부 무죄를 받았죠. 역사상 가장 용감한"},{"s":878.76,"e":882.35,"text":"most courageous man, there's an argument to be made for a lot of guys. One big","ko":"남자를 꼽자면 여러 후보를 두고 논쟁할 수 있겠지만, 강력한"},{"s":882.36,"e":886.75,"text":"contender was L. Siccius Dentatus, which different Dentatus from the one before.","ko":"후보 중 하나는 루키우스 시키우스 덴타투스예요. 아까 나온 덴타투스랑은 다른 사람입니다.","context":"루키우스 시키우스 덴타투스(Lucius Siccius Dentatus)는 '로마의 아킬레우스'라 불린 공화정 초기의 전설적 용사로, 앞서 '이빨을 갖고 태어난' 인물로 언급된 마니우스 쿠리우스 덴타투스와는 다른 인물이다."},{"s":886.76,"e":891.55,"text":"He fought in 120 battles, gaining 45 scars on the front of his body, yet none","ko":"그는 120번의 전투를 치르면서 몸 앞쪽에는 45개의 흉터를 얻었지만, 등에는"},{"s":891.56,"e":895.19,"text":"on the back. What does that tell you? He was also the most decorated warrior,","ko":"단 하나도 없었죠. 이게 뭘 뜻할까요? 그는 또한 가장 많은 훈장을 받은 전사로,"},{"s":895.2,"e":898.51,"text":"receiving 18 victor spears, 25 pendants,","ko":"총 승리의 창 18개, 펜던트 25개,"},{"s":898.52,"e":905.19,"text":"83 torques, 160 bracelets, 26 crowns, a fist of money, 10 prisoners, and 20 oxen","ko":"목걸이 83개, 팔찌 160개, 왕관 26개, 돈 한 주먹, 포로 10명, 그리고 황소 20마리를"},{"s":905.2,"e":909.11,"text":"in total. The award for biggest genius, in my opinion, goes to Homer. I mean,","ko":"받았답니다. 제 생각에 '최고의 천재' 상은 호메로스에게 줘야 해요. 아니,"},{"s":909.12,"e":912.27,"text":"have you read his stuff? Come on. Alexander the Great knew it. Among the","ko":"그 사람 작품 읽어보셨어요? 장난 아니잖아요. 알렉산더 대왕도 그걸 알았죠. 그가 다리우스 왕에게서"},{"s":912.28,"e":916.35,"text":"spoils he took from King Darius was one of the most ornate boxes he'd ever seen.","ko":"빼앗은 전리품 중에 평생 본 것 중 가장 화려한 상자가 하나 있었어요."},{"s":916.36,"e":920.47,"text":"It was originally full of perfume, and Alexander was like, \"Ugh, I'm a warrior.","ko":"원래는 향수가 가득 들어 있었는데, 알렉산더가 이러는 거예요. \"으, 난 전사라고."},{"s":920.48,"e":925.47,"text":"I don't wear perfume. But my god, what a beautiful box. There's only one thing","ko":"향수 따윈 안 뿌려. 하지만 세상에, 상자 진짜 예쁘네. 이런 상자에"},{"s":925.48,"e":929.31,"text":"suitable for a box like this. I'm putting Homer's poems in it. The most","ko":"어울리는 물건은 딱 하나뿐이지. 여기에 호메로스의 시집을 넣겠어.\" 행복한 삶을 위한"},{"s":929.32,"e":933.35,"text":"useful rules for a happy life were uttered by a man named Chilon. He kept","ko":"가장 유용한 규칙은 킬론이라는 사람이 말했어요. 그는 아주"},{"s":933.36,"e":937.23,"text":"it simple. There are only three. Know yourself, don't be greedy, and don't get","ko":"심플하게 갔죠. 딱 세 개예요. 너 자신을 알라, 욕심부리지 마라, 그리고"},{"s":937.24,"e":941.43,"text":"into debt and lawsuits. That guy literally died of joy. So, clearly he was onto","ko":"빚과 소송에 휘말리지 마라. 그 양반 말년에 기쁨에 겨워 죽었거든요. 그러니 뭔가","context":"고대 그리스 7현인 중 한 명인 스파르타의 킬론(Chilon)이 남긴 세 가지 교훈 중 하나가 '빚과 소송을 피하라'였다. 기쁨에 겨워 죽었다는 이야기는 아들이 올림픽에서 우승하자 너무 기뻐하다 숨을 거둔 일화를 가리킨다."},{"s":941.44,"e":945.91,"text":"something. Now, you may be asking, Pliny, who is the best guy? Well, the","ko":"진리를 깨달았던 게 분명해요. 자, 여러분은 물을지도 모르죠. \"플리니우스, 그래서 최고의 남자는 누군데요?\""},{"s":945.92,"e":949.99,"text":"answer is Scipio Nasica. Out of every guy, he was declared the best. The","ko":"정답은 스키피오 나시카입니다. 모든 남자 중에 그가 최고로 선언됐어요.","context":"스키피오 나시카(Scipio Nasica)는 로마 원로원이 선서를 걸고 투표해 '로마에서 가장 선량한 사람'으로 공식 선정한 인물이다. 뒤의 'he's him'은 스포츠나 인터넷 밈에서 '그가 바로 진정한 일인자(본좌)다'라고 추켜세울 때 쓰는 영어권 슬랭이다."},{"s":950.0,"e":953.71,"text":"Senate took a vote on it under oath. They were like, yep, he's him. He later","ko":"원로원이 맹세까지 하고 투표로 결정했거든요. 다들 \"ㅇㅇ 쟤가 그분임\" 이랬죠. 그는 훗날"},{"s":953.72,"e":959.15,"text":"died in exile. The greatest act of affection for another human was committed in Rome by a lower-class","ko":"망명지에서 죽었습니다. 타인을 향한 가장 위대한 애정의 행동은 로마의 한 하층민"},{"s":959.16,"e":964.59,"text":"woman. She had recently given birth and started periodically visiting her mother, who was in jail. Whenever she","ko":"여성이 보여주었어요. 그녀는 갓 출산한 몸으로 감옥에 갇힌 어머니를 주기적으로 면회하기 시작했죠. 그녀가"},{"s":964.6,"e":967.83,"text":"went, the guards would search her to make sure she wasn't smuggling in food","ko":"갈 때마다 간수들은 어머니에게 줄 음식을 몰래 들여오는 건 아닌지 몸수색을"},{"s":967.84,"e":971.75,"text":"for her mom. Turns out, she found a way around this policy. It was eventually","ko":"하곤 했어요. 알고 보니 그녀는 이 규정을 우회할 방법을 찾아냈더라고요. 결국 나중에"},{"s":971.76,"e":977.99,"text":"discovered that every visit, she would nourish her own mother with the milk of her breast.","ko":"면회 올 때마다 자기 모유를 먹여 어머니를 연명시켰다는 게 밝혀졌답니다."},{"s":978.0,"e":982.35,"text":"So, the jailer said, look, this is a crazy thing to do for anyone, let alone","ko":"그래서 간수가 말했지. \"이봐, 이건 일반인한테도 미친 짓인데 하물며"},{"s":982.36,"e":985.51,"text":"a prisoner. There must have been some kind of mistake here. No woman who is","ko":"죄수한테 이러다니. 뭔가 착오가 있었던 게 분명해. 이렇게까지"},{"s":985.52,"e":989.55,"text":"this dearly loved can possibly be evil. So, you know what? You're free to go.","ko":"지극한 사랑을 받는 여자가 악할 리가 없잖아. 그러니까 있잖아? 풀려나도 좋아.\""},{"s":989.56,"e":993.47,"text":"One of the greatest physicians to ever live was Asclepiades of Prusa. He was","ko":"역사상 가장 위대한 의사 중 한 명은 프루사의 아스클레피아데스였어. 그는"},{"s":993.48,"e":997.39,"text":"famous for figuring out a way to cure diseases using wine. One time during a","ko":"와인으로 병을 치료하는 방법을 알아낸 걸로 유명했지. 한 번은"},{"s":997.4,"e":1001.27,"text":"funeral, the body was getting loaded onto the pyre, when suddenly Asclepiades","ko":"장례식 중에 시신이 화장용 장작더미에 올려지고 있었는데, 갑자기 아스클레피아데스가"},{"s":1001.28,"e":1005.51,"text":"broke in. He goes, hold up, step aside, I got this. Ended up saving his life.","ko":"난입했어. 그가 말하길, \"잠깐 스톱, 비켜봐, 이건 내가 맡는다.\" 그러더니 결국 그 사람을 살려냈지."},{"s":1005.52,"e":1009.55,"text":"Asclepiades was so confident in his own abilities, he made a bet with fate,","ko":"아스클레피아데스는 자기 실력에 어찌나 자신이 넘쳤는지 운명과 내기를 걸고"},{"s":1009.56,"e":1013.59,"text":"publicly declaring, right, if I ever so much as get sick, I will stop practicing","ko":"공개적으로 선언했어. \"좋아, 내가 단 한 번이라도 병에 걸리기만 하면, 난 평생"},{"s":1013.6,"e":1017.59,"text":"medicine forever. He won his wager, for he met his death at an extreme old age","ko":"의술을 접겠다.\" 결국 그는 내기에서 이겼지. 아주 고령의 나이에"},{"s":1017.6,"e":1021.23,"text":"by falling downstairs. But, forget all these upper crusts. How about the","ko":"계단에서 굴러떨어져 죽었거든. 하지만 이 상류층 양반들 얘기는 다 집어치우고,"},{"s":1021.24,"e":1026.91,"text":"greatest slave? By virtue of the market, this can actually be answered quantitatively. Such a distinction goes","ko":"최고의 노예는 어땠을까? 시장의 덕분으로, 이건 실제로 수치로 답을 낼 수 있어. 그 영예는"},{"s":1026.92,"e":1031.39,"text":"to a grammarian by the name of Daphnis, who sold for a price of 700,000","ko":"다프니스라는 이름의 문법학자에게 돌아갔는데, 무려 70만"},{"s":1031.4,"e":1035.59,"text":"sesterces. Same sidebar, based on prices from around Pliny's time, And equivalent","ko":"세스테르티우스에 팔렸거든. 잠깐 곁다리로, 플리니우스 시절 물가 기준으로 보면, 이건 대충"},{"s":1035.6,"e":1042.47,"text":"to around 1,400 donkeys or 1.4 million loaves of bread. Some comic actors nowadays have technically gone for","ko":"당나귀 1,400마리나 빵 140만 덩어리에 맞먹는 가치야. 요즘 희극 배우 몇몇은 이론상으로는"},{"s":1042.48,"e":1045.95,"text":"higher prices, but they all buy their own freedom, so that doesn't count. It's","ko":"더 비싼 값에 팔리기도 했지만, 걔넨 다 자기 자유를 자기 돈으로 사니까 그건 노카운트야. 자기"},{"s":1045.96,"e":1049.31,"text":"their own life. Of course, they pay above MSRP. Anyway, here's the real","ko":"목숨값이잖아. 당연히 권장소비자가격(MSRP)보다 웃돈을 얹어 주겠지. 어쨌든, 진짜 질문은 이거야.","context":"'MSRP'는 제조사 권장소비자가격(Manufacturer's Suggested Retail Price)의 약자다. 유명 희극 배우 노예들이 자신의 자유를 되사기 위해 몸값을 치를 때 정가보다 비싼 웃돈을 내는 상황을 현대 쇼핑 용어로 비꼰 유머다."},{"s":1049.32,"e":1053.87,"text":"question. Who is the happiest person to ever live? Happiness is so subjective","ko":"역사상 가장 행복한 사람은 누구였을까? 행복이란 건 너무 주관적이라서"},{"s":1053.88,"e":1058.11,"text":"that it's hard to get a definite answer here. Actually, you know what? Never mind.","ko":"여기서 확실한 답을 얻기가 힘들어. 사실, 있잖아? 신경 꺼."},{"s":1058.12,"e":1061.43,"text":"Trick question. Nobody on Earth is happy. Even somebody who gets whatever","ko":"함정 질문이야. 이 세상에 행복한 사람은 아무도 없어. 자기가 원하는 걸 뭐든 다 얻는 사람조차도"},{"s":1061.44,"e":1064.83,"text":"he wants would be constantly haunted by the fear of losing it, and someday he","ko":"그걸 잃을지도 모른다는 두려움에 끊임없이 시달릴 테고, 언젠간 실제로"},{"s":1064.84,"e":1068.35,"text":"will. The Thracians in their vanity thought up a way to calculate their","ko":"잃게 될 테니까. 트라키아인들은 허영심에 쩔어서 자기들의 전반적인 행복도를 계산하는"},{"s":1068.36,"e":1072.15,"text":"overall happiness. At the end of each day, they'd put a pebble in a jar. On a","ko":"방법을 고안해 냈어. 매일 하루가 끝날 때마다 항아리에 조약돌을 하나씩 넣는 거야."},{"s":1072.16,"e":1075.39,"text":"good day, they'd put a white one, and on a bad day, they'd put a black one. Then","ko":"좋은 날에는 흰 돌을, 나쁜 날에는 검은 돌을 넣었지. 그런 다음"},{"s":1075.4,"e":1079.47,"text":"they'd look back and say, \"Hey, I had six times as many good days this week as","ko":"되돌아보면서 이렇게 말하곤 했어. \"이봐, 이번 주엔 나쁜 날보다 좋은 날이 여섯 배나 많았으니,"},{"s":1079.48,"e":1083.47,"text":"bad ones, so I must be a happy person after all.\" This man is lying to","ko":"난 역시 행복한 사람이 틀림없어.\" 이 인간은 자기 자신을 속이고 있는 거야."},{"s":1083.48,"e":1087.03,"text":"himself. Let's take a closer look at the days in question, all right? Monday","ko":"문제의 그 날들을 좀 더 자세히 들여다보자고, 알겠지? 월요일부터"},{"s":1087.04,"e":1091.79,"text":"through Saturday, I ate some olives, and they were good. Sunday, my dog died.","ko":"토요일까지는 올리브를 좀 먹었는데 맛있었어. 일요일엔 내 개가 죽었지."},{"s":1091.8,"e":1095.31,"text":"These things don't balance each other out. That's still a net negative. Up to","ko":"이런 일들이 서로 상쇄되진 않아. 그래 봐야 여전히 마이너스라고. 현재까지도,"},{"s":1095.32,"e":1099.15,"text":"the present day, only one person has had the nerve to give himself the last name","ko":"자기 성에다 '행복한'이라는 이름을 붙일 배짱을 부린 사람은 딱 한 명뿐인데,"},{"s":1099.16,"e":1102.87,"text":"of happy, and that was L. Sulla. You know, the guy who marched on Rome,","ko":"바로 술라야. 알지, 로마로 진군해서","context":"루키우스 코르넬리우스 술라(L. Sulla)는 기원전 1세기 로마에서 내전을 일으켜 무력으로 독재관이 된 인물이다. 스스로에게 '행운아/행복한 자'라는 뜻의 별칭 펠릭스(Felix)를 붙였는데, 샘은 이를 비판한 뒤 'Owned(완전 발렸네/꼴좋다)'라는 인터넷 슬랭으로 마무리한다."},{"s":1102.88,"e":1107.71,"text":"revived the dictatorship, and murdered thousands of his fellow citizens to consolidate his power. If that's where","ko":"독재정치를 부활시키고, 권력을 공고히 하려고 자국민 수천 명을 학살한 그 놈 말이야. 네 행복의"},{"s":1107.72,"e":1113.87,"text":"you derive your happiness from, you're a disgrace. Honestly, we should call him unhappy. Owned. Also, he died","ko":"원천이 고작 그딴 데 있다면 넌 수치스러운 놈이지. 솔직히 걘 '불행한 놈'이라고 불러야 해. 참교육 완료. 게다가 걘"},{"s":1113.88,"e":1118.11,"text":"of flesh rot, deservedly, so, you know, didn't last forever. On the topic of","ko":"살이 썩어 문드러져서 죽었어. 인과응보지. 그러니까 뭐, 영원하진 못했다는 거지. 행복"},{"s":1118.12,"e":1121.63,"text":"happiness, one time, King Gyges, the most powerful man in the world at the","ko":"얘기가 나온 김에 말인데, 한 번은 당시 세상에서 가장 막강한 권력자였던 기게스 왕이"},{"s":1121.64,"e":1128.15,"text":"time, asked the Oracle at Delphi if anyone was happier than himself. The Oracle said, \"Yeah, Aglaus.\" Who?","ko":"델포이 신탁에게 자기보다 더 행복한 사람이 있냐고 물었어. 신탁이 말하길, \"응, 아글라우스.\" 누구?","context":"델포이 신탁(Oracle at Delphi)은 고대 그리스 세계에서 가장 권위 있던 아폴론 신전의 예언소이며, 기게스(Gyges)는 리디아의 부강한 왕이었다. 신탁이 가장 행복한 사람으로 지목한 아글라우스가 살던 아르카디아(Arcadia)는 목가적 이상향의 대명사로 쓰이며, 뒤의 'just vibing'은 근심 없이 자기만의 여유를 즐긴다는 뜻의 영어 슬랭이다."},{"s":1128.16,"e":1131.91,"text":"\"Aglaus. He's an old guy in Arcadia with a small farm that he never leaves, cuz","ko":"\"아글라우스. 아르카디아에 사는 노인네인데, 작은 농장에서 한 발짝도 안 나가. 왜냐하면"},{"s":1131.92,"e":1134.95,"text":"why would he? Look at him, he's just vibing.\" Let's circle back to human","ko":"나갈 이유가 없거든. 저 양반 좀 봐, 그냥 유유자적하고 있잖아.\" 자, 다시 인간의"},{"s":1134.96,"e":1138.79,"text":"lifespans. What single person lived the longest? There's a bunch of ancient","ko":"수명 얘기로 돌아가 보자. 단일 인물 중 가장 오래 산 사람은 누굴까? 150년에서 800년까지 살았다고"},{"s":1138.8,"e":1143.15,"text":"kings that are claimed to have lived anywhere from 150 to 800 years, but","ko":"주장되는 고대 왕들이 수두룩하긴 한데,"},{"s":1143.16,"e":1146.27,"text":"personally, I think it's all a load of crap. For one thing, different nations","ko":"개인적으론 다 개소리라고 생각해. 우선, 나라마다"},{"s":1146.28,"e":1151.19,"text":"have different ways of counting years. The Arcadians actually counted each season as a whole year, so they're","ko":"햇수를 세는 방식이 제각각이거든. 아르카디아인들은 실제로 계절 하나를 온전한 1년으로 쳤으니까 이건"},{"s":1151.2,"e":1154.59,"text":"cheating. In Egypt, they count each cycle of the moon as a year just so they","ko":"치트키지. 이집트에선 달의 주기 한 번을 1년으로 쳐. 그래야"},{"s":1154.6,"e":1157.87,"text":"can be like, \"Yeah, the pharaoh lived to be a thousand.\" Forget all that. Let's","ko":"\"응, 파라오께서 천 살까지 사셨어\" 하고 뻐길 수 있으니까. 그런 건 다 집어치우고,"},{"s":1157.88,"e":1161.79,"text":"look at some actual verifiable info here. Among Romans, the highest on","ko":"실제로 검증 가능한 정보를 좀 보자고. 로마인들 중에서 기록상 최고령은"},{"s":1161.8,"e":1166.55,"text":"record is one T. Fullonius who made it to 150. Besides him, there's a bunch of","ko":"T. 풀로니우스라는 사람인데 150세까지 살았어. 그 사람 외에도","context":"티투스 풀로니우스(T. Fullonius)는 《박물지》의 인구조사 기록에서 150세까지 살았다고 전하는 볼로냐 출신 로마인이다."},{"s":1166.56,"e":1169.59,"text":"folks who have made it at least a handful of years past a hundred. Mostly","ko":"100세를 겨우 몇 년 넘긴 사람들은 꽤 많아. 대부분"},{"s":1169.6,"e":1173.87,"text":"senators and nobles. One mime. She was even still performing at the triple","ko":"원로원 의원이나 귀족들이지. 마임 배우도 한 명 있었어. 심지어 세 자릿수 나이에도 여전히"},{"s":1173.88,"e":1178.07,"text":"digit mark. But even in these cases, the gift of life is all too brief. The years","ko":"무대에 서고 있었대. 하지만 이런 경우조차도, 생명의 선물은 너무나도 짧아."},{"s":1178.08,"e":1181.83,"text":"alone are misleading. We spend half of it asleep for one. Our years as a baby","ko":"햇수만 따지는 건 사람을 오도하는 거야. 우선 우리는 인생의 절반을 자느라 보내잖아. 아기 시절은"},{"s":1181.84,"e":1185.03,"text":"don't count. We don't know what the hell's going on. Also, being old sucks","ko":"치지도 않아. 도대체 무슨 일이 돌아가는지 알지도 못하니까. 게다가 늙는 건 너무"},{"s":1185.04,"e":1187.95,"text":"so bad that we shouldn't count that, either. Honestly, the best thing a guy","ko":"엿 같아서 그것도 세면 안 돼. 솔직히, 인간이 바랄 수 있는 최선은"},{"s":1187.96,"e":1192.03,"text":"can hope for is to die young. Otherwise, he has to watch himself lose his senses,","ko":"젊어서 죽는 거야. 안 그러면 자기 감각과, 힘과, 이빨과,"},{"s":1192.04,"e":1196.31,"text":"his strength, his teeth, his GI tract. That's not living, that's decaying. But","ko":"소화기관이 망가져 가는 걸 지켜봐야 하거든. 그건 사는 게 아니라 썩어 가는 거지. 하지만"},{"s":1196.32,"e":1199.51,"text":"death comes for us all, and there are plenty of signs that a patient's death","ko":"죽음은 우리 모두에게 찾아오고, 환자의 죽음이 임박했다는 징후는 아주 많아."},{"s":1199.52,"e":1202.99,"text":"is imminent. One is if the patient carefully folds the edge of their bed","ko":"하나는 환자가 침대 시트 끝자락을 조심스럽게 접는 거야."},{"s":1203.0,"e":1207.75,"text":"sheet. If they're hard to wake up, that's another bad sign. There's involuntary discharges, and I won't","ko":"깨우기 힘든 것도 또 다른 나쁜 징후지. 불수의적인 분비물 배출도 있는데, 자세한 설명은"},{"s":1207.76,"e":1211.51,"text":"elaborate. But the biggest signs are an irregular and feeble pulse, and also","ko":"생략할게. 하지만 가장 큰 징후는 불규칙하고 미약한 맥박, 그리고"},{"s":1211.52,"e":1214.87,"text":"just kind of looking a certain way. All things considered, though, it's actually","ko":"그냥 뭔가 묘하게 그런 낌새가 보이는 거야. 하지만 다 따져봐도, 어떤 사람이"},{"s":1214.88,"e":1218.79,"text":"pretty difficult to say for sure if a person is really dead. A consul named","ko":"진짜로 죽었는지 확실히 말하기란 사실 꽤 어려워. 아비올라라는 이름의 집정관은"},{"s":1218.8,"e":1222.55,"text":"Aviola once came back to life right in the middle of his own cremation, and the","ko":"한 번은 자기 화장식 한복판에서 다시 살아났는데,"},{"s":1222.56,"e":1226.59,"text":"flames were so violent that all anyone could do was watch. Sometimes the soul","ko":"불길이 너무 거세서 사람들이 할 수 있는 거라곤 지켜보는 것뿐이었어. 때로는 영혼이"},{"s":1226.6,"e":1230.39,"text":"leaves the body for an extended period of time and returns after. This was the","ko":"몸을 오랫동안 떠났다가 나중에 돌아오기도 해. 클라조메나이의"},{"s":1230.4,"e":1234.27,"text":"case of one Hermotinus of Clazomenae, whose soul would just dip for a while,","ko":"헤르모티누스라는 사람 경우가 그랬는데, 그 사람 영혼은 그냥 잠시 외출을 나가서"},{"s":1234.28,"e":1238.15,"text":"wandering far off lands while his body laid lifeless. Then he'd wake up with","ko":"몸이 죽은 듯 누워 있는 동안 먼 나라들을 떠돌아다녔대. 그러고 나면 깨어나서 자기가 다녀온 곳에 대한"},{"s":1238.16,"e":1241.51,"text":"all kinds of news about the places he visited. There was also once a boy who","ko":"온갖 소식을 들려주곤 했지. 또 한 번은 어떤 소년이"},{"s":1241.52,"e":1245.63,"text":"took a nap in a cave and woke up to find himself in a much different world. Turns","ko":"동굴에서 낮잠을 자고 깨어났더니 완전히 달라진 세상을 마주한 적도 있어. 알고 보니"},{"s":1245.64,"e":1250.03,"text":"out he had slept for 57 years. There are tons of other stories floating around","ko":"57년 동안이나 자버린 거지. 잠깐 살아났다가 다시 죽었다는 식의"},{"s":1250.04,"e":1253.55,"text":"about people briefly coming back to life and dying again, but you know most of","ko":"떠도는 이야기들은 엄청나게 많지만, 사실 대부분이 지어낸 얘기인 거 알지? 왜냐하면"},{"s":1253.56,"e":1256.95,"text":"them are made up cuz they usually go something like this, right? Uh yeah, I","ko":"보통 이런 식으로 흘러가거든. \"어, 그래, 내가 죽은 형이랑 단둘이 있었는데"},{"s":1256.96,"e":1260.87,"text":"was alone with my dead brother when he got up and clapped his hands and told me","ko":"갑자기 벌떡 일어나서 박수를 치더니 자기 장례식은 어떻게 치러야 하고"},{"s":1260.88,"e":1264.75,"text":"exactly how his funeral should go and where he hid his gold, and also he made","ko":"금괴는 어디 숨겼는지 정확히 알려줬어. 아, 그리고 나한테 전 재산"},{"s":1264.76,"e":1268.11,"text":"me the the heir of his estate. Anyway, the best kind of death to have is a","ko":"상속자 자리도 물려줬대.\" 어쨌든, 가장 좋은 죽음은"},{"s":1268.12,"e":1271.95,"text":"sudden one, and thankfully, that's a fairly common and natural occurrence.","ko":"돌연사고, 다행히도 그건 꽤 흔하고 자연스러운 현상이야."},{"s":1271.96,"e":1275.51,"text":"Plenty of people have died of joy, like that Chilon guy I mentioned earlier. There","ko":"아까 내가 언급했던 그 킬론이란 사람처럼 기쁨에 겨워 죽은 사람들도 많아."},{"s":1275.52,"e":1279.47,"text":"was once a professor of logic named Diodorus who couldn't immediately answer","ko":"한 번은 디오도로스라는 논리학 교수가 있었는데, 친구가 던진 까다로운 질문에 바로 답을 못 해서"},{"s":1279.48,"e":1284.95,"text":"a tricky question his friend posed and subsequently died of embarrassment. Plenty more die without any apparent","ko":"그만 쪽팔려서 죽어버렸대. 아무런 뚜렷한 원인도 없이"},{"s":1284.96,"e":1288.27,"text":"cause at all, just going about their day. I've got a bunch of examples here","ko":"그냥 일상생활을 하다가 죽는 사람은 훨씬 더 많지. 여기 사례들이 한가득 있는데,"},{"s":1288.28,"e":1293.95,"text":"of guys dying while putting on their shoes, after giving a speech, after stubbing their toe, while applying","ko":"신발을 신다가 죽은 사람, 연설을 마친 직후, 발가락을 찧은 뒤, 환자 눈에"},{"s":1293.96,"e":1298.11,"text":"ointment to their patient's eye, while reaching for cake, while eating an egg,","ko":"연고를 바르다가, 케이크에 손을 뻗다가, 달걀을 먹다가,"},{"s":1298.12,"e":1301.95,"text":"while having sex. It can happen at any time. And after that, it's time to","ko":"섹스를 하다가 죽은 사람들까지 있어. 언제든지 일어날 수 있는 일이야. 그리고 그다음엔, 시신을"},{"s":1301.96,"e":1305.55,"text":"dispose of the body. As you've probably gathered, we burn bodies in Rome","ko":"처리할 시간이야. 아마 눈치챘겠지만, 요즘 우리 로마에선 시신을 태워."},{"s":1305.56,"e":1309.15,"text":"nowadays. It used to be that we'd bury people, but during the foreign wars, a","ko":"예전엔 사람들을 땅에 묻곤 했는데, 해외 원정 전쟁 중에"},{"s":1309.16,"e":1312.79,"text":"lot of guys got dug up, which nobody wants to get dug up, you know? So, we","ko":"수많은 시신이 파헤쳐졌거든. 누구든 파헤쳐지고 싶진 않잖아, 안 그래? 그래서 우린"},{"s":1312.8,"e":1316.59,"text":"switched to cremation. Anyway, so here we stand at the end of man's journey","ko":"화장으로 바꿨어. 어쨌든, 이제 우리는 인생이라는 인간의 여정 끝에 서 있어."},{"s":1316.6,"e":1321.59,"text":"through life. Only one question remains. What happens after we die? I'll give it","ko":"딱 하나의 질문만 남았지. 우리가 죽고 나면 어떻게 될까? 돌직구로 말해 줄게."},{"s":1321.6,"e":1325.63,"text":"to you straight. We go back to the same place as before we were born. Pure","ko":"우리는 태어나기 전과 똑같은 곳으로 돌아가. 순수한"},{"s":1325.64,"e":1329.39,"text":"oblivion, that's it. Humans in their vanity have dreamt of all kinds of","ko":"망각(무의 세계), 그게 다야. 인간은 허영심에 빠져 사후세계에 대한 온갖 환상을 꿈꿔 왔어."},{"s":1329.4,"e":1336.23,"text":"fantasies about the afterlife with the immortal souls or reincarnation or a second life as some shade underground.","ko":"불멸의 영혼이라든가, 환생이라든가, 지하 세계에서 망령으로 보내는 제2의 삶 같은 것들 말이지."},{"s":1336.24,"e":1339.43,"text":"People will even pay honors to the spirits of the departed, like they're","ko":"심지어 사람들은 고인의 영혼에게 경의를 표하기도 해, 마치 그 사람들이 이제 무슨"},{"s":1339.44,"e":1343.43,"text":"some kind of god now. But he he ain't even a guy anymore. It all stems from","ko":"신이라도 된 것처럼 말이야. 하지만 그 사람은 이제 사람조차 아닌걸. 이 모든 건"},{"s":1343.44,"e":1348.63,"text":"the imaginations of people who are scared of nonexistence. Well, you shouldn't be. Matter of fact, it's the","ko":"존재하지 않게 되는 걸 두려워하는 사람들의 상상에서 비롯된 거야. 글쎄, 두려워할 필요 없어. 사실은 그게"},{"s":1348.64,"e":1353.15,"text":"best case scenario. Nonexistence is as peaceful as it gets. And anyway, we got","ko":"최상의 시나리오거든. 무(無)의 상태는 더할 나위 없이 평화로워. 게다가 우리는"},{"s":1353.16,"e":1356.23,"text":"enough to worry about in this life. There's no reason at all to get yourself","ko":"이생에서도 걱정할 거리가 차고 넘치잖아. 다음 생 때문에 공연히"},{"s":1356.24,"e":1359.63,"text":"all worked up about the next one. So, thank you for joining me in this grand","ko":"혼자 열 올리고 걱정할 이유가 전혀 없어. 자, 인간 존재에 대한 이 장대한 투어에"},{"s":1359.64,"e":1363.23,"text":"tour through human existence. Real quick, before I go, here's a giant list","ko":"함께해 줘서 고마워. 가기 전에 잠깐, 여기 모든 발명품과 발명가들의 거대한 목록이 있는데"},{"s":1363.24,"e":1368.39,"text":"of every invention and their inventors in three dedicated chapters about the alphabet, barbers, and sundials for some","ko":"왠지 모르게 알파벳, 이발사, 그리고 해시계에 관한 전용 챕터가 세 개나 들어 있네."},{"s":1368.4,"e":1372.19,"text":"reason. But that's all for now. See you next time on Book VIII, The Nature of","ko":"아무튼 오늘은 여기까지야. 다음 시간엔 8권, '육상 동물의 본성' 편에서 보자."},{"s":1372.2,"e":1378.44,"text":"the Terrestrial Animals, which I will present eventually. Plenty out.","ko":"언젠가 올리겠지 뭐. 이상 플리니우스였다!"}],"dict":[{"key":"used to","ko":"예전에 ~하곤 했다","note":"과거의 습관이나 상태(지금은 아님)를 나타내는 조동사적 표현","grammar":true,"t":195.6},{"key":"have to","ko":"~해야 한다","note":"외부 상황이나 규칙 때문에 해야 하는 의무 (must보다 구어체)","grammar":true,"t":451.72},{"key":"going to","ko":"~할 것이다 / ~할 예정이다","note":"이미 계획된 미래나 곧 일어날 일 (구어체 gonna)","grammar":true,"t":69.24},{"key":"kind of","ko":"약간, 어느 정도","note":"표현을 부드럽게 완화하는 헤지(hedge) 표현 (구어체 kinda)","grammar":true,"t":100.44},{"key":"make sure","ko":"반드시 ~하다, 확인하다","note":"확실히 챙기거나 점검할 때 쓰는 필수 구동사","grammar":true,"t":964.6},{"key":"however","ko":"하지만, 그러나","note":"앞 문장과 반대되는 내용을 이끄는 접속부사","grammar":true,"t":569.04},{"key":"therefore","ko":"그러므로, 따라서","note":"원인에 대한 논리적 결과를 이끄는 접속부사","grammar":true,"t":484.92},{"key":"actually","ko":"사실은, 실제로","note":"상대의 오해를 바로잡거나 의외의 사실을 말할 때 자주 쓰는 부사","grammar":true,"t":11.2},{"key":"followed up on","ko":"후속 조치를 하다, (약속을) 이행하다","note":"follow up on은 약속·계획·조사 등을 끝까지 이어가 실행한다는 구동사다.","grammar":true,"t":11.2},{"key":"in relation to","ko":"~와 관련하여, ~에 비추어","note":"두 대상의 위치나 관계를 비교·연결할 때 쓰는 전치사구다.","grammar":true,"t":51.44},{"key":"better off","ko":"~하는 편이 더 낫다","note":"특정 상황이 현재나 다른 선택보다 더 유리하거나 바람직함을 뜻하는 관용 표현이다.","grammar":true,"t":159.96},{"key":"barring that","ko":"그게 안 된다면, 그 밖에는","note":"앞선 조건이 성립하지 않을 경우 차선책을 제시하는 접속 표현이다.","grammar":true,"t":163.48},{"key":"under the impression that","ko":"~라고 생각해서, ~라는 착각으로","note":"사실과 다를 수 있는 믿음이나 인상을 바탕으로 행동할 때 씁니다.","grammar":true,"t":497.12},{"key":"only to","ko":"(기대와는 달리) 결국 ~하게 되다","note":"앞선 행동의 뜻밖이거나 실망스러운 결과를 이어서 말할 때 쓰는 표현입니다.","grammar":true,"t":497.12},{"key":"Needless to say","ko":"말할 필요도 없이, 당연히","note":"앞선 맥락상 결과가 너무 뻔할 때 문두에 붙여 강조합니다.","grammar":true,"t":500.4},{"key":"For starters","ko":"우선, 첫 번째로","note":"여러 예시나 이유 중 첫 항목을 가볍게 꺼낼 때 쓰는 구어체 표현입니다.","grammar":true,"t":546.52},{"key":"On the flip side","ko":"반면에, 다른 한편으로는","note":"방금 말한 내용과 대조적인 사례나 정반대의 면을 제시할 때 씁니다.","grammar":true,"t":651.16},{"key":"devoid of","ko":"~이 전혀 없는, ~이 결여된","note":"무언가가 완전히 빠져 있거나 부족함을 격식 있게 표현할 때 씁니다.","grammar":true,"t":671.4},{"key":"set your mind to","ko":"~하기로 마음먹다, ~에 전념하다","note":"굳은 의지를 가지고 목표에 집중하면 해낼 수 있다는 의미로 자주 쓰입니다.","grammar":true,"t":682.6},{"key":"no shortage of","ko":"~이 부족하지 않다, ~이 차고 넘치다","note":"특정 인물이나 사례가 아주 많다는 것을 강조하는 관용 표현입니다.","grammar":true,"t":701.32},{"key":"let alone","ko":"~은 말할 것도 없고","note":"부정문이나 극단적 상황 뒤에서 '하물며 ~는 더더욱 그렇다/아니다'라고 강조할 때 쓰는 표현","grammar":true,"t":978.0},{"key":"step aside","ko":"옆으로 비키다, 물러나다","note":"물리적으로 자리를 비켜주거나 누군가에게 주도권을 넘겨줄 때 쓰는 구동사","grammar":true,"t":1001.28},{"key":"so much as","ko":"심지어 ~하기라도 하다, 조금이라도 ~하다","note":"주로 조건문·부정문에서 동사 앞에 쓰여 '단 ~하기만 해도 / ~조차도'라는 최소한의 정도를 강조하는 관용구","grammar":true,"t":1009.56},{"key":"By virtue of","ko":"~의 덕분으로, ~에 의하여","note":"어떤 수단, 조건, 권한 덕분에 결과가 가능함을 나타내는 격식 있는 전치사구","grammar":true,"t":1021.24},{"key":"haunted by","ko":"~에 시달리다, ~가 뇌리에서 떠나지 않다","note":"불쾌한 기억·두려움·죄책감 등이 계속 마음을 괴롭히는 상태를 나타낼 때 수동태로 자주 쓰임","grammar":true,"t":1061.44},{"key":"balance each other out","ko":"서로 상쇄되다, 균형을 이루다","note":"긍정적 요소와 부정적 요소가 맞물려 결과가 중립이 되는 것을 뜻하는 구동사 표현","grammar":true,"t":1091.8},{"key":"circle back to","ko":"~로 다시 돌아가다","note":"앞서 이야기했던 주제나 논점으로 다시 되돌아가서 논의를 이어갈 때 자주 쓰는 표현","grammar":true,"t":1131.92},{"key":"All things considered","ko":"모든 것을 고려해 볼 때","note":"여러 사정이나 장단점을 종합적으로 따져 본 뒤 결론을 내릴 때 문두에 쓰는 관용구","grammar":true,"t":1211.52},{"key":"worked up","ko":"흥분한, 잔뜩 열이 오른","note":"불안·분노·걱정 등으로 감정적으로 동요하거나 흥분한 상태를 나타내는 관용 표현","grammar":true,"t":1356.24},{"key":"approximation","ko":"근사치, 비슷한 것","note":"정확히 일치하지는 않지만 거의 가까운 수치나 모습을 뜻한다.","grammar":false,"t":65.72},{"key":"scatterbrained","ko":"정신없는, 두서없는","note":"생각이나 구성이 체계 없이 산만한 상태를 묘사하는 형용사다.","grammar":false,"t":85.56},{"key":"plausible","ko":"그럴듯한, 타당한","note":"사실이거나 일어났을 법하다고 수긍이 가는 정도를 나타낸다.","grammar":false,"t":103.76},{"key":"the elements","ko":"자연환경, 비바람(악천후)","note":"복수형에 정관사를 붙여 추위·비·바람 같은 자연의 거친 조건을 뜻한다.","grammar":false,"t":132.0},{"key":"instinctive","ko":"본능적인","note":"학습하지 않고 타고난 감각이나 반응에 따른 것을 말한다.","grammar":false,"t":148.64},{"key":"superstition","ko":"미신","note":"과학적 근거 없이 믿는 초자연적인 징조나 관습을 뜻한다.","grammar":false,"t":172.12},{"key":"subsist","ko":"연명하다, 근근이 살아가다","note":"subsist on ~ 형태로 '무엇을 먹고 살다/버티다'라는 뜻으로 자주 쓰인다.","grammar":false,"t":291.96},{"key":"pungent","ko":"코를 찌르는, 자극적인","note":"냄새나 맛이 아주 강하고 매캐한 느낌을 나타내는 형용사다.","grammar":false,"t":301.0},{"key":"omen","ko":"징조, 조짐","note":"앞으로 일어날 좋은 일이나 불길한 일의 전조를 가리킨다.","grammar":false,"t":362.84},{"key":"shenanigans","ko":"수작, 꼼수, 장난질","note":"주로 수상쩍은 속임수나 말썽을 익살스럽게 일컫는 구어 표현이다.","grammar":false,"t":422.44},{"key":"inherit","ko":"물려받다, 유전받다","note":"부모에게서 신체적 특징이나 재산 등을 이어받는 것을 뜻한다.","grammar":false,"t":459.56},{"key":"wither away","ko":"시들어 죽다, 점차 쇠퇴하다","note":"식물이 말라 죽거나 힘·기운 등이 서서히 사라지는 모습을 나타냅니다.","grammar":false,"t":550.96},{"key":"distinguished","ko":"저명한, 훌륭한, 기품 있는","note":"업적이나 지위가 뛰어나 남들에게 존경받는 인물을 수식합니다.","grammar":false,"t":595.12},{"key":"extract","ko":"(정보·성분 등을) 캐내다, 추출하다","note":"숨겨진 정보나 물질, 자백 등을 힘이나 노력을 들여 끌어낼 때 사용합니다.","grammar":false,"t":776.68},{"key":"arbitrary","ko":"임의의, 무작위의, 제멋대로인","note":"특정한 규칙이나 근거 없이 마음대로 정해진 것을 뜻합니다.","grammar":false,"t":800.4},{"key":"acquitted","ko":"무죄 판결을 받은, 방면된","note":"법정이나 심판에서 혐의가 없다고 공식적으로 인정받은 상태를 말합니다.","grammar":false,"t":874.64},{"key":"ornate","ko":"화려하게 장식된, 호화로운","note":"세부적인 무늬나 장식이 아주 정교하고 사치스럽게 꾸며진 모습을 묘사합니다.","grammar":false,"t":912.28},{"key":"exile","ko":"망명, 추방","note":"정치적 이유나 처벌로 고국이나 살던 곳을 떠나 쫓겨나 있는 상태입니다.","grammar":false,"t":953.72},{"key":"subjective","ko":"주관적인","note":"개인의 감정이나 의견에 따라 달라지는 성질을 뜻하는 형용사 (반의어: objective)","grammar":false,"t":1049.32},{"key":"consolidate","ko":"공고히 하다, 통합하다","note":"권력·지위·세력 등을 더 단단하고 확실하게 다지거나 하나로 모을 때 쓰는 동사","grammar":false,"t":1102.88},{"key":"verifiable","ko":"검증 가능한, 입증할 수 있는","note":"사실 여부를 확인하고 증명할 수 있는 정보를 가리킬 때 쓰는 형용사 (verify에서 파생)","grammar":false,"t":1157.88},{"key":"misleading","ko":"오해를 불러일으키는, 호도하는","note":"겉보기와 달라서 잘못된 판단이나 착각을 하게 만드는 성질을 뜻하는 형용사","grammar":false,"t":1178.08},{"key":"imminent","ko":"임박한, 곧 닥칠 것 같은","note":"특히 좋지 않은 일이나 중대한 사건이 아주 가까운 시일 내에 일어날 것임을 나타내는 형용사","grammar":false,"t":1199.52},{"key":"subsequently","ko":"그 뒤에, 이어서","note":"어떤 사건이나 행동이 일어난 바로 다음의 결과나 순서를 나타내는 부사","grammar":false,"t":1279.48}]}
+{
+  "slug": "pliny-2",
+  "video_id": "_kgTL-Z9sBU",
+  "lang": "en",
+  "title": "Pliny Explains it All 2: MAN — Sam O'Nella",
+  "range_label": "전체 (0:00–22:56)",
+  "start": 0.0,
+  "end": 1378.44,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "인트로: 책 홍보와 3~6권 요약 스킵",
+      "start": 1.68
+    },
+    {
+      "id": 2,
+      "title": "7권 시작: 인간의 특징과 기이한 세계 민족들",
+      "start": 118.48
+    },
+    {
+      "id": 3,
+      "title": "개인의 기적: 다태아, 임신 속설과 유전",
+      "start": 349.92
+    },
+    {
+      "id": 4,
+      "title": "인간의 신체적 기이함 (닮은꼴, 월경, 치아, 신장)",
+      "start": 484.92
+    },
+    {
+      "id": 5,
+      "title": "놀라운 인간 능력 (괴력, 달리기, 시력, 기억력)",
+      "start": 697.76
+    },
+    {
+      "id": 6,
+      "title": "역사상 가장 위대한 인물들과 로마의 효녀",
+      "start": 814.16
+    },
+    {
+      "id": 7,
+      "title": "아스클레피아데스와 최고의 노예",
+      "start": 989.56
+    },
+    {
+      "id": 8,
+      "title": "행복의 역설과 수명 논쟁",
+      "start": 1049.32
+    },
+    {
+      "id": 9,
+      "title": "죽음의 징후, 화장, 그리고 사후세계",
+      "start": 1196.32
+    }
+  ],
+  "cues": [
+    {
+      "s": 1.68,
+      "e": 3.15,
+      "text": "Hello, the new version of my short story collection Still Lost is coming out",
+      "ko": "안녕, 내 단편집 《Still Lost》의 개정판이"
+    },
+    {
+      "s": 3.16,
+      "e": 6.15,
+      "text": "September 1st and I'm going on a small tour to promote it. So, if you live near",
+      "ko": "9월 1일에 나오는데, 홍보차 소규모 투어를 돌 예정이다. 그러니 이 동네 근처에 산다면"
+    },
+    {
+      "s": 6.16,
+      "e": 11.19,
+      "text": "one of these places, come hang out. It's free. Link's in the description. Anyway, onto the video.",
+      "ko": "놀러 와라. 공짜다. 링크는 더보기란에 있다. 아무튼, 본론으로 들어가자."
+    },
+    {
+      "s": 11.2,
+      "e": 15.03,
+      "text": "Hey seniors, it's finally happened. I've actually followed up on a promise for a",
+      "ko": "자, 여러분, 드디어 그날이 왔다. 내가 진짜로 후속편 약속을 지켰다."
+    },
+    {
+      "s": 15.04,
+      "e": 19.63,
+      "text": "sequel. Welcome back to Pliny Explains It All, the Historia Naturalis Abridged.",
+      "ko": "〈플리니우스가 다 설명해 드립니다: 박물지 요약편〉에 다시 온 걸 환영한다.",
+      "context": "영상 제목 'Pliny Explains It All'은 1990년대 미국 니켈로디언의 인기 청소년 시트콤 〈Clarissa Explains It All〉을 패러디한 것이다. 대 플리니우스(Pliny the Elder)는 1세기 로마의 군인이자 박물학자로, 당시의 자연과학과 지리·역사 지식을 망라한 백과사전 《박물지(Historia Naturalis)》를 남겼다."
+    },
+    {
+      "s": 19.64,
+      "e": 22.03,
+      "text": "If you don't know what I'm talking about, go watch the first one. Today,",
+      "ko": "무슨 소린지 모르겠다면 1편부터 보고 와라. 오늘은"
+    },
+    {
+      "s": 22.04,
+      "e": 26.63,
+      "text": "we'll be taking a look at book seven titled Man, His Birth, His Organization,",
+      "ko": "《인간, 그 탄생과 신체 구조,"
+    },
+    {
+      "s": 26.64,
+      "e": 31.15,
+      "text": "and the Invention of the Arts. Now, you may be saying, \"Sam, we left off on book",
+      "ko": "그리고 기술의 발명》이라는 제목의 7권을 살펴볼 거다. 아마 \"샘, 저번에 2권에서 끝났는데"
+    },
+    {
+      "s": 31.16,
+      "e": 35.27,
+      "text": "two. So, what the hell happened to three through six?\" Well, I read them. Boy,",
+      "ko": "3권부터 6권까지는 대체 어쩌고 건너뛴 거야?\"라고 할 텐데. 나도 읽긴 읽었다."
+    },
+    {
+      "s": 35.28,
+      "e": 39.51,
+      "text": "howdy did I read them. Let me give you just a general idea of their contents. I",
+      "ko": "아주 징글징글하게 읽었지. 대충 무슨 내용인지 감만 좀 잡아주겠다.",
+      "context": "'Boy, howdy'는 주로 미국 남부나 중서부에서 감탄이나 강조를 나타낼 때 쓰는 구수한 구어체 표현이다. 여기서는 앞선 3~6권의 방대한 지명 나열을 정말 진절머리 나게 다 읽었다는 뉘앙스로 쓰였다."
+    },
+    {
+      "s": 39.52,
+      "e": 43.19,
+      "text": "want you to imagine a map in front of you. It's a map of the world containing",
+      "ko": "눈앞에 지도가 한 장 있다고 상상해 보자. 세상의"
+    },
+    {
+      "s": 43.2,
+      "e": 47.99,
+      "text": "every nation, every region, every city and town, every mountain, sea, lake, and",
+      "ko": "모든 나라, 모든 지역, 모든 도시와 마을, 그리고 인간이 아는 모든 산, 바다, 호수,"
+    },
+    {
+      "s": 48.0,
+      "e": 51.43,
+      "text": "river known to man. Each with their locations and borders precisely marked",
+      "ko": "강이 담긴 세계지도다. 각각의 위치와 경계도 서로의 상대적 위치에 맞춰"
+    },
+    {
+      "s": 51.44,
+      "e": 55.03,
+      "text": "in relation to one another. Now, imagine you get a call from a cartographer who",
+      "ko": "정확히 표시되어 있다. 자, 이제 지도 제작자한테 전화가 와서"
+    },
+    {
+      "s": 55.04,
+      "e": 58.31,
+      "text": "wants to make a reconstruction of your map. So, you're like, \"All right, I will",
+      "ko": "네 지도를 똑같이 복원하고 싶다고 한다. 그래서 네가 \"오케이, 정상인처럼"
+    },
+    {
+      "s": 58.32,
+      "e": 62.03,
+      "text": "send it to you like a normal person.\" He goes, \"Nah, let's just do it over the",
+      "ko": "지도를 보내줄게\" 했더니, 그놈이 \"아니, 그냥 전화로 불러줘\"라고 하는 거다."
+    },
+    {
+      "s": 62.04,
+      "e": 65.71,
+      "text": "phone. Write down the next 100,000 words out of your mouth and you've got a",
+      "ko": "네 입에서 나오는 다음 10만 단어를 그대로 받아 적으면, 그게 바로"
+    },
+    {
+      "s": 65.72,
+      "e": 69.23,
+      "text": "decent approximation of books three through six.\" Pliny even goes out of his",
+      "ko": "3권부터 6권까지의 얼추 정확한 모습이다. 플리니우스는 심지어 서문에서"
+    },
+    {
+      "s": 69.24,
+      "e": 74.63,
+      "text": "way in the intro to say, \"Right, I'm just going to be naming places. Everything even remotely interesting",
+      "ko": "대놓고 \"자, 지금부턴 지명만 주구장창 부를 겁니다. 조금이라도 흥미로운 내용은"
+    },
+    {
+      "s": 74.64,
+      "e": 78.19,
+      "text": "about them, I'm saving for later.\" So, believe you me, I am doing us both a",
+      "ko": "다 나중에 풀겠습니다\"라고 못 박아 둔다. 그러니 날 믿어라. 내가 이걸 건너뛴 건"
+    },
+    {
+      "s": 78.2,
+      "e": 82.23,
+      "text": "favor by skipping ahead. But, on the other hand, book seven was fascinating.",
+      "ko": "너랑 나 둘 다를 위한 선행이다. 반면에 7권은 꽤 흥미진진했다."
+    },
+    {
+      "s": 82.24,
+      "e": 85.55,
+      "text": "Just like last time, I'll be taking you through in the exact gloriously",
+      "ko": "지난번과 마찬가지로, 이 책이 쓰인 그 영광스럽게도"
+    },
+    {
+      "s": 85.56,
+      "e": 88.83,
+      "text": "scatterbrained order it was written in. We're keeping the same format as well",
+      "ko": "두서없는 순서 그대로 따라가 볼 거다. 진행 방식도 그대로 유지해서,"
+    },
+    {
+      "s": 88.84,
+      "e": 92.31,
+      "text": "with the original text up here and my own amateur evaluation in the form of",
+      "ko": "위쪽에는 원문을 띄우고, 여기에는 체스닷컴 분석 아이콘을 빌린"
+    },
+    {
+      "s": 92.32,
+      "e": 96.15,
+      "text": "chess.com analysis icons here. I should add the disclaimer that Pliny makes a",
+      "ko": "내 나름의 아마추어 평가를 달아둘 거다. 미리 말하자면 플리니우스는 이 책에서",
+      "context": "체스 플랫폼 Chess.com의 복기 분석 아이콘(정석수 Book Move, 탁월함 Brilliant, 실수 Mistake, 블런더 Blunder 등)을 빗댄 인터넷 밈 포맷이다. 플리니우스의 주장이 역사적으로 그럴듯하면 '이론수(book move)' 아이콘을, 황당하면 실수·블런더 아이콘을 붙여 평가하겠다는 뜻이다."
+    },
+    {
+      "s": 96.16,
+      "e": 100.43,
+      "text": "lot of very specific historical claims in this book which, unfortunately, he's",
+      "ko": "아주 구체적인 역사적 주장들을 엄청나게 많이 하는데, 안타깝게도"
+    },
+    {
+      "s": 100.44,
+      "e": 103.75,
+      "text": "kind of one of the only sources we have for this time period. So, a certain",
+      "ko": "이 시대에 관해 우리가 가진 거의 유일한 사료 중 하나가 바로 이 사람 책이다. 그래서 그가 묘사하는"
+    },
+    {
+      "s": 103.76,
+      "e": 107.51,
+      "text": "event he describes, if it's entirely plausible that it may be happen, it gets",
+      "ko": "어떤 사건이 실제로 일어났을 법한 일이라면,"
+    },
+    {
+      "s": 107.52,
+      "e": 111.67,
+      "text": "the book move icon. Otherwise, we'll dip into these guys. With that, let us",
+      "ko": "이론수(Book move) 아이콘을 줄 거다. 그 외엔 이 녀석들을 꺼내 들 거고. 그럼 이제"
+    },
+    {
+      "s": 111.68,
+      "e": 117.11,
+      "text": "begin.",
+      "ko": "시작해 보자."
+    },
+    {
+      "s": 118.48,
+      "e": 120.31,
+      "text": "All right, so now that I've described the entire Earth, let's move on to all",
+      "ko": "자, 이제 온 지구를 다 설명했으니, 그 위를 돌아다니는"
+    },
+    {
+      "s": 120.32,
+      "e": 123.47,
+      "text": "those little things moving around on it. The most important of which is, of",
+      "ko": "자잘한 생명체들로 넘어가 보자. 그중 가장 중요한 존재는 물론"
+    },
+    {
+      "s": 123.48,
+      "e": 127.47,
+      "text": "course, man. With everything she's created for us, nature is like a mother",
+      "ko": "인간이다. 자연은 우리를 위해 창조한 모든 것을 보면 인류에게 어머니와 같다."
+    },
+    {
+      "s": 127.48,
+      "e": 131.99,
+      "text": "to humanity. Sometimes a good mother, other times kind of a First off,",
+      "ko": "때로는 좋은 어머니지만, 어떤 때는 좀... 아무튼 첫째로,"
+    },
+    {
+      "s": 132.0,
+      "e": 137.59,
+      "text": "every other living thing starts out with some level of protection from the elements. Shells, furs, feathers,",
+      "ko": "다른 모든 생물은 태어날 때부터 자연환경에 맞설 보호 장비를 어느 정도 갖추고 나온다. 껍데기, 털, 깃털,"
+    },
+    {
+      "s": 137.6,
+      "e": 143.03,
+      "text": "scales, hides, bark. Not humans. We arrive naked and cold and screaming and",
+      "ko": "비늘, 가죽, 나무껍질 같은 거 말이다. 인간은 아니다. 우리는 벌거벗고 춥고 울부짖는"
+    },
+    {
+      "s": 143.04,
+      "e": 148.63,
+      "text": "pathetic. But despite living through such embarrassment, some babies later go on to become narcissists. They might not",
+      "ko": "한심한 꼴로 세상에 나온다. 그런데도 그런 흑역사를 겪고 나중에 나르시시스트가 되는 아기들이 있다. 자기들이"
+    },
+    {
+      "s": 148.64,
+      "e": 152.11,
+      "text": "remember where they came from, but I do. Most animals are born with instinctive",
+      "ko": "어디서 왔는지 기억 못 할지 몰라도, 난 똑똑히 기억한다. 대부분의 동물은 걷든, 날든,"
+    },
+    {
+      "s": 152.12,
+      "e": 155.67,
+      "text": "knowledge of how to navigate the world, be that through walking or flight or",
+      "ko": "헤엄치든, 세상을 헤쳐 나갈 본능적인 지식을 타고난다."
+    },
+    {
+      "s": 155.68,
+      "e": 159.95,
+      "text": "swimming. Meanwhile, a baby doesn't know Literally, all it can do is weep.",
+      "ko": "반면 갓난아기는 쥐뿔도 모른다. 말 그대로 할 줄 아는 건 우는 것뿐이다."
+    },
+    {
+      "s": 159.96,
+      "e": 163.47,
+      "text": "For this reason, many people believe they'd be better off not being born at",
+      "ko": "이런 이유로 많은 이들이 인간은 아예 태어나지 않는 편이 낫거나,"
+    },
+    {
+      "s": 163.48,
+      "e": 168.11,
+      "text": "all, or barring that, being annihilated at the first possible moment. But man is",
+      "ko": "그게 안 된다면 가능한 한 빨리 소멸되는 게 낫다고 믿는다. 하지만 인간은"
+    },
+    {
+      "s": 168.12,
+      "e": 172.11,
+      "text": "unique among the animals in all kinds of ways. He's the only one to experience",
+      "ko": "여러모로 동물들 사이에서 독보적이다. 야망과 탐욕, 슬픔과 미신을 경험하는"
+    },
+    {
+      "s": 172.12,
+      "e": 176.39,
+      "text": "ambition and greed and grief and superstition. And he's the only one who",
+      "ko": "유일한 존재이고,"
+    },
+    {
+      "s": 176.4,
+      "e": 179.99,
+      "text": "cares about what happens after he dies. Also, while an animal's problems are",
+      "ko": "죽은 뒤에 무슨 일이 일어날지 신경 쓰는 유일한 존재다. 또 동물의 골칫거리는"
+    },
+    {
+      "s": 180.0,
+      "e": 183.79,
+      "text": "generally caused by other species, most of a human's problems come from other",
+      "ko": "대개 다른 종 때문에 생기지만, 인간의 문제 대부분은 다른 인간에게서 비롯된다."
+    },
+    {
+      "s": 183.8,
+      "e": 187.47,
+      "text": "humans. And man, are there a lot of other humans. The Earth is covered with",
+      "ko": "그리고 세상에나, 다른 인간들은 정말 드글드글하다. 지구는 저마다의 언어와 풍습을 지닌"
+    },
+    {
+      "s": 187.48,
+      "e": 190.91,
+      "text": "all kinds of different nations, each with their own languages and customs.",
+      "ko": "온갖 다양한 민족들로 뒤덮여 있다."
+    },
+    {
+      "s": 190.92,
+      "e": 195.59,
+      "text": "For example, there are many tribes that eat human flesh. Now, before you judge,",
+      "ko": "예를 들어 인육을 먹는 부족도 많다. 자, 괜히 손가락질하기 전에"
+    },
+    {
+      "s": 195.6,
+      "e": 198.79,
+      "text": "you should remember that there used to be people who did the exact same thing",
+      "ko": "기억해 둬야 할 게, 바로 여기 이탈리아에서도 똑같은 짓을 하던 족속이 예전에 있었다는 거다."
+    },
+    {
+      "s": 198.8,
+      "e": 202.39,
+      "text": "right here in Italy. Those being, of course, the Cyclopes. And anyway, just",
+      "ko": "물론 키클롭스들 말이다. 그리고 어쨌든 알프스산맥만 넘어가도",
+      "context": "키클롭스(Cyclopes)는 그리스·로마 신화의 외눈박이 거인 종족으로, 고대에는 이들이 시칠리아를 비롯한 이탈리아 지역에 살았다고 여겨졌다. 뒤이어 언급되는 '알프스 너머(across the Alps)'는 당시 로마인들이 인신공양 풍습을 행한다고 본 갈리아(켈트)족 등을 가리킨다."
+    },
+    {
+      "s": 202.4,
+      "e": 207.87,
+      "text": "across the Alps, there are still people doing human sacrifices, which is basically the same thing as cannibalism.",
+      "ko": "여전히 인신공양을 하는 사람들이 있는데, 그거 사실상 식인이랑 다를 바 없다."
+    },
+    {
+      "s": 207.88,
+      "e": 211.59,
+      "text": "But let's take a look at just a few of the world's myriad peoples. Up north",
+      "ko": "아무튼 세상의 무수한 민족 중 몇몇만 살펴보자. 북쪽에는"
+    },
+    {
+      "s": 211.6,
+      "e": 215.87,
+      "text": "dwell the Arimaspi, a one-eyed race who constantly wage war with the Griffins in",
+      "ko": "아리마스피족이 사는데, 황금 더미를 훔치려고 그리핀들과 끊임없이 전쟁을 벌이는",
+      "context": "아리마스포이(Arimaspi)는 헤로도토스의 《역사》에도 등장하는 북방 스키타이 지역의 전설적 외눈박이 부족이다. 이들은 황금을 지키는 신화 속 동물 그리핀(Griffin)과 황금을 쟁탈하기 위해 끊임없이 전쟁을 벌인다고 전해졌다."
+    },
+    {
+      "s": 215.88,
+      "e": 219.23,
+      "text": "order to steal their hordes of gold. In the valley of Mount Immaus live the",
+      "ko": "외눈박이 종족이다. 이마우스산 계곡에는"
+    },
+    {
+      "s": 219.24,
+      "e": 223.71,
+      "text": "Abarimon, a savage people whose feet are on backwards. They're capable of running",
+      "ko": "발이 뒤로 돌아가 있는 야만인, 아바리몬족이 산다. 이들은 믿을 수 없을 만큼",
+      "context": "아바리몬(Abarimon)은 히말라야산맥(이마우스산) 골짜기에 산다고 전해진 전설의 부족이다. 발이 뒤로 돌아가 있어 매우 빠르게 달리지만, 고향 골짜기 밖에서는 숨을 쉬지 못해 산 채로 잡을 수 없다는 이야기가 《박물지》에 실려 있다."
+    },
+    {
+      "s": 223.72,
+      "e": 226.99,
+      "text": "at incredible speeds, but if you take them out of their home valley, they'll",
+      "ko": "빠르게 달릴 수 있지만, 고향 계곡 밖으로 데리고 나오면"
+    },
+    {
+      "s": 227.0,
+      "e": 231.03,
+      "text": "suffocate, which is why few people have ever seen them. But if If that's crazy,",
+      "ko": "질식해 버려서 본 사람이 거의 없다. 근데 이게 미친 소리 같으면,"
+    },
+    {
+      "s": 231.04,
+      "e": 235.43,
+      "text": "wait till you hear about this. Over in Albania, there are men with green eyes",
+      "ko": "이 얘기도 한번 들어 봐라. 저쪽 알바니아에는 평생 녹색 눈과 백발을 지닌"
+    },
+    {
+      "s": 235.44,
+      "e": 239.07,
+      "text": "and white hair their whole lives, and also they see better at night than",
+      "ko": "사람들이 사는데, 낮보다 밤에 앞을 더 잘 본다."
+    },
+    {
+      "s": 239.08,
+      "e": 242.35,
+      "text": "during the day. Along the Greater Syrtis, there used to be a tribe called",
+      "ko": "대시르티스만 연안에는 프실리족이라는 부족이 살았다."
+    },
+    {
+      "s": 242.36,
+      "e": 246.11,
+      "text": "the Psylli. Their bodies produced a substance that was poisonous to snakes.",
+      "ko": "이들의 몸에서는 뱀에게 치명적인 독성 물질이 나왔다.",
+      "context": "프실리족(Psylli)은 오늘날 리비아 북부 시르테 만(Greater Syrtis) 연안에 살던 고대 부족으로, 몸에서 뱀을 쫓고 독을 무력화하는 물질이 나온다고 알려졌다. 고대 로마에서는 이들을 뱀 독 해독사나 주술사로 활용하기도 했다."
+    },
+    {
+      "s": 246.12,
+      "e": 249.83,
+      "text": "It was thus a custom of theirs to put a bunch of snakes next to their newborns.",
+      "ko": "그래서 갓난아기 옆에 뱀을 한 무더기 갖다 놓는 풍습이 있었다."
+    },
+    {
+      "s": 249.84,
+      "e": 253.35,
+      "text": "If the snakes weren't repelled, they knew the kid was a product of adultery.",
+      "ko": "만약 뱀들이 도망치지 않으면, 그 애는 불륜으로 낳은 자식인 줄 알았던 거다."
+    },
+    {
+      "s": 253.36,
+      "e": 257.43,
+      "text": "Among the Triballi in Illyria, there are enchanters with two pupils in each eye",
+      "ko": "일리리아의 트리발리족 중에는 양쪽 눈에 눈동자가 두 개씩 달린 주술사들이 있는데,"
+    },
+    {
+      "s": 257.44,
+      "e": 260.79,
+      "text": "that can literally kill you with a mean look. Plenty of other people are known",
+      "ko": "말 그대로 째려보는 것만으로 사람을 죽일 수 있다. 이 밖에도 마법 같은 신체 부위를"
+    },
+    {
+      "s": 260.8,
+      "e": 264.51,
+      "text": "to have magical body parts like this. For example, King Pyrrhus could cure",
+      "ko": "지닌 걸로 알려진 사람들이 수두룩하다. 예를 들어 피로스 왕은 오른발 엄지발가락을",
+      "context": "피로스(Pyrrhus)는 로마와 싸워 이기고도 막대한 피해를 입어 '피로스의 승리(상처뿐인 영광)'라는 말의 유래가 된 고대 그리스 에페이로스의 왕이다. 《박물지》에는 그의 오른쪽 엄지발가락이 비장 질환을 고치는 영험한 힘이 있어 화장 후에도 불타지 않았다는 전설이 전한다."
+    },
+    {
+      "s": 264.52,
+      "e": 268.23,
+      "text": "diseases of the spleen simply by touching the patient with the big toe of",
+      "ko": "환자에게 갖다 대는 것만으로 비장 질환을 고칠 수 있었다."
+    },
+    {
+      "s": 268.24,
+      "e": 271.99,
+      "text": "his right foot. When they cremated him, said big toe was not consumed by the",
+      "ko": "왕을 화장했을 때도 그 엄지발가락만큼은 불길에 타지 않아서,"
+    },
+    {
+      "s": 272.0,
+      "e": 275.83,
+      "text": "flames, so they put it in a little box for safekeeping. On certain mountains,",
+      "ko": "작은 상자에 담아 소중히 보관했다고 한다. 어떤 산에는"
+    },
+    {
+      "s": 275.84,
+      "e": 279.75,
+      "text": "there are men with the heads of dogs who bark instead of speaking, and they use",
+      "ko": "말 대신 짖어 대는 개 머리의 인간들이 사는데, 웬일인지 개 발톱으로"
+    },
+    {
+      "s": 279.76,
+      "e": 283.51,
+      "text": "their dog claws to catch and eat birds for some reason. There's also the",
+      "ko": "새를 잡아먹고 산다. 또 모노콜리족이라고,"
+    },
+    {
+      "s": 283.52,
+      "e": 287.63,
+      "text": "Monocoli, a one-legged race who, as you might expect, are really good at",
+      "ko": "다리가 하나뿐인 종족도 있는데, 예상대로 깡충깡충 뛰어다니는 데"
+    },
+    {
+      "s": 287.64,
+      "e": 291.95,
+      "text": "hopping. Near the mouth of the Ganges live the Astomi, a hairy people with no",
+      "ko": "도가 텄다. 갠지스강 어귀 근처에는 아스토미족이라는 털복숭이 종족이 사는데,",
+      "context": "아스토미(Astomi)는 그리스어로 '입이 없는'이라는 뜻으로, 갠지스강 하구에 살며 음식 대신 꽃과 뿌리의 향기만 맡고 살다가 독한 냄새를 맡으면 죽는다고 전해진 상상 속 부족이다. 직전에 언급된 모노콜리(Monocoli) 역시 거대한 외다리로 껑충 뛰어다니는 고대 전설의 종족이다."
+    },
+    {
+      "s": 291.96,
+      "e": 297.59,
+      "text": "mouths at all. Instead of eating or drinking, they subsist entirely on smells, carrying scented roots or",
+      "ko": "입이 아예 없다. 먹고 마시는 대신 오로지 냄새만 맡고 연명해서, 어디를 가든 향기로운 뿌리나"
+    },
+    {
+      "s": 297.6,
+      "e": 300.99,
+      "text": "flowers with them wherever they go. And if they take a whiff of something too",
+      "ko": "꽃을 들고 다닌다. 그러다 너무 자극적인 냄새를 한 번이라도 맡으면"
+    },
+    {
+      "s": 301.0,
+      "e": 304.75,
+      "text": "pungent, they just straight-up die. Beyond the Astomi are the Pygmies, who",
+      "ko": "그 자리에서 즉사한다. 아스토미족 너머에는 피그미족이 사는데,"
+    },
+    {
+      "s": 304.76,
+      "e": 309.35,
+      "text": "are a mere 27 in tall. These people wage war with the cranes, which you'd feel",
+      "ko": "키가 고작 27인치밖에 안 된다. 이들은 두루미들과 전쟁을 벌이는데,",
+      "context": "고대 그리스·로마 신화에는 키 작은 피그미족(Pygmies)이 매년 봄 두루미(학) 떼와 전쟁을 벌인다는 '게라노마키아(두루미 전쟁)' 전설이 있다. 바로 이어서 나오는 'yay big'은 손으로 크기를 가늠해 보이며 \"이만큼 작다\"라고 말할 때 쓰는 미국식 구어체 표현이다."
+    },
+    {
+      "s": 309.36,
+      "e": 313.03,
+      "text": "threatened too if you were yay big. Every spring, they descend on Goat Back",
+      "ko": "너도 키가 요만했으면 충분히 위협을 느꼈을 거다. 매년 봄이면 염소 등을 타고"
+    },
+    {
+      "s": 313.04,
+      "e": 316.51,
+      "text": "to the seashore where they smash the cranes' eggs and young to prevent them",
+      "ko": "바닷가로 내려가 두루미 알과 새끼들을 박살 내서 개체 수가 불어나는 걸 막는다."
+    },
+    {
+      "s": 316.52,
+      "e": 322.15,
+      "text": "from multiplying. The lifespans of different races can vary significantly. Remember that place in India I talked",
+      "ko": "인종마다 수명도 천차만별이다. 아까 내가 말했던 인도의 그 지역 기억나냐,"
+    },
+    {
+      "s": 322.16,
+      "e": 325.15,
+      "text": "about earlier, the one where there aren't any shadows ever? Well, the",
+      "ko": "그림자가 단 한 번도 생기지 않는다는 그곳 말이다. 글쎄, 거기"
+    },
+    {
+      "s": 325.16,
+      "e": 329.27,
+      "text": "people there are 8 ft tall and live to be 130, and even then, they still look",
+      "ko": "사람들은 키가 8피트에 130살까지 살면서, 죽을 때조차 여전히"
+    },
+    {
+      "s": 329.28,
+      "e": 332.39,
+      "text": "middle-aged when they die. But, that's not the longest on record. There's a",
+      "ko": "중년처럼 보인단다. 하지만 그게 기록상 최장수는 아니다."
+    },
+    {
+      "s": 332.4,
+      "e": 336.67,
+      "text": "tribe called the Pandorei who live to be 200. These guys are actually born with",
+      "ko": "판도레이족이라는 부족은 200살까지 산다. 이 양반들은 아예 백발로 태어났다가"
+    },
+    {
+      "s": 336.68,
+      "e": 340.19,
+      "text": "white hair that turns black when they get old. On the other side of lifespans,",
+      "ko": "늙으면 머리카락이 까맣게 변한다. 반대로 수명이 짧은 쪽을 보면,"
+    },
+    {
+      "s": 340.2,
+      "e": 343.95,
+      "text": "some races never make it past 40. Some bang animals to make human-animal",
+      "ko": "40살을 못 넘기는 종족도 있고, 동물과 짝짓기해서 반인반수 혼종을 만드는 종족도 있으며,"
+    },
+    {
+      "s": 343.96,
+      "e": 349.91,
+      "text": "hybrids, and among the Colingi of India, the women conceive at age five and die at age eight.",
+      "ko": "인도의 콜린기족 여자들은 다섯 살에 임신해서 여덟 살에 죽는다."
+    },
+    {
+      "s": 349.92,
+      "e": 353.87,
+      "text": "So, as we've already seen, the marvels of nature are many and varied. Let's now",
+      "ko": "이렇듯 앞서 봤듯이 자연의 경이로움은 참으로 많고도 다양하다. 이제는"
+    },
+    {
+      "s": 353.88,
+      "e": 359.27,
+      "text": "turn from interesting groups to interesting individuals, starting with some facts about birth. It's fairly",
+      "ko": "흥미로운 집단에서 흥미로운 개인들로 눈을 돌려, 출산에 관한 사실부터 살펴보자. 한 번에"
+    },
+    {
+      "s": 359.28,
+      "e": 362.83,
+      "text": "common to give birth to up to three children at once. Any more than that is",
+      "ko": "최대 세 명까지 낳는 건 꽤 흔한 일이다. 그보다 많으면"
+    },
+    {
+      "s": 362.84,
+      "e": 366.23,
+      "text": "usually an omen of some kind. Except in Egypt, that's just normal there. They",
+      "ko": "대개 무슨 징조로 여겨진다. 이집트만 빼고 말이다. 거긴 그냥 일상이다."
+    },
+    {
+      "s": 366.24,
+      "e": 369.59,
+      "text": "got something in the water. During the reign of Augustus, a woman named Fausta",
+      "ko": "수돗물에 뭔가 탄 게 분명하다. 아우구스투스 치세에 파우스타라는 여자가"
+    },
+    {
+      "s": 369.6,
+      "e": 373.59,
+      "text": "gave birth to two boys and two girls at once, which was no doubt a warning sign",
+      "ko": "한꺼번에 아들 둘, 딸 둘을 낳았는데, 그 직후 터진 기근을 알리는 경고 신호였음이"
+    },
+    {
+      "s": 373.6,
+      "e": 377.15,
+      "text": "of the famine that happened right after. As for the most babies had in one",
+      "ko": "틀림없었다. 한 배에서 가장 많은 아기를 낳은 사례로 말하자면,"
+    },
+    {
+      "s": 377.16,
+      "e": 382.35,
+      "text": "sitting, the current record is seven, which was of course set in Egypt. Occasionally, people are born belonging",
+      "ko": "현재 기록은 일곱 명이고, 당연히 이집트에서 세워졌다. 가끔 양쪽 성별을"
+    },
+    {
+      "s": 382.36,
+      "e": 386.15,
+      "text": "to both sexes at once. We call them hermaphrodites. They were formerly",
+      "ko": "동시에 타고나는 사람들도 있다. 우린 이들을 자웅동체라고 부른다. 예전에는"
+    },
+    {
+      "s": 386.16,
+      "e": 391.23,
+      "text": "looked upon as monsters, but at the present day, they are employed for sensual purposes.",
+      "ko": "괴물 취급을 받았지만, 요즘에는 성적 쾌락을 위한 용도로 쓰인다."
+    },
+    {
+      "s": 391.24,
+      "e": 394.83,
+      "text": "Now and then, people are even born belonging to multiple species. Pliny the",
+      "ko": "간혹 여러 종이 섞여 태어나는 경우까지 있다. 대 플리니우스의 기록에 따르면"
+    },
+    {
+      "s": 394.84,
+      "e": 398.67,
+      "text": "Elder wrote that one time in Thessaly, a centaur was born and then immediately",
+      "ko": "한때 테살리아에서 켄타우로스 한 마리가 태어나자마자 바로 죽었다고 한다."
+    },
+    {
+      "s": 398.68,
+      "e": 402.31,
+      "text": "died. I even saw one of them myself, brought up from Egypt and preserved in a",
+      "ko": "나도 직접 하나 본 적이 있는데, 이집트에서 실어 와서 커다란 꿀단지에 절여 보관해 뒀더라."
+    },
+    {
+      "s": 402.32,
+      "e": 407.79,
+      "text": "big thing of honey. Anyway, human birthing habits are unusual among the animals. While most other creatures only",
+      "ko": "아무튼 인간의 출산 습성은 동물 중에서도 특이하다. 다른 생물 대부분은"
+    },
+    {
+      "s": 407.8,
+      "e": 414.55,
+      "text": "reproduce during set seasons, humans do it year-round. A successful pregnancy typically lasts 7 to 11 months. Any",
+      "ko": "정해진 계절에만 번식하지만, 인간은 연중무휴다. 무사히 출산하는 임신 기간은 보통 7개월에서 11개월이다."
+    },
+    {
+      "s": 414.56,
+      "e": 417.75,
+      "text": "earlier and ah, sorry, kid's not going to make it. A woman once claimed to",
+      "ko": "그보다 일찍 나오면, 어휴 유감이네, 애는 가망이 없다. 한번은 어떤 여자가"
+    },
+    {
+      "s": 417.76,
+      "e": 422.43,
+      "text": "carry a kid for 13 months, but it was during a weird inheritance lawsuit and I",
+      "ko": "애를 13개월이나 배 속에 품고 있었다고 주장했는데, 기묘한 유산 상속 소송 중에 나온 얘기라"
+    },
+    {
+      "s": 422.44,
+      "e": 426.11,
+      "text": "don't know, I smell shenanigans. So, the health of an unborn child is dependent",
+      "ko": "글쎄다, 뭔가 수작 부리는 냄새가 진동한다. 자, 태아의 건강은"
+    },
+    {
+      "s": 426.12,
+      "e": 429.87,
+      "text": "on the lifestyle of the mother. For example, if she eats too much salted",
+      "ko": "산모의 생활 습관에 달려 있다. 예를 들어 소금에 절인 고기를 너무 많이 먹으면"
+    },
+    {
+      "s": 429.88,
+      "e": 433.91,
+      "text": "meat, the child will be born with no fingernails. Also, if she yawns during",
+      "ko": "아이가 손톱 없이 태어난다. 또 출산 중에 하품을 하면"
+    },
+    {
+      "s": 433.92,
+      "e": 440.83,
+      "text": "labor, she will die. And if she sneezes right after sex, instant abortion. Babies normally emerge headfirst. Those",
+      "ko": "산모가 죽는다. 그리고 관계 직후에 재채기를 하면 즉시 유산된다. 아기는 보통 머리부터 나온다."
+    },
+    {
+      "s": 440.84,
+      "e": 443.91,
+      "text": "who come out feet first we call Agrippae, and they all grow up to be",
+      "ko": "발부터 나오는 아기들은 '아그리파'라고 부르는데, 죄다 골칫덩어리로 자란다."
+    },
+    {
+      "s": 443.92,
+      "e": 448.07,
+      "text": "troublemakers. You know that piece of Nero? Not only did he slither out",
+      "ko": "그 개자식 네로 알지? 녀석은 발부터 기어 나왔을 뿐 아니라",
+      "context": "다리가 먼저 나오는 역아를 뜻하는 라틴어 아그리파(Agrippa)는 '어렵게 태어난(aegre partus)'에서 유래했다는 고대 민간어원이 있었고, 이런 아이는 불운한 말썽쟁이가 된다고 믿어졌다. 악명 높은 로마 황제 네로(Nero) 역시 역아로 태어난 데다 어머니 이름까지 아그리피나(Agrippina)였음을 비꼰 농담이다."
+    },
+    {
+      "s": 448.08,
+      "e": 451.71,
+      "text": "feet first, but his mom's name, Agrippina. On the other hand, babies",
+      "ko": "엄마 이름마저 '아그리피나'였다. 반면에 어미 배를 가르고 꺼내야 하는"
+    },
+    {
+      "s": 451.72,
+      "e": 455.19,
+      "text": "that have to be cut out of their mom tend to be upstanding gentlemen. Scipio",
+      "ko": "아기들은 대개 훌륭하고 바른 신사가 되는 경향이 있다. 스키피오",
+      "context": "스키피오 아프리카누스(Scipio Africanus)는 제2차 포에니 전쟁에서 한니발을 격파한 로마의 명장이다. 뒤의 'a certain Caesarian fellow'는 율리우스 카이사르(Julius Caesar)를 가리키며, 제왕절개(Caesarean section)가 라틴어 '자르다(caedere)' 및 카이사르의 출생에서 유래했다는 통속 어원설을 활용한 말장난이다."
+    },
+    {
+      "s": 455.2,
+      "e": 459.55,
+      "text": "Africanus was one, as well as a certain Caesarian fellow. It's well known that",
+      "ko": "아프리카누스가 그랬고, '카이사르'라는 어떤 양반도 마찬가지였다."
+    },
+    {
+      "s": 459.56,
+      "e": 465.71,
+      "text": "children inherit certain traits from their parents, such as facial features, birthmarks, moles, and scars. Sometimes",
+      "ko": "아이들이 부모로부터 이목구비나 모반, 점, 흉터 같은 특징을 물려받는 건 잘 알려진 사실이다. 때로는"
+    },
+    {
+      "s": 465.72,
+      "e": 470.39,
+      "text": "these traits even skip generations. That's what happened with a Byzantine woman who had an affair with an",
+      "ko": "이런 특징이 세대를 건너뛰기도 한다. 에티오피아 남자와 바람을 피운 한 비잔틴 여인에게 일어난 일이 딱 그랬다."
+    },
+    {
+      "s": 470.4,
+      "e": 473.95,
+      "text": "Ethiopian man. Though her daughter shared her complexion, her grandson came",
+      "ko": "딸은 엄마와 피부색이 같았지만, 손자는 외할아버지와 똑같은"
+    },
+    {
+      "s": 473.96,
+      "e": 477.75,
+      "text": "out the same color as his granddad. He then became a famous wrestler. A child's",
+      "ko": "피부색으로 태어났다. 그리고 그는 훗날 유명한 레슬러가 되었다. 아이의"
+    },
+    {
+      "s": 477.76,
+      "e": 481.39,
+      "text": "facial features are strongly influenced by the minds and imaginations of the",
+      "ko": "생김새는 부모의 정신 상태와 상상력에 크게 좌우된다."
+    },
+    {
+      "s": 481.4,
+      "e": 484.91,
+      "text": "parents. This is why humans with their powers of intellect look all kinds of",
+      "ko": "지성을 갖춘 인간이 온갖"
+    },
+    {
+      "s": 484.92,
+      "e": 489.63,
+      "text": "different ways, whereas say a lion is dumb and therefore looks like any lion.",
+      "ko": "다양한 방식으로 생겼는데, 반면에 가령 사자는 멍청해서 그냥 다 똑같이 생긴 거죠."
+    },
+    {
+      "s": 489.64,
+      "e": 493.39,
+      "text": "Sometimes people look just like other people even when they're not related.",
+      "ko": "가끔은 남남인데도 다른 사람과 똑같이 닮은 사람들이 있어요."
+    },
+    {
+      "s": 493.4,
+      "e": 497.11,
+      "text": "This was the case with two slave boys of remarkable beauty purchased by Mark",
+      "ko": "마르쿠스 안토니우스가 사들인, 유난히 잘생긴 두 노예 소년의 경우가",
+      "context": "마크 앤서니(Mark Antony)는 본명 마르쿠스 안토니우스로, 카이사르 사후 로마 제2차 삼두정치를 이끈 장군이자 클레오파트라의 연인이다. 당시 로마 부유층 사이에서는 외모가 똑같은 쌍둥이 노예를 비싼 값에 사들이는 사치 풍조가 있었다."
+    },
+    {
+      "s": 497.12,
+      "e": 500.39,
+      "text": "Antony. He bought them under the impression that they were twins, only to",
+      "ko": "그랬죠. 그는 둘이 쌍둥이라고 철석같이 믿고 샀는데, 알고 보니"
+    },
+    {
+      "s": 500.4,
+      "e": 504.07,
+      "text": "then hear them speak wildly different languages. Needless to say, he was",
+      "ko": "완전히 다른 언어를 쓰는 거 아니겠어요. 말할 것도 없이, 그는"
+    },
+    {
+      "s": 504.08,
+      "e": 507.31,
+      "text": "pissed. He went back to the slave dealer like, \"What the hell, dude? You charged",
+      "ko": "개빡쳤죠. 노예상에게 돌아가서 따졌어요. \"야, 이게 뭐야? 넌 나한테"
+    },
+    {
+      "s": 507.32,
+      "e": 511.03,
+      "text": "me twin prices for two completely unrelated boys.\" But the slave dealer",
+      "ko": "전혀 상관없는 애 둘을 두고 쌍둥이 값을 받았잖아.\" 하지만 노예상은"
+    },
+    {
+      "s": 511.04,
+      "e": 514.79,
+      "text": "was clever. He replied, \"Listen, pal. Of course a pair of twins would look like",
+      "ko": "머리가 잘 돌아갔어요. 이렇게 받아쳤죠. \"이봐요, 친구. 쌍둥이면 당연히 서로 닮았겠죠."
+    },
+    {
+      "s": 514.8,
+      "e": 519.59,
+      "text": "each other. Nothing special about that. These boys came from two different continents, which is way more",
+      "ko": "그건 별것도 아니에요. 이 애들은 서로 다른 두 대륙에서 왔는데도 닮았으니 훨씬 더"
+    },
+    {
+      "s": 519.6,
+      "e": 522.67,
+      "text": "remarkable. So really, you got a good deal here. I could have charged you",
+      "ko": "신기한 거잖아요. 그러니까 사실 엄청 싸게 사신 거예요. 기적 프리미엄을 붙일 수도"
+    },
+    {
+      "s": 522.68,
+      "e": 526.19,
+      "text": "miracle prices.\" Mark Antony was like, \"Huh. You know, when you put it that",
+      "ko": "있었는데.\" 그러자 안토니우스가 말했죠. \"어라. 듣고 보니 또"
+    },
+    {
+      "s": 526.2,
+      "e": 529.87,
+      "text": "way, I guess this is cooler. Thanks.\" Anyway, men are capable of making",
+      "ko": "그게 더 쩌는 것 같네. 고마워.\" 아무튼, 남자는 평생 동안"
+    },
+    {
+      "s": 529.88,
+      "e": 533.87,
+      "text": "children their whole lives. Just look at King Masinissa. He had a son when he was",
+      "ko": "아이를 가질 수 있어요. 마시니사 왕만 봐도 알죠. 그는 86세에"
+    },
+    {
+      "s": 533.88,
+      "e": 538.79,
+      "text": "86. Meanwhile, women can't bear children past 50, and their monthly discharge",
+      "ko": "아들을 봤거든요. 반면 여자는 50세가 넘으면 아이를 낳을 수 없고, 매달 나오는 분비물은"
+    },
+    {
+      "s": 538.8,
+      "e": 542.87,
+      "text": "tends to stop at around the age of 40. Fun fact, of all living things, female",
+      "ko": "보통 40세 무렵에 멈추죠. 재미있는 사실은, 모든 생명체 중에서 인간 여성만이"
+    },
+    {
+      "s": 542.88,
+      "e": 546.51,
+      "text": "humans are the only ones to go through menses. And what incredible effects it",
+      "ko": "유일하게 생리를 겪는다는 거예요. 그리고 그 영향력이 실로"
+    },
+    {
+      "s": 546.52,
+      "e": 550.95,
+      "text": "has. For starters, the very presence of a woman on her period will cause must to",
+      "ko": "엄청나죠. 일단, 생리 중인 여자가 거기 있기만 해도 포도즙이",
+      "context": "여기서 'must'는 조동사가 아니라 '발효하기 전 갓 짜낸 포도즙(머스트)'을 뜻하는 양조 전문 명사다. 고대 로마인들은 생리 중인 여성이 가까이 가면 포도즙이 시어지고 금속이 녹슨다는 등의 미신을 믿었다."
+    },
+    {
+      "s": 550.96,
+      "e": 555.87,
+      "text": "go sour, seeds to go sterile, and plants to wither away. What's more, her gaze",
+      "ko": "시고, 씨앗은 불임이 되며, 식물은 시들어 죽어요. 게다가 그녀의 시선은"
+    },
+    {
+      "s": 555.88,
+      "e": 559.87,
+      "text": "will dim the brightness of mirrors, blunt the edge of steel, and cause brass",
+      "ko": "거울의 광택을 흐리게 만들고, 강철 칼날을 무디게 하며, 놋쇠와"
+    },
+    {
+      "s": 559.88,
+      "e": 564.07,
+      "text": "and iron to rust. And if she looks at a swarm of bees, they will immediately",
+      "ko": "철을 녹슬게 만들죠. 그리고 벌 떼를 쳐다보면 벌들이 그 자리에서"
+    },
+    {
+      "s": 564.08,
+      "e": 569.03,
+      "text": "die. Also, one taste of the fallen goo will give a dog rabies. For most women,",
+      "ko": "즉사합니다. 또 그 떨어진 점액을 개가 한 번 맛보면 광견병에 걸려요. 대부분의 여성은"
+    },
+    {
+      "s": 569.04,
+      "e": 573.59,
+      "text": "menses occurs every 30 days with a really big one every 3 months. However,",
+      "ko": "30일마다 생리를 하고, 3개월마다 엄청나게 큰 거 한 방이 와요. 하지만"
+    },
+    {
+      "s": 573.6,
+      "e": 579.23,
+      "text": "in some individuals, it never happens. These women are incapable of bearing children, and that's because said fallen",
+      "ko": "아예 안 하는 사람들도 있죠. 이런 여성들은 아이를 낳을 수 없는데, 왜냐하면 아까 말한 그 떨어진"
+    },
+    {
+      "s": 579.24,
+      "e": 583.47,
+      "text": "goo is what babies are made out of. Hey, let's talk about teeth. Normal infants",
+      "ko": "점액이 바로 아기를 만드는 재료이기 때문이래요. 자, 이제 치아 얘기를 해봅시다. 정상적인 아기는"
+    },
+    {
+      "s": 583.48,
+      "e": 586.67,
+      "text": "get their first teeth at the seventh month of life. On the seventh year,",
+      "ko": "생후 7개월째에 첫 치아가 나요. 그리고 7살이 되면,"
+    },
+    {
+      "s": 586.68,
+      "e": 590.75,
+      "text": "these fall out and new teeth take their place. Occasionally, a baby is born with",
+      "ko": "이게 빠지고 새 치아가 그 자리를 채우죠. 가끔은 아예 치아가 난 채로 태어나는"
+    },
+    {
+      "s": 590.76,
+      "e": 595.11,
+      "text": "its teeth already erupted. If it's male, great sign. That's how Manius Curius",
+      "ko": "아기도 있어요. 남자아이라면 대박 길조죠. 마니우스 쿠리우스",
+      "context": "마니우스 쿠리우스 덴타투스(Manius Curius Dentatus)는 로마 공화정 초기의 청렴한 명장이자 정치가로, 피로스 왕을 물리친 인물로 유명하다. 성씨인 'Dentatus'는 라틴어로 '이빨이 난'이라는 뜻이다."
+    },
+    {
+      "s": 595.12,
+      "e": 598.63,
+      "text": "Dentatus got his last name, and he grew up to be a distinguished statesman. If",
+      "ko": "덴타투스도 그렇게 성을 얻었고, 자라서 훌륭한 정치가가 됐어요. 만약"
+    },
+    {
+      "s": 598.64,
+      "e": 602.95,
+      "text": "it's female, terrible omen of things to come. A girl named Valeria was born with",
+      "ko": "여자아이라면, 다가올 재앙의 끔찍한 징조죠. 발레리아라는 여자아이가 치아를"
+    },
+    {
+      "s": 602.96,
+      "e": 605.99,
+      "text": "a full set, and the soothsayers were like, \"Yeah, that means the city's going",
+      "ko": "풀세트로 달고 태어났는데, 예언자들이 이러는 거예요. \"응, 저건 이 도시가"
+    },
+    {
+      "s": 606.0,
+      "e": 609.11,
+      "text": "to be destroyed.\" Out of fear, her family then sent her out to the",
+      "ko": "멸망한다는 뜻이야.\" 겁에 질린 가족들은 결국 그녀를 번영하던"
+    },
+    {
+      "s": 609.12,
+      "e": 612.71,
+      "text": "flourishing city of Suessa Pometia, which was razed to the ground by war",
+      "ko": "수에사 포메티아라는 도시로 쫓아냈고, 그 도시는 얼마 안 가 전쟁으로"
+    },
+    {
+      "s": 612.72,
+      "e": 616.71,
+      "text": "shortly after. Some people are even born with one continuous bone where their",
+      "ko": "완전히 쑥대밭이 됐죠. 어떤 사람들은 심지어 치아가 있어야 할 자리에 통짜 뼈 하나만 달고"
+    },
+    {
+      "s": 616.72,
+      "e": 620.47,
+      "text": "teeth should be, which isn't a sign of anything in particular. All men have at",
+      "ko": "태어나기도 하는데, 이건 딱히 무슨 징조는 아니래요. 모든 남자는 최소"
+    },
+    {
+      "s": 620.48,
+      "e": 625.39,
+      "text": "least 32 teeth, except in Spain. Women, meanwhile, have fewer. How many fewer?",
+      "ko": "32개의 치아를 가집니다, 스페인만 빼고요. 반면 여자는 더 적죠. 얼마나 적냐고요?"
+    },
+    {
+      "s": 625.4,
+      "e": 629.19,
+      "text": "Can't say. Human beings grow to a variety of heights. It's observed that",
+      "ko": "노코멘트하겠습니다. 인간은 아주 다양한 키로 자라요. 관찰 결과"
+    },
+    {
+      "s": 629.2,
+      "e": 632.55,
+      "text": "men are getting shorter over time, with sons rarely growing taller than their",
+      "ko": "남자는 시간이 갈수록 작아지고 있으며, 아들이 아버지보다 크게 자라는 경우는 드물대요."
+    },
+    {
+      "s": 632.56,
+      "e": 636.51,
+      "text": "fathers. This is no doubt a sign of the fire storm said to consume the world any",
+      "ko": "이건 틀림없이 곧 세상을 집어삼킬 거라는 불의 폭풍이 임박했다는"
+    },
+    {
+      "s": 636.52,
+      "e": 639.71,
+      "text": "day now. Homer had the same complaint a thousand years ago, which makes you",
+      "ko": "징조겠죠. 호메로스도 천 년 전에 똑같은 불평을 했는데, 그러면 도대체"
+    },
+    {
+      "s": 639.72,
+      "e": 643.27,
+      "text": "wonder how tall people must have been back then. After an earthquake in Crete,",
+      "ko": "그 시절 사람들은 키가 얼마나 컸던 건지 궁금해지네요. 크레타에서 지진이 난 뒤,"
+    },
+    {
+      "s": 643.28,
+      "e": 647.59,
+      "text": "an upright body was exposed measuring 46 cubits in height. This was commonly",
+      "ko": "똑바로 선 시신 하나가 드러났는데 키가 무려 46큐빗이었대요. 사람들은 흔히 이걸",
+      "context": "큐빗(cubit)은 팔꿈치에서 가운뎃손가락 끝까지의 길이를 기준으로 삼은 고대 길이 단위로 약 45cm에 해당한다. 46큐빗이면 약 20m가 넘는 거대 유골이었기에, 당시 사람들은 이를 그리스 신화 속 거인 사냥꾼 오리온(Orion)의 시신이라고 여겼다."
+    },
+    {
+      "s": 647.6,
+      "e": 651.15,
+      "text": "thought to be the corpse of Orion. The tallest guy in modern times was a man",
+      "ko": "오리온의 시체라고 여겼죠. 현대에서 가장 키가 컸던 사람은"
+    },
+    {
+      "s": 651.16,
+      "e": 655.39,
+      "text": "named Gabaras, who was 9 ft 9. On the flip side was a man named Canopus. He",
+      "ko": "가바라스라는 남자로, 9피트 9인치(약 297cm)였어요. 정반대로 카노푸스라는 남자가 있었는데, 그는"
+    },
+    {
+      "s": 655.4,
+      "e": 659.51,
+      "text": "was a mere 2 ft and a palm in height, and was kept as a pet by Augustus'",
+      "ko": "키가 고작 2피트 한 뼘밖에 안 돼서, 아우구스투스의 손녀가 애완동물처럼"
+    },
+    {
+      "s": 659.52,
+      "e": 663.71,
+      "text": "granddaughter. Also noteworthy was the 3-year-old who hit puberty, growing to 3",
+      "ko": "데리고 다녔대요. 또 주목할 만한 사례로, 3살에 사춘기가 와서 3큐빗까지 자라고"
+    },
+    {
+      "s": 663.72,
+      "e": 667.95,
+      "text": "cubits and speaking like a grown man. He died the following year. Men are",
+      "ko": "성인 남성처럼 말하던 애도 있었어요. 그다음 해에 죽었지만요. 남자는"
+    },
+    {
+      "s": 667.96,
+      "e": 671.39,
+      "text": "generally heavier than women, and the bodies of all animals get heavier when",
+      "ko": "대체로 여자보다 무겁고, 모든 동물의 몸은 죽거나 잠이 들면"
+    },
+    {
+      "s": 671.4,
+      "e": 675.75,
+      "text": "they die or go to sleep. Some men are born with solid bones devoid of marrow.",
+      "ko": "더 무거워집니다. 어떤 남자들은 골수가 전혀 없는 꽉 찬 뼈를 갖고 태어나요."
+    },
+    {
+      "s": 675.76,
+      "e": 679.47,
+      "text": "They can be identified by the fact that they never sweat and never get thirsty.",
+      "ko": "절대 땀을 흘리지 않고 목마름도 느끼지 않는다는 특징으로 구별할 수 있죠."
+    },
+    {
+      "s": 679.48,
+      "e": 682.59,
+      "text": "Also, Big Weld doesn't want you to know this, but you can just stop drinking",
+      "ko": "또, 빅 웰드(거대 식수 업계)가 여러분이 알길 원치 않는 사실인데, 마음만 먹으면 물 마시는 걸"
+    },
+    {
+      "s": 682.6,
+      "e": 686.03,
+      "text": "water forever if you set your mind to it. There was once a noble named Julius",
+      "ko": "영원히 끊어버릴 수도 있어요. 옛날에 율리우스 비아토르라는 귀족이"
+    },
+    {
+      "s": 686.04,
+      "e": 689.75,
+      "text": "Viator who got dropsy in his youth. His physicians told him that the cure for",
+      "ko": "젊었을 때 수종에 걸렸어요. 의사들이 말하길, 몸에 물이 차는 병의"
+    },
+    {
+      "s": 689.76,
+      "e": 693.87,
+      "text": "fluid buildup up body is, naturally, to stop putting fluids in your body. By the",
+      "ko": "치료법은 당연히 몸에 물 넣는 걸 멈추는 거라고 했죠. 그가"
+    },
+    {
+      "s": 693.88,
+      "e": 697.75,
+      "text": "time he got better, Julius was so used to not drinking that he just kept going.",
+      "ko": "다 나을 때쯤엔 물 안 마시는 게 너무 익숙해져서 그냥 계속 안 마셨답니다."
+    },
+    {
+      "s": 697.76,
+      "e": 701.31,
+      "text": "Let's take a look at some other instances of remarkable human abilities.",
+      "ko": "자, 놀라운 인간 능력의 다른 사례들도 좀 살펴봅시다."
+    },
+    {
+      "s": 701.32,
+      "e": 704.67,
+      "text": "To begin with, history has no shortage of strong men. There was a guy who",
+      "ko": "우선, 역사에는 힘센 남자들이 차고 넘쳐요. 손가락 하나로"
+    },
+    {
+      "s": 704.68,
+      "e": 708.39,
+      "text": "killed a man with a single finger, another who won a one-handed tug-of-war",
+      "ko": "사람을 죽인 놈도 있고, 마차랑 한 손으로 줄다리기를 해서 이긴 놈도 있으며,"
+    },
+    {
+      "s": 708.4,
+      "e": 713.91,
+      "text": "with a carriage, and let's not forget Philetus, nicknamed the Bumpkin Hercules, who had a habit of carrying",
+      "ko": "'촌뜨기 헤라클레스'라는 별명의 필레투스도 빼놓을 수 없죠. 그는 자기 노새를"
+    },
+    {
+      "s": 713.92,
+      "e": 717.87,
+      "text": "his own mule around, just, you know, because. I personally once saw a dude",
+      "ko": "들고 다니는 버릇이 있었는데, 이유요? 그냥, 뭐, 그러고 싶어서죠. 난 개인적으로 가슴에 500파운드,"
+    },
+    {
+      "s": 717.88,
+      "e": 722.95,
+      "text": "with 500 lb on his chest and another 500 on his feet walk across the stage. Real",
+      "ko": "발에도 500파운드를 얹고 무대를 걸어가는 남자를 본 적이 있어요. 진짜"
+    },
+    {
+      "s": 722.96,
+      "e": 726.51,
+      "text": "it was crazy. How about agility? If I asked you to name the greatest",
+      "ko": "미쳤었죠. 그럼 민첩성은 어떨까요? 여러분에게 역사상 최고의"
+    },
+    {
+      "s": 726.52,
+      "e": 732.27,
+      "text": "runner, you might say Philippides of marathon fame. Let me tell you, that's nothing. One of Alexander's couriers",
+      "ko": "달리기 선수를 대보라고 하면 마라톤으로 유명한 페이디피데스를 말할지 모르지만, 걘 아무것도 아니에요. 알렉산더의 전령 중 한 명은",
+      "context": "'Philippides'는 기원전 490년 마라톤 전투의 승전보를 아테네에 전하고 쓰러졌다는 전령 페이디피데스(Pheidippides, 고대 사료에 따라 필리피데스로도 표기)를 가리킨다. 현대 육상 종목인 마라톤이 바로 이 일화에서 유래했다."
+    },
+    {
+      "s": 732.28,
+      "e": 736.39,
+      "text": "once ran 150 mi in a single day, and there's some freaks at the circus who",
+      "ko": "하루 만에 150마일을 뛰었고, 서커스단에는 160마일도 거뜬한"
+    },
+    {
+      "s": 736.4,
+      "e": 741.75,
+      "text": "can manage 160. Hell, even an 8-year-old once ran 75 mi from dawn to dusk. Some",
+      "ko": "괴물들도 있어요. 세상에, 심지어 8살짜리 애도 동틀 녘부터 해 질 녘까지 75마일을 뛰었다니까요. 어떤"
+    },
+    {
+      "s": 741.76,
+      "e": 745.39,
+      "text": "men are blessed with acuteness of sight. Cicero informs us that the Iliad",
+      "ko": "사람들은 예리한 시력을 타고납니다. 키케로가 전하길, 호메로스의",
+      "context": "키케로가 전한 일화는 《일리아스》를 호두 껍질(nutshell) 안에 들어갈 만큼 작은 양피지에 깨알같이 베껴 적은 필사가의 예리한 시력을 언급한 것이다."
+    },
+    {
+      "s": 745.4,
+      "e": 749.03,
+      "text": "of Homer was written on a piece of parchment so small as to be enclosed in",
+      "ko": "일리아스가 호두 껍데기 안에 쏙 들어갈 만큼 작은 양피지 조각에"
+    },
+    {
+      "s": 749.04,
+      "e": 753.31,
+      "text": "a nutshell. You know, Homer, famous for his good eyes. Also, during the Punic",
+      "ko": "적혀 있었다네요. 알다시피 호메로스, 시력 좋기로 유명한 양반이잖아요. 또 포에니 전쟁",
+      "context": "앞 대사에서 '좋은 눈으로 유명한 호메로스(Homer)'라고 말한 것은 호메로스가 전승에서 앞을 보지 못하는 맹인 시인으로 알려져 있음을 비꼰 반어법 유머다. 이어지는 포에니 전쟁(Punic Wars)은 로마와 카르타고가 지중해 패권을 두고 벌인 전쟁으로, 시칠리아 끝에서 바다 건너 카르타고 함대를 육안으로 봤다는 전설을 소개하는 대목이다."
+    },
+    {
+      "s": 753.32,
+      "e": 756.91,
+      "text": "Wars, there was a man named Strabo who would sit at the tip of Sicily to keep",
+      "ko": "당시에는 스트라보라는 남자가 시칠리아 끝에 앉아서 약 90마일 떨어진"
+    },
+    {
+      "s": 756.92,
+      "e": 761.83,
+      "text": "watch on Carthage, around 90 mi away. He'd be like, \"Oh, they're coming.\"",
+      "ko": "카르타고를 감시하곤 했어요. 이런 식이었죠. \"어, 쟤들 온다."
+    },
+    {
+      "s": 761.84,
+      "e": 765.75,
+      "text": "I'm seeing 15 galleys in a canoe. Meanwhile, we have one example of good",
+      "ko": "갤리선 15척에 카누 한 척 보이네.\" 한편, 청력이 좋았던 기록도 하나"
+    },
+    {
+      "s": 765.76,
+      "e": 769.43,
+      "text": "hearing on record. On the day the city of Sybaris was destroyed, there was a",
+      "ko": "남아 있어요. 시바리스라는 도시가 멸망하던 날, 올림피아에 있던",
+      "context": "시바리스(Sybaris)는 이탈리아 남부에 있던 고대 그리스 식민 도시로, 극도의 사치와 향락으로 악명 높아 영어 단어 'sybarite(사치와 쾌락을 탐하는 사람)'의 어원이 되었다. 기원전 510년 이웃 도시 크로톤에 의해 파괴되었는데, 이를 들었다는 올림피아는 바다 건너 수백 km나 떨어진 곳이다."
+    },
+    {
+      "s": 769.44,
+      "e": 772.95,
+      "text": "person in Olympia who was like, \"Uh guys, I think uh Sybaris is getting",
+      "ko": "어떤 사람이 이랬다네요. \"어, 얘들아, 내 생각엔 지금 시바리스가"
+    },
+    {
+      "s": 772.96,
+      "e": 776.67,
+      "text": "mugged.\" Others have an unusually high tolerance for pain. A man named",
+      "ko": "털리고 있는 것 같은데.\" 또 어떤 사람들은 고통에 대한 내성이 유난히 강해요."
+    },
+    {
+      "s": 776.68,
+      "e": 780.59,
+      "text": "Anaxarchus was once tortured in order to extract information from him. In",
+      "ko": "아낙사르코스라는 사람은 정보를 캐내려는 고문을 당한 적이 있었죠."
+    },
+    {
+      "s": 780.6,
+      "e": 784.35,
+      "text": "response, he chewed off his own tongue and spat it at the torturer, thus",
+      "ko": "그러자 그는 자기 혀를 깨물어 잘라서 고문자한테 뱉어버렸고, 그렇게"
+    },
+    {
+      "s": 784.36,
+      "e": 788.23,
+      "text": "ensuring he wouldn't say anything useful at all. Still others have exceptional",
+      "ko": "도움 되는 말은 단 한마디도 못 하게 원천 봉쇄했답니다. 그런가 하면 비범한"
+    },
+    {
+      "s": 788.24,
+      "e": 792.27,
+      "text": "memories. King Cyrus knew all of his soldiers by name, and one L. Scipio",
+      "ko": "기억력을 가진 사람들도 있어요. 키루스 왕은 모든 병사의 이름을 다 외웠고, 스키피오는",
+      "context": "키루스 대제(King Cyrus)는 고대 페르시아 아케메네스 왕조를 세운 정복 군주이며, 루키우스 스키피오(L. Scipio)는 로마의 정치가이자 장군이다."
+    },
+    {
+      "s": 792.28,
+      "e": 796.71,
+      "text": "could name every Roman. Period. The act of memorization has actually been made",
+      "ko": "모든 로마인의 이름을 댈 수 있었대요. 얄짤없이 전부 다요. 암기라는 행위는 실제로"
+    },
+    {
+      "s": 796.72,
+      "e": 800.39,
+      "text": "into an art form by certain lyric poets, such that with practice they could",
+      "ko": "일부 서정 시인들에 의해 예술의 경지로 승화되었는데, 연습을 통해 그들은"
+    },
+    {
+      "s": 800.4,
+      "e": 806.55,
+      "text": "remember any arbitrary sequence of words. But memory is a delicate thing, being damaged by disease, injuries, and",
+      "ko": "아무렇게나 나열된 단어들도 전부 외울 수 있었죠. 하지만 기억력이란 참 연약한 거라 질병이나 부상, 심지어"
+    },
+    {
+      "s": 806.56,
+      "e": 810.59,
+      "text": "even fear. One time a guy got hit with a rock and forgot the alphabet. Another",
+      "ko": "공포로도 망가집니다. 한 번은 돌에 맞고 알파벳을 까먹은 사람이 있고, 다른"
+    },
+    {
+      "s": 810.6,
+      "e": 814.15,
+      "text": "guy fell off a roof and forgot who his mom was. Since we're on the subject,",
+      "ko": "사람은 지붕에서 떨어져서 자기 엄마가 누군지도 까먹었대요. 얘기가 나온 김에,"
+    },
+    {
+      "s": 814.16,
+      "e": 817.39,
+      "text": "let's take a look at some of the greatest minds to ever live. The award",
+      "ko": "역사상 가장 위대한 정신의 소유자들도 몇 명 살펴봅시다. '정신적 활력' 부문"
+    },
+    {
+      "s": 817.4,
+      "e": 821.59,
+      "text": "for vigor of mind goes to Julius Caesar. He could dictate seven letters at the",
+      "ko": "수상자는 율리우스 카이사르입니다. 그는 왠지 모르게 편지 일곱 통을 동시에"
+    },
+    {
+      "s": 821.6,
+      "e": 825.75,
+      "text": "same time somehow, and he fought in 50 battles, which is a record. Between all",
+      "ko": "받아쓰게 할 수 있었고, 50번의 전투를 치렀는데 이게 신기록이에요. 그 모든 전투를 합쳐"
+    },
+    {
+      "s": 825.76,
+      "e": 832.35,
+      "text": "of them, Caesar was responsible for the death of 1,192,000 men. Some might glorify him for this,",
+      "ko": "카이사르는 119만 2천 명의 죽음에 책임이 있습니다. 어떤 사람들은 이걸로 그를 찬양할지 모르지만,"
+    },
+    {
+      "s": 832.36,
+      "e": 835.71,
+      "text": "but actually it's kind of messed up if you think about it. Meanwhile, the award",
+      "ko": "사실 곰곰이 생각해 보면 좀 선 넘은 거죠. 한편, '관대함과 넓은 도량'"
+    },
+    {
+      "s": 835.72,
+      "e": 839.91,
+      "text": "for clemency and greatness of mind is a tie between Pompey the Great and Caesar",
+      "ko": "부문상은 폼페이우스 대제와 또다시 카이사르의 공동 수상입니다."
+    },
+    {
+      "s": 839.92,
+      "e": 844.03,
+      "text": "again. It's close, though. Pompey was an all-timer. He was about as epic as",
+      "ko": "막상막하긴 하네요. 폼페이우스는 역대급 인물이었어요. 알렉산더 대왕이나"
+    },
+    {
+      "s": 844.04,
+      "e": 848.71,
+      "text": "Alexander the Great and Hercules and maybe even Bacchus. Early in his career,",
+      "ko": "헤라클레스, 어쩌면 바쿠스급으로 비범했죠. 커리어 초반에는"
+    },
+    {
+      "s": 848.72,
+      "e": 852.67,
+      "text": "he conquered oh, the entirety of Africa. That's how he got the great added to his",
+      "ko": "어디 보자, 아프리카 전역을 정복해 버렸어요. 그렇게 이름 뒤에 '대제'라는 호칭이"
+    },
+    {
+      "s": 852.68,
+      "e": 856.83,
+      "text": "name, and brother, he was just getting started. Dude ended the Civil War, ended",
+      "ko": "붙게 됐고, 형씨, 그건 시작에 불과했죠. 이 양반은 내전을 끝내고, 해적질을"
+    },
+    {
+      "s": 856.84,
+      "e": 863.03,
+      "text": "piracy, subjugated all kinds of places, defeated like 12 million men, captured 1,538",
+      "ko": "끝장내고, 온갖 지역을 정복하고, 대충 1,200만 명을 격파하고, 1,538개의"
+    },
+    {
+      "s": 863.04,
+      "e": 866.79,
+      "text": "cities and fortresses, and commissioned the statue that I read all this from.",
+      "ko": "도시와 요새를 함락시킨 뒤, 제가 방금 이 모든 내용을 읽은 그 동상을 직접 주문 제작했답니다."
+    },
+    {
+      "s": 866.8,
+      "e": 870.79,
+      "text": "Honorable mention goes to Cato. There are three great things a guy can be: an",
+      "ko": "아차상은 카토에게 돌아갑니다. 남자가 이룰 수 있는 위대한 직업이 세 가지 있는데, 바로",
+      "context": "카토(Cato)는 '대 카토(Cato the Elder)'로 불리는 로마 공화정의 강직한 정치가 겸 군인으로, 모든 원로원 연설 끝마다 \"카르타고는 멸망해야 한다\"라고 외친 인물로 유명하다. 44번이나 정적들에게 고발당해 재판을 받고도 모두 무죄로 풀려났을 만큼 치열한 로마 정치판의 중심에 있었다."
+    },
+    {
+      "s": 870.8,
+      "e": 874.63,
+      "text": "orator, a general, and a politician. Cato kicked ass at all of them, which is",
+      "ko": "웅변가, 장군, 정치가입니다. 카토는 이 셋을 다 씹어 먹었고, 그 덕분에"
+    },
+    {
+      "s": 874.64,
+      "e": 878.75,
+      "text": "why he was acquitted from all 44 of his impeachment hearings. As for history's",
+      "ko": "44번의 탄핵 심판에서 전부 무죄를 받았죠. 역사상 가장 용감한"
+    },
+    {
+      "s": 878.76,
+      "e": 882.35,
+      "text": "most courageous man, there's an argument to be made for a lot of guys. One big",
+      "ko": "남자를 꼽자면 여러 후보를 두고 논쟁할 수 있겠지만, 강력한"
+    },
+    {
+      "s": 882.36,
+      "e": 886.75,
+      "text": "contender was L. Siccius Dentatus, which different Dentatus from the one before.",
+      "ko": "후보 중 하나는 루키우스 시키우스 덴타투스예요. 아까 나온 덴타투스랑은 다른 사람입니다.",
+      "context": "루키우스 시키우스 덴타투스(Lucius Siccius Dentatus)는 '로마의 아킬레우스'라 불린 공화정 초기의 전설적 용사로, 앞서 '이빨을 갖고 태어난' 인물로 언급된 마니우스 쿠리우스 덴타투스와는 다른 인물이다."
+    },
+    {
+      "s": 886.76,
+      "e": 891.55,
+      "text": "He fought in 120 battles, gaining 45 scars on the front of his body, yet none",
+      "ko": "그는 120번의 전투를 치르면서 몸 앞쪽에는 45개의 흉터를 얻었지만, 등에는"
+    },
+    {
+      "s": 891.56,
+      "e": 895.19,
+      "text": "on the back. What does that tell you? He was also the most decorated warrior,",
+      "ko": "단 하나도 없었죠. 이게 뭘 뜻할까요? 그는 또한 가장 많은 훈장을 받은 전사로,"
+    },
+    {
+      "s": 895.2,
+      "e": 898.51,
+      "text": "receiving 18 victor spears, 25 pendants,",
+      "ko": "총 승리의 창 18개, 펜던트 25개,"
+    },
+    {
+      "s": 898.52,
+      "e": 905.19,
+      "text": "83 torques, 160 bracelets, 26 crowns, a fist of money, 10 prisoners, and 20 oxen",
+      "ko": "목걸이 83개, 팔찌 160개, 왕관 26개, 돈 한 주먹, 포로 10명, 그리고 황소 20마리를"
+    },
+    {
+      "s": 905.2,
+      "e": 909.11,
+      "text": "in total. The award for biggest genius, in my opinion, goes to Homer. I mean,",
+      "ko": "받았답니다. 제 생각에 '최고의 천재' 상은 호메로스에게 줘야 해요. 아니,"
+    },
+    {
+      "s": 909.12,
+      "e": 912.27,
+      "text": "have you read his stuff? Come on. Alexander the Great knew it. Among the",
+      "ko": "그 사람 작품 읽어보셨어요? 장난 아니잖아요. 알렉산더 대왕도 그걸 알았죠. 그가 다리우스 왕에게서"
+    },
+    {
+      "s": 912.28,
+      "e": 916.35,
+      "text": "spoils he took from King Darius was one of the most ornate boxes he'd ever seen.",
+      "ko": "빼앗은 전리품 중에 평생 본 것 중 가장 화려한 상자가 하나 있었어요."
+    },
+    {
+      "s": 916.36,
+      "e": 920.47,
+      "text": "It was originally full of perfume, and Alexander was like, \"Ugh, I'm a warrior.",
+      "ko": "원래는 향수가 가득 들어 있었는데, 알렉산더가 이러는 거예요. \"으, 난 전사라고."
+    },
+    {
+      "s": 920.48,
+      "e": 925.47,
+      "text": "I don't wear perfume. But my god, what a beautiful box. There's only one thing",
+      "ko": "향수 따윈 안 뿌려. 하지만 세상에, 상자 진짜 예쁘네. 이런 상자에"
+    },
+    {
+      "s": 925.48,
+      "e": 929.31,
+      "text": "suitable for a box like this. I'm putting Homer's poems in it. The most",
+      "ko": "어울리는 물건은 딱 하나뿐이지. 여기에 호메로스의 시집을 넣겠어.\" 행복한 삶을 위한"
+    },
+    {
+      "s": 929.32,
+      "e": 933.35,
+      "text": "useful rules for a happy life were uttered by a man named Chilon. He kept",
+      "ko": "가장 유용한 규칙은 킬론이라는 사람이 말했어요. 그는 아주"
+    },
+    {
+      "s": 933.36,
+      "e": 937.23,
+      "text": "it simple. There are only three. Know yourself, don't be greedy, and don't get",
+      "ko": "심플하게 갔죠. 딱 세 개예요. 너 자신을 알라, 욕심부리지 마라, 그리고"
+    },
+    {
+      "s": 937.24,
+      "e": 941.43,
+      "text": "into debt and lawsuits. That guy literally died of joy. So, clearly he was onto",
+      "ko": "빚과 소송에 휘말리지 마라. 그 양반 말년에 기쁨에 겨워 죽었거든요. 그러니 뭔가",
+      "context": "고대 그리스 7현인 중 한 명인 스파르타의 킬론(Chilon)이 남긴 세 가지 교훈 중 하나가 '빚과 소송을 피하라'였다. 기쁨에 겨워 죽었다는 이야기는 아들이 올림픽에서 우승하자 너무 기뻐하다 숨을 거둔 일화를 가리킨다."
+    },
+    {
+      "s": 941.44,
+      "e": 945.91,
+      "text": "something. Now, you may be asking, Pliny, who is the best guy? Well, the",
+      "ko": "진리를 깨달았던 게 분명해요. 자, 여러분은 물을지도 모르죠. \"플리니우스, 그래서 최고의 남자는 누군데요?\""
+    },
+    {
+      "s": 945.92,
+      "e": 949.99,
+      "text": "answer is Scipio Nasica. Out of every guy, he was declared the best. The",
+      "ko": "정답은 스키피오 나시카입니다. 모든 남자 중에 그가 최고로 선언됐어요.",
+      "context": "스키피오 나시카(Scipio Nasica)는 로마 원로원이 선서를 걸고 투표해 '로마에서 가장 선량한 사람'으로 공식 선정한 인물이다. 뒤의 'he's him'은 스포츠나 인터넷 밈에서 '그가 바로 진정한 일인자(본좌)다'라고 추켜세울 때 쓰는 영어권 슬랭이다."
+    },
+    {
+      "s": 950.0,
+      "e": 953.71,
+      "text": "Senate took a vote on it under oath. They were like, yep, he's him. He later",
+      "ko": "원로원이 맹세까지 하고 투표로 결정했거든요. 다들 \"ㅇㅇ 쟤가 그분임\" 이랬죠. 그는 훗날"
+    },
+    {
+      "s": 953.72,
+      "e": 959.15,
+      "text": "died in exile. The greatest act of affection for another human was committed in Rome by a lower-class",
+      "ko": "망명지에서 죽었습니다. 타인을 향한 가장 위대한 애정의 행동은 로마의 한 하층민"
+    },
+    {
+      "s": 959.16,
+      "e": 964.59,
+      "text": "woman. She had recently given birth and started periodically visiting her mother, who was in jail. Whenever she",
+      "ko": "여성이 보여주었어요. 그녀는 갓 출산한 몸으로 감옥에 갇힌 어머니를 주기적으로 면회하기 시작했죠. 그녀가"
+    },
+    {
+      "s": 964.6,
+      "e": 967.83,
+      "text": "went, the guards would search her to make sure she wasn't smuggling in food",
+      "ko": "갈 때마다 간수들은 어머니에게 줄 음식을 몰래 들여오는 건 아닌지 몸수색을"
+    },
+    {
+      "s": 967.84,
+      "e": 971.75,
+      "text": "for her mom. Turns out, she found a way around this policy. It was eventually",
+      "ko": "하곤 했어요. 알고 보니 그녀는 이 규정을 우회할 방법을 찾아냈더라고요. 결국 나중에"
+    },
+    {
+      "s": 971.76,
+      "e": 977.99,
+      "text": "discovered that every visit, she would nourish her own mother with the milk of her breast.",
+      "ko": "면회 올 때마다 자기 모유를 먹여 어머니를 연명시켰다는 게 밝혀졌답니다."
+    },
+    {
+      "s": 978.0,
+      "e": 982.35,
+      "text": "So, the jailer said, look, this is a crazy thing to do for anyone, let alone",
+      "ko": "그래서 간수가 말했지. \"이봐, 이건 일반인한테도 미친 짓인데 하물며"
+    },
+    {
+      "s": 982.36,
+      "e": 985.51,
+      "text": "a prisoner. There must have been some kind of mistake here. No woman who is",
+      "ko": "죄수한테 이러다니. 뭔가 착오가 있었던 게 분명해. 이렇게까지"
+    },
+    {
+      "s": 985.52,
+      "e": 989.55,
+      "text": "this dearly loved can possibly be evil. So, you know what? You're free to go.",
+      "ko": "지극한 사랑을 받는 여자가 악할 리가 없잖아. 그러니까 있잖아? 풀려나도 좋아.\""
+    },
+    {
+      "s": 989.56,
+      "e": 993.47,
+      "text": "One of the greatest physicians to ever live was Asclepiades of Prusa. He was",
+      "ko": "역사상 가장 위대한 의사 중 한 명은 프루사의 아스클레피아데스였어. 그는"
+    },
+    {
+      "s": 993.48,
+      "e": 997.39,
+      "text": "famous for figuring out a way to cure diseases using wine. One time during a",
+      "ko": "와인으로 병을 치료하는 방법을 알아낸 걸로 유명했지. 한 번은"
+    },
+    {
+      "s": 997.4,
+      "e": 1001.27,
+      "text": "funeral, the body was getting loaded onto the pyre, when suddenly Asclepiades",
+      "ko": "장례식 중에 시신이 화장용 장작더미에 올려지고 있었는데, 갑자기 아스클레피아데스가"
+    },
+    {
+      "s": 1001.28,
+      "e": 1005.51,
+      "text": "broke in. He goes, hold up, step aside, I got this. Ended up saving his life.",
+      "ko": "난입했어. 그가 말하길, \"잠깐 스톱, 비켜봐, 이건 내가 맡는다.\" 그러더니 결국 그 사람을 살려냈지."
+    },
+    {
+      "s": 1005.52,
+      "e": 1009.55,
+      "text": "Asclepiades was so confident in his own abilities, he made a bet with fate,",
+      "ko": "아스클레피아데스는 자기 실력에 어찌나 자신이 넘쳤는지 운명과 내기를 걸고"
+    },
+    {
+      "s": 1009.56,
+      "e": 1013.59,
+      "text": "publicly declaring, right, if I ever so much as get sick, I will stop practicing",
+      "ko": "공개적으로 선언했어. \"좋아, 내가 단 한 번이라도 병에 걸리기만 하면, 난 평생"
+    },
+    {
+      "s": 1013.6,
+      "e": 1017.59,
+      "text": "medicine forever. He won his wager, for he met his death at an extreme old age",
+      "ko": "의술을 접겠다.\" 결국 그는 내기에서 이겼지. 아주 고령의 나이에"
+    },
+    {
+      "s": 1017.6,
+      "e": 1021.23,
+      "text": "by falling downstairs. But, forget all these upper crusts. How about the",
+      "ko": "계단에서 굴러떨어져 죽었거든. 하지만 이 상류층 양반들 얘기는 다 집어치우고,"
+    },
+    {
+      "s": 1021.24,
+      "e": 1026.91,
+      "text": "greatest slave? By virtue of the market, this can actually be answered quantitatively. Such a distinction goes",
+      "ko": "최고의 노예는 어땠을까? 시장의 덕분으로, 이건 실제로 수치로 답을 낼 수 있어. 그 영예는"
+    },
+    {
+      "s": 1026.92,
+      "e": 1031.39,
+      "text": "to a grammarian by the name of Daphnis, who sold for a price of 700,000",
+      "ko": "다프니스라는 이름의 문법학자에게 돌아갔는데, 무려 70만"
+    },
+    {
+      "s": 1031.4,
+      "e": 1035.59,
+      "text": "sesterces. Same sidebar, based on prices from around Pliny's time, And equivalent",
+      "ko": "세스테르티우스에 팔렸거든. 잠깐 곁다리로, 플리니우스 시절 물가 기준으로 보면, 이건 대충"
+    },
+    {
+      "s": 1035.6,
+      "e": 1042.47,
+      "text": "to around 1,400 donkeys or 1.4 million loaves of bread. Some comic actors nowadays have technically gone for",
+      "ko": "당나귀 1,400마리나 빵 140만 덩어리에 맞먹는 가치야. 요즘 희극 배우 몇몇은 이론상으로는"
+    },
+    {
+      "s": 1042.48,
+      "e": 1045.95,
+      "text": "higher prices, but they all buy their own freedom, so that doesn't count. It's",
+      "ko": "더 비싼 값에 팔리기도 했지만, 걔넨 다 자기 자유를 자기 돈으로 사니까 그건 노카운트야. 자기"
+    },
+    {
+      "s": 1045.96,
+      "e": 1049.31,
+      "text": "their own life. Of course, they pay above MSRP. Anyway, here's the real",
+      "ko": "목숨값이잖아. 당연히 권장소비자가격(MSRP)보다 웃돈을 얹어 주겠지. 어쨌든, 진짜 질문은 이거야.",
+      "context": "'MSRP'는 제조사 권장소비자가격(Manufacturer's Suggested Retail Price)의 약자다. 유명 희극 배우 노예들이 자신의 자유를 되사기 위해 몸값을 치를 때 정가보다 비싼 웃돈을 내는 상황을 현대 쇼핑 용어로 비꼰 유머다."
+    },
+    {
+      "s": 1049.32,
+      "e": 1053.87,
+      "text": "question. Who is the happiest person to ever live? Happiness is so subjective",
+      "ko": "역사상 가장 행복한 사람은 누구였을까? 행복이란 건 너무 주관적이라서"
+    },
+    {
+      "s": 1053.88,
+      "e": 1058.11,
+      "text": "that it's hard to get a definite answer here. Actually, you know what? Never mind.",
+      "ko": "여기서 확실한 답을 얻기가 힘들어. 사실, 있잖아? 신경 꺼."
+    },
+    {
+      "s": 1058.12,
+      "e": 1061.43,
+      "text": "Trick question. Nobody on Earth is happy. Even somebody who gets whatever",
+      "ko": "함정 질문이야. 이 세상에 행복한 사람은 아무도 없어. 자기가 원하는 걸 뭐든 다 얻는 사람조차도"
+    },
+    {
+      "s": 1061.44,
+      "e": 1064.83,
+      "text": "he wants would be constantly haunted by the fear of losing it, and someday he",
+      "ko": "그걸 잃을지도 모른다는 두려움에 끊임없이 시달릴 테고, 언젠간 실제로"
+    },
+    {
+      "s": 1064.84,
+      "e": 1068.35,
+      "text": "will. The Thracians in their vanity thought up a way to calculate their",
+      "ko": "잃게 될 테니까. 트라키아인들은 허영심에 쩔어서 자기들의 전반적인 행복도를 계산하는"
+    },
+    {
+      "s": 1068.36,
+      "e": 1072.15,
+      "text": "overall happiness. At the end of each day, they'd put a pebble in a jar. On a",
+      "ko": "방법을 고안해 냈어. 매일 하루가 끝날 때마다 항아리에 조약돌을 하나씩 넣는 거야."
+    },
+    {
+      "s": 1072.16,
+      "e": 1075.39,
+      "text": "good day, they'd put a white one, and on a bad day, they'd put a black one. Then",
+      "ko": "좋은 날에는 흰 돌을, 나쁜 날에는 검은 돌을 넣었지. 그런 다음"
+    },
+    {
+      "s": 1075.4,
+      "e": 1079.47,
+      "text": "they'd look back and say, \"Hey, I had six times as many good days this week as",
+      "ko": "되돌아보면서 이렇게 말하곤 했어. \"이봐, 이번 주엔 나쁜 날보다 좋은 날이 여섯 배나 많았으니,"
+    },
+    {
+      "s": 1079.48,
+      "e": 1083.47,
+      "text": "bad ones, so I must be a happy person after all.\" This man is lying to",
+      "ko": "난 역시 행복한 사람이 틀림없어.\" 이 인간은 자기 자신을 속이고 있는 거야."
+    },
+    {
+      "s": 1083.48,
+      "e": 1087.03,
+      "text": "himself. Let's take a closer look at the days in question, all right? Monday",
+      "ko": "문제의 그 날들을 좀 더 자세히 들여다보자고, 알겠지? 월요일부터"
+    },
+    {
+      "s": 1087.04,
+      "e": 1091.79,
+      "text": "through Saturday, I ate some olives, and they were good. Sunday, my dog died.",
+      "ko": "토요일까지는 올리브를 좀 먹었는데 맛있었어. 일요일엔 내 개가 죽었지."
+    },
+    {
+      "s": 1091.8,
+      "e": 1095.31,
+      "text": "These things don't balance each other out. That's still a net negative. Up to",
+      "ko": "이런 일들이 서로 상쇄되진 않아. 그래 봐야 여전히 마이너스라고. 현재까지도,"
+    },
+    {
+      "s": 1095.32,
+      "e": 1099.15,
+      "text": "the present day, only one person has had the nerve to give himself the last name",
+      "ko": "자기 성에다 '행복한'이라는 이름을 붙일 배짱을 부린 사람은 딱 한 명뿐인데,"
+    },
+    {
+      "s": 1099.16,
+      "e": 1102.87,
+      "text": "of happy, and that was L. Sulla. You know, the guy who marched on Rome,",
+      "ko": "바로 술라야. 알지, 로마로 진군해서",
+      "context": "루키우스 코르넬리우스 술라(L. Sulla)는 기원전 1세기 로마에서 내전을 일으켜 무력으로 독재관이 된 인물이다. 스스로에게 '행운아/행복한 자'라는 뜻의 별칭 펠릭스(Felix)를 붙였는데, 샘은 이를 비판한 뒤 'Owned(완전 발렸네/꼴좋다)'라는 인터넷 슬랭으로 마무리한다."
+    },
+    {
+      "s": 1102.88,
+      "e": 1107.71,
+      "text": "revived the dictatorship, and murdered thousands of his fellow citizens to consolidate his power. If that's where",
+      "ko": "독재정치를 부활시키고, 권력을 공고히 하려고 자국민 수천 명을 학살한 그 놈 말이야. 네 행복의"
+    },
+    {
+      "s": 1107.72,
+      "e": 1113.87,
+      "text": "you derive your happiness from, you're a disgrace. Honestly, we should call him unhappy. Owned. Also, he died",
+      "ko": "원천이 고작 그딴 데 있다면 넌 수치스러운 놈이지. 솔직히 걘 '불행한 놈'이라고 불러야 해. 참교육 완료. 게다가 걘"
+    },
+    {
+      "s": 1113.88,
+      "e": 1118.11,
+      "text": "of flesh rot, deservedly, so, you know, didn't last forever. On the topic of",
+      "ko": "살이 썩어 문드러져서 죽었어. 인과응보지. 그러니까 뭐, 영원하진 못했다는 거지. 행복"
+    },
+    {
+      "s": 1118.12,
+      "e": 1121.63,
+      "text": "happiness, one time, King Gyges, the most powerful man in the world at the",
+      "ko": "얘기가 나온 김에 말인데, 한 번은 당시 세상에서 가장 막강한 권력자였던 기게스 왕이"
+    },
+    {
+      "s": 1121.64,
+      "e": 1128.15,
+      "text": "time, asked the Oracle at Delphi if anyone was happier than himself. The Oracle said, \"Yeah, Aglaus.\" Who?",
+      "ko": "델포이 신탁에게 자기보다 더 행복한 사람이 있냐고 물었어. 신탁이 말하길, \"응, 아글라우스.\" 누구?",
+      "context": "델포이 신탁(Oracle at Delphi)은 고대 그리스 세계에서 가장 권위 있던 아폴론 신전의 예언소이며, 기게스(Gyges)는 리디아의 부강한 왕이었다. 신탁이 가장 행복한 사람으로 지목한 아글라우스가 살던 아르카디아(Arcadia)는 목가적 이상향의 대명사로 쓰이며, 뒤의 'just vibing'은 근심 없이 자기만의 여유를 즐긴다는 뜻의 영어 슬랭이다."
+    },
+    {
+      "s": 1128.16,
+      "e": 1131.91,
+      "text": "\"Aglaus. He's an old guy in Arcadia with a small farm that he never leaves, cuz",
+      "ko": "\"아글라우스. 아르카디아에 사는 노인네인데, 작은 농장에서 한 발짝도 안 나가. 왜냐하면"
+    },
+    {
+      "s": 1131.92,
+      "e": 1134.95,
+      "text": "why would he? Look at him, he's just vibing.\" Let's circle back to human",
+      "ko": "나갈 이유가 없거든. 저 양반 좀 봐, 그냥 유유자적하고 있잖아.\" 자, 다시 인간의"
+    },
+    {
+      "s": 1134.96,
+      "e": 1138.79,
+      "text": "lifespans. What single person lived the longest? There's a bunch of ancient",
+      "ko": "수명 얘기로 돌아가 보자. 단일 인물 중 가장 오래 산 사람은 누굴까? 150년에서 800년까지 살았다고"
+    },
+    {
+      "s": 1138.8,
+      "e": 1143.15,
+      "text": "kings that are claimed to have lived anywhere from 150 to 800 years, but",
+      "ko": "주장되는 고대 왕들이 수두룩하긴 한데,"
+    },
+    {
+      "s": 1143.16,
+      "e": 1146.27,
+      "text": "personally, I think it's all a load of crap. For one thing, different nations",
+      "ko": "개인적으론 다 개소리라고 생각해. 우선, 나라마다"
+    },
+    {
+      "s": 1146.28,
+      "e": 1151.19,
+      "text": "have different ways of counting years. The Arcadians actually counted each season as a whole year, so they're",
+      "ko": "햇수를 세는 방식이 제각각이거든. 아르카디아인들은 실제로 계절 하나를 온전한 1년으로 쳤으니까 이건"
+    },
+    {
+      "s": 1151.2,
+      "e": 1154.59,
+      "text": "cheating. In Egypt, they count each cycle of the moon as a year just so they",
+      "ko": "치트키지. 이집트에선 달의 주기 한 번을 1년으로 쳐. 그래야"
+    },
+    {
+      "s": 1154.6,
+      "e": 1157.87,
+      "text": "can be like, \"Yeah, the pharaoh lived to be a thousand.\" Forget all that. Let's",
+      "ko": "\"응, 파라오께서 천 살까지 사셨어\" 하고 뻐길 수 있으니까. 그런 건 다 집어치우고,"
+    },
+    {
+      "s": 1157.88,
+      "e": 1161.79,
+      "text": "look at some actual verifiable info here. Among Romans, the highest on",
+      "ko": "실제로 검증 가능한 정보를 좀 보자고. 로마인들 중에서 기록상 최고령은"
+    },
+    {
+      "s": 1161.8,
+      "e": 1166.55,
+      "text": "record is one T. Fullonius who made it to 150. Besides him, there's a bunch of",
+      "ko": "T. 풀로니우스라는 사람인데 150세까지 살았어. 그 사람 외에도",
+      "context": "티투스 풀로니우스(T. Fullonius)는 《박물지》의 인구조사 기록에서 150세까지 살았다고 전하는 볼로냐 출신 로마인이다."
+    },
+    {
+      "s": 1166.56,
+      "e": 1169.59,
+      "text": "folks who have made it at least a handful of years past a hundred. Mostly",
+      "ko": "100세를 겨우 몇 년 넘긴 사람들은 꽤 많아. 대부분"
+    },
+    {
+      "s": 1169.6,
+      "e": 1173.87,
+      "text": "senators and nobles. One mime. She was even still performing at the triple",
+      "ko": "원로원 의원이나 귀족들이지. 마임 배우도 한 명 있었어. 심지어 세 자릿수 나이에도 여전히"
+    },
+    {
+      "s": 1173.88,
+      "e": 1178.07,
+      "text": "digit mark. But even in these cases, the gift of life is all too brief. The years",
+      "ko": "무대에 서고 있었대. 하지만 이런 경우조차도, 생명의 선물은 너무나도 짧아."
+    },
+    {
+      "s": 1178.08,
+      "e": 1181.83,
+      "text": "alone are misleading. We spend half of it asleep for one. Our years as a baby",
+      "ko": "햇수만 따지는 건 사람을 오도하는 거야. 우선 우리는 인생의 절반을 자느라 보내잖아. 아기 시절은"
+    },
+    {
+      "s": 1181.84,
+      "e": 1185.03,
+      "text": "don't count. We don't know what the hell's going on. Also, being old sucks",
+      "ko": "치지도 않아. 도대체 무슨 일이 돌아가는지 알지도 못하니까. 게다가 늙는 건 너무"
+    },
+    {
+      "s": 1185.04,
+      "e": 1187.95,
+      "text": "so bad that we shouldn't count that, either. Honestly, the best thing a guy",
+      "ko": "엿 같아서 그것도 세면 안 돼. 솔직히, 인간이 바랄 수 있는 최선은"
+    },
+    {
+      "s": 1187.96,
+      "e": 1192.03,
+      "text": "can hope for is to die young. Otherwise, he has to watch himself lose his senses,",
+      "ko": "젊어서 죽는 거야. 안 그러면 자기 감각과, 힘과, 이빨과,"
+    },
+    {
+      "s": 1192.04,
+      "e": 1196.31,
+      "text": "his strength, his teeth, his GI tract. That's not living, that's decaying. But",
+      "ko": "소화기관이 망가져 가는 걸 지켜봐야 하거든. 그건 사는 게 아니라 썩어 가는 거지. 하지만"
+    },
+    {
+      "s": 1196.32,
+      "e": 1199.51,
+      "text": "death comes for us all, and there are plenty of signs that a patient's death",
+      "ko": "죽음은 우리 모두에게 찾아오고, 환자의 죽음이 임박했다는 징후는 아주 많아."
+    },
+    {
+      "s": 1199.52,
+      "e": 1202.99,
+      "text": "is imminent. One is if the patient carefully folds the edge of their bed",
+      "ko": "하나는 환자가 침대 시트 끝자락을 조심스럽게 접는 거야."
+    },
+    {
+      "s": 1203.0,
+      "e": 1207.75,
+      "text": "sheet. If they're hard to wake up, that's another bad sign. There's involuntary discharges, and I won't",
+      "ko": "깨우기 힘든 것도 또 다른 나쁜 징후지. 불수의적인 분비물 배출도 있는데, 자세한 설명은"
+    },
+    {
+      "s": 1207.76,
+      "e": 1211.51,
+      "text": "elaborate. But the biggest signs are an irregular and feeble pulse, and also",
+      "ko": "생략할게. 하지만 가장 큰 징후는 불규칙하고 미약한 맥박, 그리고"
+    },
+    {
+      "s": 1211.52,
+      "e": 1214.87,
+      "text": "just kind of looking a certain way. All things considered, though, it's actually",
+      "ko": "그냥 뭔가 묘하게 그런 낌새가 보이는 거야. 하지만 다 따져봐도, 어떤 사람이"
+    },
+    {
+      "s": 1214.88,
+      "e": 1218.79,
+      "text": "pretty difficult to say for sure if a person is really dead. A consul named",
+      "ko": "진짜로 죽었는지 확실히 말하기란 사실 꽤 어려워. 아비올라라는 이름의 집정관은"
+    },
+    {
+      "s": 1218.8,
+      "e": 1222.55,
+      "text": "Aviola once came back to life right in the middle of his own cremation, and the",
+      "ko": "한 번은 자기 화장식 한복판에서 다시 살아났는데,"
+    },
+    {
+      "s": 1222.56,
+      "e": 1226.59,
+      "text": "flames were so violent that all anyone could do was watch. Sometimes the soul",
+      "ko": "불길이 너무 거세서 사람들이 할 수 있는 거라곤 지켜보는 것뿐이었어. 때로는 영혼이"
+    },
+    {
+      "s": 1226.6,
+      "e": 1230.39,
+      "text": "leaves the body for an extended period of time and returns after. This was the",
+      "ko": "몸을 오랫동안 떠났다가 나중에 돌아오기도 해. 클라조메나이의"
+    },
+    {
+      "s": 1230.4,
+      "e": 1234.27,
+      "text": "case of one Hermotinus of Clazomenae, whose soul would just dip for a while,",
+      "ko": "헤르모티누스라는 사람 경우가 그랬는데, 그 사람 영혼은 그냥 잠시 외출을 나가서"
+    },
+    {
+      "s": 1234.28,
+      "e": 1238.15,
+      "text": "wandering far off lands while his body laid lifeless. Then he'd wake up with",
+      "ko": "몸이 죽은 듯 누워 있는 동안 먼 나라들을 떠돌아다녔대. 그러고 나면 깨어나서 자기가 다녀온 곳에 대한"
+    },
+    {
+      "s": 1238.16,
+      "e": 1241.51,
+      "text": "all kinds of news about the places he visited. There was also once a boy who",
+      "ko": "온갖 소식을 들려주곤 했지. 또 한 번은 어떤 소년이"
+    },
+    {
+      "s": 1241.52,
+      "e": 1245.63,
+      "text": "took a nap in a cave and woke up to find himself in a much different world. Turns",
+      "ko": "동굴에서 낮잠을 자고 깨어났더니 완전히 달라진 세상을 마주한 적도 있어. 알고 보니"
+    },
+    {
+      "s": 1245.64,
+      "e": 1250.03,
+      "text": "out he had slept for 57 years. There are tons of other stories floating around",
+      "ko": "57년 동안이나 자버린 거지. 잠깐 살아났다가 다시 죽었다는 식의"
+    },
+    {
+      "s": 1250.04,
+      "e": 1253.55,
+      "text": "about people briefly coming back to life and dying again, but you know most of",
+      "ko": "떠도는 이야기들은 엄청나게 많지만, 사실 대부분이 지어낸 얘기인 거 알지? 왜냐하면"
+    },
+    {
+      "s": 1253.56,
+      "e": 1256.95,
+      "text": "them are made up cuz they usually go something like this, right? Uh yeah, I",
+      "ko": "보통 이런 식으로 흘러가거든. \"어, 그래, 내가 죽은 형이랑 단둘이 있었는데"
+    },
+    {
+      "s": 1256.96,
+      "e": 1260.87,
+      "text": "was alone with my dead brother when he got up and clapped his hands and told me",
+      "ko": "갑자기 벌떡 일어나서 박수를 치더니 자기 장례식은 어떻게 치러야 하고"
+    },
+    {
+      "s": 1260.88,
+      "e": 1264.75,
+      "text": "exactly how his funeral should go and where he hid his gold, and also he made",
+      "ko": "금괴는 어디 숨겼는지 정확히 알려줬어. 아, 그리고 나한테 전 재산"
+    },
+    {
+      "s": 1264.76,
+      "e": 1268.11,
+      "text": "me the the heir of his estate. Anyway, the best kind of death to have is a",
+      "ko": "상속자 자리도 물려줬대.\" 어쨌든, 가장 좋은 죽음은"
+    },
+    {
+      "s": 1268.12,
+      "e": 1271.95,
+      "text": "sudden one, and thankfully, that's a fairly common and natural occurrence.",
+      "ko": "돌연사고, 다행히도 그건 꽤 흔하고 자연스러운 현상이야."
+    },
+    {
+      "s": 1271.96,
+      "e": 1275.51,
+      "text": "Plenty of people have died of joy, like that Chilon guy I mentioned earlier. There",
+      "ko": "아까 내가 언급했던 그 킬론이란 사람처럼 기쁨에 겨워 죽은 사람들도 많아."
+    },
+    {
+      "s": 1275.52,
+      "e": 1279.47,
+      "text": "was once a professor of logic named Diodorus who couldn't immediately answer",
+      "ko": "한 번은 디오도로스라는 논리학 교수가 있었는데, 친구가 던진 까다로운 질문에 바로 답을 못 해서"
+    },
+    {
+      "s": 1279.48,
+      "e": 1284.95,
+      "text": "a tricky question his friend posed and subsequently died of embarrassment. Plenty more die without any apparent",
+      "ko": "그만 쪽팔려서 죽어버렸대. 아무런 뚜렷한 원인도 없이"
+    },
+    {
+      "s": 1284.96,
+      "e": 1288.27,
+      "text": "cause at all, just going about their day. I've got a bunch of examples here",
+      "ko": "그냥 일상생활을 하다가 죽는 사람은 훨씬 더 많지. 여기 사례들이 한가득 있는데,"
+    },
+    {
+      "s": 1288.28,
+      "e": 1293.95,
+      "text": "of guys dying while putting on their shoes, after giving a speech, after stubbing their toe, while applying",
+      "ko": "신발을 신다가 죽은 사람, 연설을 마친 직후, 발가락을 찧은 뒤, 환자 눈에"
+    },
+    {
+      "s": 1293.96,
+      "e": 1298.11,
+      "text": "ointment to their patient's eye, while reaching for cake, while eating an egg,",
+      "ko": "연고를 바르다가, 케이크에 손을 뻗다가, 달걀을 먹다가,"
+    },
+    {
+      "s": 1298.12,
+      "e": 1301.95,
+      "text": "while having sex. It can happen at any time. And after that, it's time to",
+      "ko": "섹스를 하다가 죽은 사람들까지 있어. 언제든지 일어날 수 있는 일이야. 그리고 그다음엔, 시신을"
+    },
+    {
+      "s": 1301.96,
+      "e": 1305.55,
+      "text": "dispose of the body. As you've probably gathered, we burn bodies in Rome",
+      "ko": "처리할 시간이야. 아마 눈치챘겠지만, 요즘 우리 로마에선 시신을 태워."
+    },
+    {
+      "s": 1305.56,
+      "e": 1309.15,
+      "text": "nowadays. It used to be that we'd bury people, but during the foreign wars, a",
+      "ko": "예전엔 사람들을 땅에 묻곤 했는데, 해외 원정 전쟁 중에"
+    },
+    {
+      "s": 1309.16,
+      "e": 1312.79,
+      "text": "lot of guys got dug up, which nobody wants to get dug up, you know? So, we",
+      "ko": "수많은 시신이 파헤쳐졌거든. 누구든 파헤쳐지고 싶진 않잖아, 안 그래? 그래서 우린"
+    },
+    {
+      "s": 1312.8,
+      "e": 1316.59,
+      "text": "switched to cremation. Anyway, so here we stand at the end of man's journey",
+      "ko": "화장으로 바꿨어. 어쨌든, 이제 우리는 인생이라는 인간의 여정 끝에 서 있어."
+    },
+    {
+      "s": 1316.6,
+      "e": 1321.59,
+      "text": "through life. Only one question remains. What happens after we die? I'll give it",
+      "ko": "딱 하나의 질문만 남았지. 우리가 죽고 나면 어떻게 될까? 돌직구로 말해 줄게."
+    },
+    {
+      "s": 1321.6,
+      "e": 1325.63,
+      "text": "to you straight. We go back to the same place as before we were born. Pure",
+      "ko": "우리는 태어나기 전과 똑같은 곳으로 돌아가. 순수한"
+    },
+    {
+      "s": 1325.64,
+      "e": 1329.39,
+      "text": "oblivion, that's it. Humans in their vanity have dreamt of all kinds of",
+      "ko": "망각(무의 세계), 그게 다야. 인간은 허영심에 빠져 사후세계에 대한 온갖 환상을 꿈꿔 왔어."
+    },
+    {
+      "s": 1329.4,
+      "e": 1336.23,
+      "text": "fantasies about the afterlife with the immortal souls or reincarnation or a second life as some shade underground.",
+      "ko": "불멸의 영혼이라든가, 환생이라든가, 지하 세계에서 망령으로 보내는 제2의 삶 같은 것들 말이지."
+    },
+    {
+      "s": 1336.24,
+      "e": 1339.43,
+      "text": "People will even pay honors to the spirits of the departed, like they're",
+      "ko": "심지어 사람들은 고인의 영혼에게 경의를 표하기도 해, 마치 그 사람들이 이제 무슨"
+    },
+    {
+      "s": 1339.44,
+      "e": 1343.43,
+      "text": "some kind of god now. But he he ain't even a guy anymore. It all stems from",
+      "ko": "신이라도 된 것처럼 말이야. 하지만 그 사람은 이제 사람조차 아닌걸. 이 모든 건"
+    },
+    {
+      "s": 1343.44,
+      "e": 1348.63,
+      "text": "the imaginations of people who are scared of nonexistence. Well, you shouldn't be. Matter of fact, it's the",
+      "ko": "존재하지 않게 되는 걸 두려워하는 사람들의 상상에서 비롯된 거야. 글쎄, 두려워할 필요 없어. 사실은 그게"
+    },
+    {
+      "s": 1348.64,
+      "e": 1353.15,
+      "text": "best case scenario. Nonexistence is as peaceful as it gets. And anyway, we got",
+      "ko": "최상의 시나리오거든. 무(無)의 상태는 더할 나위 없이 평화로워. 게다가 우리는"
+    },
+    {
+      "s": 1353.16,
+      "e": 1356.23,
+      "text": "enough to worry about in this life. There's no reason at all to get yourself",
+      "ko": "이생에서도 걱정할 거리가 차고 넘치잖아. 다음 생 때문에 공연히"
+    },
+    {
+      "s": 1356.24,
+      "e": 1359.63,
+      "text": "all worked up about the next one. So, thank you for joining me in this grand",
+      "ko": "혼자 열 올리고 걱정할 이유가 전혀 없어. 자, 인간 존재에 대한 이 장대한 투어에"
+    },
+    {
+      "s": 1359.64,
+      "e": 1363.23,
+      "text": "tour through human existence. Real quick, before I go, here's a giant list",
+      "ko": "함께해 줘서 고마워. 가기 전에 잠깐, 여기 모든 발명품과 발명가들의 거대한 목록이 있는데"
+    },
+    {
+      "s": 1363.24,
+      "e": 1368.39,
+      "text": "of every invention and their inventors in three dedicated chapters about the alphabet, barbers, and sundials for some",
+      "ko": "왠지 모르게 알파벳, 이발사, 그리고 해시계에 관한 전용 챕터가 세 개나 들어 있네."
+    },
+    {
+      "s": 1368.4,
+      "e": 1372.19,
+      "text": "reason. But that's all for now. See you next time on Book VIII, The Nature of",
+      "ko": "아무튼 오늘은 여기까지야. 다음 시간엔 8권, '육상 동물의 본성' 편에서 보자."
+    },
+    {
+      "s": 1372.2,
+      "e": 1378.44,
+      "text": "the Terrestrial Animals, which I will present eventually. Plenty out.",
+      "ko": "언젠가 올리겠지 뭐. 이상 플리니우스였다!"
+    }
+  ],
+  "dict": [
+    {
+      "key": "coming out",
+      "ko": "(책·영화 등이) 출간되다, 출시되다",
+      "note": "책, 음반, 영화 등이 세상에 새로 발표되거나 발매될 때 쓰는 일상 구동사. 여기서는 단편집 개정판 출간을 알릴 때 쓰임.",
+      "grammar": true,
+      "t": 1.68
+    },
+    {
+      "key": "hang out",
+      "ko": "어울리다, 함께 시간을 보내다",
+      "note": "격식 없이 편하게 만나 놀거나 시간을 보내다는 구어체 구동사.",
+      "grammar": true,
+      "t": 6.16
+    },
+    {
+      "key": "followed up on",
+      "ko": "(약속을) 이행하다, 후속 조치를 하다",
+      "note": "follow up on은 앞서 한 약속·계획·조사 등을 흐지부지 끝내지 않고 끝까지 이어 실행한다는 구동사.",
+      "grammar": true,
+      "t": 11.2
+    },
+    {
+      "key": "sequel",
+      "ko": "속편, 후속작",
+      "note": "이전 작품이나 영상의 뒤를 잇는 2편·후속편을 뜻함.",
+      "grammar": false,
+      "t": 15.04
+    },
+    {
+      "key": "Abridged",
+      "ko": "축약된, 요약판의",
+      "note": "방대한 원전을 핵심만 추려 짧게 줄인 판본을 가리키는 형용사.",
+      "grammar": false,
+      "t": 15.04
+    },
+    {
+      "key": "left off",
+      "ko": "(하던 일을) 중단하다, 멈추다",
+      "note": "책이나 시리즈에서 지난번에 어디까지 봤는지·다뤘는지 말할 때 자주 쓰는 구동사(leave off의 과거형).",
+      "grammar": true,
+      "t": 26.64
+    },
+    {
+      "key": "howdy",
+      "ko": "와, 진짜로, 세상에 (Boy, howdy)",
+      "note": "미국 남부식 구어 감탄사 'Boy, howdy'의 일부로, 앞의 말을 익살스럽고 과장되게 강조할 때 씀 ('진짜 엄청 읽었지').",
+      "grammar": true,
+      "t": 35.28
+    },
+    {
+      "key": "precisely",
+      "ko": "정확하게, 정밀하게",
+      "note": "오차 없이 딱 들어맞게 표시하거나 설명할 때 쓰는 부사.",
+      "grammar": false,
+      "t": 48.0
+    },
+    {
+      "key": "in relation to",
+      "ko": "~와 관련하여, ~에 비추어",
+      "note": "두 대상의 위치나 관계를 서로 비교·연결할 때 쓰는 전치사구.",
+      "grammar": true,
+      "t": 51.44
+    },
+    {
+      "key": "cartographer",
+      "ko": "지도 제작자",
+      "note": "지도를 전문적으로 그리는 사람. Pliny의 지리 서술을 비유하기 위해 등장.",
+      "grammar": false,
+      "t": 51.44
+    },
+    {
+      "key": "reconstruction",
+      "ko": "재구성, 복원",
+      "note": "원본을 바탕으로 똑같이 다시 만들어 내는 것.",
+      "grammar": false,
+      "t": 55.04
+    },
+    {
+      "key": "approximation",
+      "ko": "근사치, 비슷한 것",
+      "note": "정확히 일치하지는 않지만 거의 가까운 수치나 모습을 뜻함.",
+      "grammar": false,
+      "t": 65.72
+    },
+    {
+      "key": "even remotely",
+      "ko": "조금이라도, 아주 약간이라도",
+      "note": "주로 부정문이나 조건문, 강조 문맥에서 '아주 미세하게라도'라는 뉘앙스를 더함.",
+      "grammar": true,
+      "t": 69.24
+    },
+    {
+      "key": "believe you me",
+      "ko": "내 말 믿어, 정말이야",
+      "note": "believe me보다 한층 더 강조된 구어체 관용 표현으로, 화자의 경험상 틀림없음을 힘주어 말할 때 씀.",
+      "grammar": true,
+      "t": 74.64
+    },
+    {
+      "key": "skipping ahead",
+      "ko": "앞부분을 건너뛰다",
+      "note": "중간 내용을 생략하고 바로 다음 단계나 뒷부분으로 넘어갈 때 쓰는 구동사.",
+      "grammar": true,
+      "t": 78.2
+    },
+    {
+      "key": "on the other hand",
+      "ko": "반면에",
+      "note": "앞선 내용과 대조되는 다른 측면을 제시할 때 쓰는 핵심 연결 표현.",
+      "grammar": true,
+      "t": 78.2
+    },
+    {
+      "key": "gloriously",
+      "ko": "훌륭하게, 기막히게",
+      "note": "원래 '영광스럽게'라는 뜻이지만, 여기서는 '기막히게도 두서없는'처럼 반어적·익살적 강조로 쓰임.",
+      "grammar": false,
+      "t": 82.24
+    },
+    {
+      "key": "scatterbrained",
+      "ko": "정신없는, 두서없는",
+      "note": "생각이나 글의 구성이 체계 없이 이리저리 튀고 산만한 상태를 묘사하는 형용사.",
+      "grammar": false,
+      "t": 85.56
+    },
+    {
+      "key": "evaluation",
+      "ko": "평가",
+      "note": "어떤 대상의 가치나 신빙성을 따져 판단하는 것.",
+      "grammar": false,
+      "t": 88.84
+    },
+    {
+      "key": "disclaimer",
+      "ko": "사전 공지, 면책 조항",
+      "note": "본론에 들어가기 앞서 오해를 막기 위해 미리 밝혀 두는 주의사항이나 단서.",
+      "grammar": false,
+      "t": 92.32
+    },
+    {
+      "key": "plausible",
+      "ko": "그럴듯한, 타당한",
+      "note": "사실이거나 실제로 일어났을 법하다고 수긍이 가는 정도를 나타냄.",
+      "grammar": false,
+      "t": 103.76
+    },
+    {
+      "key": "dip into",
+      "ko": "(다른 선택지·비축분에) 손을 대다",
+      "note": "원래 살짝 담그다에서 유래해, 여기서는 기본 아이콘 외의 다른 평가 아이콘들을 꺼내 쓰겠다는 구어적 비유.",
+      "grammar": true,
+      "t": 107.52
+    },
+    {
+      "key": "dip",
+      "ko": "슬쩍 빠져나가다, 자리를 뜨다",
+      "note": "구어·슬랭으로 말없이 자리를 떠나거나 잠깐 사라진다는 뜻(영혼이 몸에서 빠져나가는 걸 유머러스하게 표현).",
+      "grammar": false,
+      "t": 107.52
+    },
+    {
+      "key": "First off",
+      "ko": "우선, 첫째로",
+      "note": "여러 이유나 항목을 나열할 때 첫 번째 포인트를 꺼내는 구어체 표현.",
+      "grammar": true,
+      "t": 127.48
+    },
+    {
+      "key": "the elements",
+      "ko": "자연환경, 비바람(악천후)",
+      "note": "복수형에 정관사 the를 붙여 추위·비·바람 같은 거친 자연 조건을 뜻함.",
+      "grammar": false,
+      "t": 132.0
+    },
+    {
+      "key": "hides",
+      "ko": "(동물의) 가죽",
+      "note": "동사의 '숨기다'가 아니라 명사로 쓰여 소·곰 같은 큰 동물의 두꺼운 가죽을 뜻함.",
+      "grammar": false,
+      "t": 137.6
+    },
+    {
+      "key": "pathetic",
+      "ko": "한심한, 초라한, 불쌍한",
+      "note": "갓 태어난 인간 아기의 무력하고 볼품없는 모습을 과장되게 묘사할 때 쓰임.",
+      "grammar": false,
+      "t": 143.04
+    },
+    {
+      "key": "narcissists",
+      "ko": "자기애가 강한 사람, 나르시시스트",
+      "note": "지나치게 자기중심적이고 자만심에 빠진 사람들.",
+      "grammar": false,
+      "t": 143.04
+    },
+    {
+      "key": "instinctive",
+      "ko": "본능적인",
+      "note": "학습하지 않고 타고난 감각이나 반응에 따른 것을 말함.",
+      "grammar": false,
+      "t": 148.64
+    },
+    {
+      "key": "navigate",
+      "ko": "헤쳐 나가다, 길을 찾다",
+      "note": "단순히 항해하다를 넘어, 세상을 살아가며 움직이고 적응한다는 비유적 의미로 자주 쓰임.",
+      "grammar": false,
+      "t": 152.12
+    },
+    {
+      "key": "be that",
+      "ko": "그것이 ~이든 간에",
+      "note": "whether it be ~가 도치·축약된 문어체 표현으로, 앞선 명사의 구체적 예시를 열거할 때 씀.",
+      "grammar": true,
+      "t": 152.12
+    },
+    {
+      "key": "weep",
+      "ko": "울다, 눈물을 흘리다",
+      "note": "cry보다 문어적이고 격식 있는 단어로, 여기서는 아기의 무력함을 과장하며 쓰임.",
+      "grammar": false,
+      "t": 155.68
+    },
+    {
+      "key": "better off",
+      "ko": "~하는 편이 더 낫다",
+      "note": "특정 상황이 현재나 다른 선택보다 더 유리하거나 바람직함을 뜻하는 관용 표현.",
+      "grammar": true,
+      "t": 159.96
+    },
+    {
+      "key": "barring that",
+      "ko": "그게 안 된다면, 그 밖에는",
+      "note": "앞선 조건이 성립하지 않을 경우 차선책을 제시하는 접속 표현.",
+      "grammar": true,
+      "t": 163.48
+    },
+    {
+      "key": "annihilated",
+      "ko": "전멸당한, 완전히 없어진",
+      "note": "흔적도 없이 철저히 파괴되거나 소멸되는 것을 뜻하는 강한 어휘.",
+      "grammar": false,
+      "t": 163.48
+    },
+    {
+      "key": "ambition",
+      "ko": "야망, 포부",
+      "note": "권력·성공·명예 등을 강하게 열망하는 마음.",
+      "grammar": false,
+      "t": 172.12
+    },
+    {
+      "key": "greed",
+      "ko": "탐욕",
+      "note": "필요 이상으로 재물이나 이익을 끝없이 원하는 욕심.",
+      "grammar": false,
+      "t": 172.12
+    },
+    {
+      "key": "grief",
+      "ko": "깊은 슬픔, 비탄",
+      "note": "특히 누군가를 잃었을 때 느끼는 무겁고 깊은 슬픔.",
+      "grammar": false,
+      "t": 172.12
+    },
+    {
+      "key": "superstition",
+      "ko": "미신",
+      "note": "과학적 근거 없이 믿는 초자연적인 징조나 관습.",
+      "grammar": false,
+      "t": 172.12
+    },
+    {
+      "key": "customs",
+      "ko": "관습, 풍습",
+      "note": "세관(customs)이 아니라, 특정 민족이나 사회가 대대로 지켜 온 생활 양식과 풍습을 뜻함.",
+      "grammar": false,
+      "t": 187.48
+    },
+    {
+      "key": "flesh",
+      "ko": "살, 육체",
+      "note": "동물의 고기(meat)와 달리, 사람이나 살아 있는 생물의 살·육신을 가리킬 때 주로 씀.",
+      "grammar": false,
+      "t": 190.92
+    },
+    {
+      "key": "cannibalism",
+      "ko": "식인 풍습",
+      "note": "인간이 인간의 살을 먹는 행위나 풍습.",
+      "grammar": false,
+      "t": 202.4
+    },
+    {
+      "key": "myriad",
+      "ko": "무수히 많은, 다채로운",
+      "note": "셀 수 없이 많고 다양한 대상을 격식 있게 수식하는 형용사.",
+      "grammar": false,
+      "t": 207.88
+    },
+    {
+      "key": "dwell",
+      "ko": "거주하다, 살다",
+      "note": "live보다 문어적이고 신화·역사 서술에 잘 어울리는 동사.",
+      "grammar": false,
+      "t": 211.6
+    },
+    {
+      "key": "wage war",
+      "ko": "전쟁을 벌이다",
+      "note": "전쟁을 일으켜 지속적으로 수행한다는 격식 있는 연어(collocation).",
+      "grammar": true,
+      "t": 211.6
+    },
+    {
+      "key": "hordes",
+      "ko": "엄청난 무리, (보물) 더미",
+      "note": "원래 '보물 더미'는 hoards지만 발음이 같은 hordes로 표기된 자막. 대량의 무리·더미를 뜻함.",
+      "grammar": false,
+      "t": 215.88
+    },
+    {
+      "key": "savage",
+      "ko": "야만적인, 사나운",
+      "note": "문명화되지 않고 거칠고 폭력적인 성향을 묘사하는 형용사.",
+      "grammar": false,
+      "t": 219.24
+    },
+    {
+      "key": "suffocate",
+      "ko": "질식하다",
+      "note": "숨을 쉬지 못해 죽거나 숨이 막히는 것.",
+      "grammar": false,
+      "t": 227.0
+    },
+    {
+      "key": "substance",
+      "ko": "물질",
+      "note": "특정한 물리적·화학적 성질을 가진 물질을 가리키는 명사.",
+      "grammar": false,
+      "t": 242.36
+    },
+    {
+      "key": "repelled",
+      "ko": "쫓겨난, 물리쳐진",
+      "note": "repel은 불쾌감이나 힘으로 상대(여기서는 뱀)를 가까이 오지 못하게 밀어낸다는 동사.",
+      "grammar": false,
+      "t": 249.84
+    },
+    {
+      "key": "adultery",
+      "ko": "간통, 불륜",
+      "note": "결혼한 사람이 배우자가 아닌 다른 사람과 성관계를 맺는 것.",
+      "grammar": false,
+      "t": 249.84
+    },
+    {
+      "key": "enchanters",
+      "ko": "마법사, 주술사",
+      "note": "주문을 걸거나 초자연적인 힘으로 남을 홀리는 사람.",
+      "grammar": false,
+      "t": 253.36
+    },
+    {
+      "key": "pupils",
+      "ko": "동공, 눈동자",
+      "note": "'학생'이 아니라 눈의 검은자위 한가운데 있는 동공을 뜻하는 다의어.",
+      "grammar": false,
+      "t": 253.36
+    },
+    {
+      "key": "spleen",
+      "ko": "비장",
+      "note": "면역과 혈액 여과를 담당하는 복부 장기.",
+      "grammar": false,
+      "t": 264.52
+    },
+    {
+      "key": "cremated",
+      "ko": "화장된",
+      "note": "시신을 불에 태워 장례를 치르는 것(cremate의 과거/과거분사).",
+      "grammar": false,
+      "t": 268.24
+    },
+    {
+      "key": "consumed",
+      "ko": "(불에) 타버린, 삼켜진",
+      "note": "'소비하다' 외에도 불길이 무언가를 완전히 태워 없애버릴 때 문어체로 자주 쓰임.",
+      "grammar": false,
+      "t": 268.24
+    },
+    {
+      "key": "safekeeping",
+      "ko": "안전한 보관",
+      "note": "귀중한 물건을 잃어버리거나 손상되지 않도록 잘 간수해 두는 것.",
+      "grammar": false,
+      "t": 272.0
+    },
+    {
+      "key": "hopping",
+      "ko": "깡충깡충 뛰기",
+      "note": "한 발이나 두 발로 통통 뛰어다니는 동작.",
+      "grammar": false,
+      "t": 287.64
+    },
+    {
+      "key": "subsist",
+      "ko": "연명하다, 근근이 살아가다",
+      "note": "subsist on ~ 형태로 '무엇을 먹고 살다/버티다'라는 뜻으로 자주 쓰임.",
+      "grammar": false,
+      "t": 291.96
+    },
+    {
+      "key": "scented",
+      "ko": "향기가 나는",
+      "note": "꽃이나 뿌리처럼 은은하거나 강한 향이 배어 있는 상태.",
+      "grammar": false,
+      "t": 291.96
+    },
+    {
+      "key": "take a whiff",
+      "ko": "냄새를 한 번 킁킁 맡다",
+      "note": "whiff는 코끝을 스치는 한 줄기 냄새. 가볍게 냄새를 들이마신다는 구어체 표현.",
+      "grammar": true,
+      "t": 297.6
+    },
+    {
+      "key": "pungent",
+      "ko": "코를 찌르는, 자극적인",
+      "note": "냄새나 맛이 아주 강하고 매캐한 느낌을 나타내는 형용사.",
+      "grammar": false,
+      "t": 301.0
+    },
+    {
+      "key": "straight-up",
+      "ko": "대놓고, 완전히, 곧장",
+      "note": "군더더기 없이 바로, 말 그대로 ~해 버린다는 구어체 강조 부사.",
+      "grammar": false,
+      "t": 301.0
+    },
+    {
+      "key": "mere",
+      "ko": "고작, 겨우 ~에 불과한",
+      "note": "수치나 크기가 아주 작거나 보잘것없음을 강조할 때 명사 앞에 붙임.",
+      "grammar": false,
+      "t": 304.76
+    },
+    {
+      "key": "yay big",
+      "ko": "이만하게",
+      "note": "손으로 크기를 가리키며 '요만하다/이만하다'라고 말할 때 쓰는 구어 표현(원래 yea big).",
+      "grammar": true,
+      "t": 309.36
+    },
+    {
+      "key": "descend",
+      "ko": "내려오다, 강하하다",
+      "note": "높은 곳에서 낮은 곳으로 내려오거나, 무리를 지어 들이닥칠 때 쓰는 동사.",
+      "grammar": false,
+      "t": 309.36
+    },
+    {
+      "key": "multiplying",
+      "ko": "번식하다, 수를 불리다",
+      "note": "수학의 '곱하다'뿐 아니라 생물이 새끼를 쳐서 개체 수를 늘린다는 뜻으로도 많이 쓰임.",
+      "grammar": false,
+      "t": 316.52
+    },
+    {
+      "key": "lifespans",
+      "ko": "수명",
+      "note": "생물이 태어나서 죽을 때까지 살아가는 기간.",
+      "grammar": false,
+      "t": 316.52
+    },
+    {
+      "key": "on record",
+      "ko": "기록상, 공식적으로 기록된",
+      "note": "역사나 공식 문서에 남아 있는 최고·최장 기록을 말할 때 쓰는 관용구.",
+      "grammar": true,
+      "t": 329.28
+    },
+    {
+      "key": "make it past",
+      "ko": "~을 넘기다, ~을 넘어 살아남다",
+      "note": "특정 나이·단계·고비를 무사히 통과해 그 이상에 도달한다는 구어 표현.",
+      "grammar": true,
+      "t": 340.2
+    },
+    {
+      "key": "make it",
+      "ko": "살아남다, 해내다",
+      "note": "위기나 병, 조산 등에서 죽지 않고 살아남는다는 뜻으로 자주 쓰이는 다의적 구동사.",
+      "grammar": true,
+      "t": 340.2
+    },
+    {
+      "key": "conceive",
+      "ko": "임신하다",
+      "note": "'생각해 내다/상상하다' 외에 여성이 아이를 가지다(임신하다)라는 중요한 뜻이 있음.",
+      "grammar": false,
+      "t": 343.96
+    },
+    {
+      "key": "marvels",
+      "ko": "경이로운 것들, 놀라운 현상",
+      "note": "감탄을 자아내는 신기하고 놀라운 자연 현상이나 존재들.",
+      "grammar": false,
+      "t": 349.92
+    },
+    {
+      "key": "omen",
+      "ko": "징조, 조짐",
+      "note": "앞으로 일어날 좋은 일이나 불길한 일의 전조를 가리킴.",
+      "grammar": false,
+      "t": 362.84
+    },
+    {
+      "key": "reign",
+      "ko": "통치 기간, 치세",
+      "note": "왕이나 황제가 나라를 다스린 기간.",
+      "grammar": false,
+      "t": 366.24
+    },
+    {
+      "key": "famine",
+      "ko": "기근, 대기근",
+      "note": "극심한 식량 부족으로 많은 사람이 굶주리는 재앙.",
+      "grammar": false,
+      "t": 373.6
+    },
+    {
+      "key": "hermaphrodites",
+      "ko": "자웅동체, 양성구유자",
+      "note": "남성과 여성의 생식 기관이나 특징을 함께 지닌 존재.",
+      "grammar": false,
+      "t": 382.36
+    },
+    {
+      "key": "formerly",
+      "ko": "예전에, 과거에",
+      "note": "이전에는 그랬지만 지금은 달라졌음을 대조할 때 쓰는 부사.",
+      "grammar": false,
+      "t": 382.36
+    },
+    {
+      "key": "looked upon as",
+      "ko": "~로 여겨지다, 간주되다",
+      "note": "look upon A as B(A를 B로 여기다)의 수동태 표현으로, regarded as와 비슷한 격식체.",
+      "grammar": true,
+      "t": 386.16
+    },
+    {
+      "key": "sensual",
+      "ko": "관능적인, 육체적 쾌락의",
+      "note": "오감이나 성적·육체적 쾌락과 관련된 형용사.",
+      "grammar": false,
+      "t": 386.16
+    },
+    {
+      "key": "Now and then",
+      "ko": "이따금, 가끔씩",
+      "note": "every now and then과 같은 뜻으로, 자주은 아니지만 종종 일어나는 일을 말할 때 씀.",
+      "grammar": true,
+      "t": 391.24
+    },
+    {
+      "key": "preserved",
+      "ko": "보존된, 방부 처리된",
+      "note": "썩지 않고 원래 형태가 유지되도록 보관된 상태.",
+      "grammar": false,
+      "t": 398.68
+    },
+    {
+      "key": "reproduce",
+      "ko": "번식하다, 생식하다",
+      "note": "생물이 자손을 낳아 종족을 이어가는 것.",
+      "grammar": false,
+      "t": 407.8
+    },
+    {
+      "key": "year-round",
+      "ko": "연중 내내, 일 년 내내",
+      "note": "특정 계절에 국한되지 않고 사계절 내내 계속되는 상태.",
+      "grammar": false,
+      "t": 407.8
+    },
+    {
+      "key": "pregnancy",
+      "ko": "임신",
+      "note": "태아를 뱃속에 품고 있는 기간이나 상태.",
+      "grammar": false,
+      "t": 407.8
+    },
+    {
+      "key": "inheritance",
+      "ko": "유산, 상속",
+      "note": "죽은 사람에게서 물려받는 재산이나 권리.",
+      "grammar": false,
+      "t": 417.76
+    },
+    {
+      "key": "lawsuit",
+      "ko": "소송",
+      "note": "법원에 제기하는 민사 분쟁·재판.",
+      "grammar": false,
+      "t": 417.76
+    },
+    {
+      "key": "shenanigans",
+      "ko": "수작, 꼼수, 장난질",
+      "note": "주로 수상쩍은 속임수나 말썽을 익살스럽게 일컫는 구어 표현.",
+      "grammar": false,
+      "t": 422.44
+    },
+    {
+      "key": "labor",
+      "ko": "분만, 출산 진통",
+      "note": "'노동'이 아니라 산모가 아기를 낳는 출산 과정을 뜻하는 핵심 다의어.",
+      "grammar": false,
+      "t": 433.92
+    },
+    {
+      "key": "emerge",
+      "ko": "나오다, 나타나다",
+      "note": "안쪽이나 보이지 않는 곳에서 바깥으로 모습을 드러내는 것.",
+      "grammar": false,
+      "t": 433.92
+    },
+    {
+      "key": "slither",
+      "ko": "스르륵 기어 나오다",
+      "note": "뱀처럼 몸을 비틀며 미끄러지듯 움직이는 동사. 네로 황제를 비꼬아 표현한 유머.",
+      "grammar": false,
+      "t": 443.92
+    },
+    {
+      "key": "upstanding",
+      "ko": "훌륭한, 정직하고 품행이 바른",
+      "note": "도덕적으로 반듯하고 존경받을 만한 인품을 묘사하는 형용사.",
+      "grammar": false,
+      "t": 451.72
+    },
+    {
+      "key": "inherit",
+      "ko": "물려받다, 유전받다",
+      "note": "부모에게서 신체적 특징이나 재산 등을 이어받는 것.",
+      "grammar": false,
+      "t": 459.56
+    },
+    {
+      "key": "traits",
+      "ko": "특성, 형질",
+      "note": "유전적으로 물려받거나 개인이 타고난 고유한 특징.",
+      "grammar": false,
+      "t": 459.56
+    },
+    {
+      "key": "skip generations",
+      "ko": "세대를 건너뛰다",
+      "note": "부모에게는 안 나타나고 조부모의 특징이 손주에게 나타나는 격세유전을 말할 때 쓰는 표현.",
+      "grammar": true,
+      "t": 465.72
+    },
+    {
+      "key": "had an affair",
+      "ko": "바람을 피우다, 불륜을 저지르다",
+      "note": "have an affair with ~는 배우자 몰래 다른 사람과 연애·불륜 관계를 맺는다는 관용구.",
+      "grammar": true,
+      "t": 465.72
+    },
+    {
+      "key": "complexion",
+      "ko": "피부색, 안색",
+      "note": "얼굴이나 몸의 타고난 피부 톤과 혈색을 뜻함.",
+      "grammar": false,
+      "t": 470.4
+    },
+    {
+      "key": "intellect",
+      "ko": "지성, 지력",
+      "note": "이성적으로 사고하고 이해하는 높은 수준의 정신 능력.",
+      "grammar": false,
+      "t": 481.4
+    },
+    {
+      "key": "under the impression that",
+      "ko": "~라고 생각해서, ~라는 착각으로",
+      "note": "사실과 다를 수 있는 믿음이나 인상을 바탕으로 행동할 때 쓰는 핵심 표현.",
+      "grammar": true,
+      "t": 497.12
+    },
+    {
+      "key": "only to",
+      "ko": "(기대와는 달리) 결국 ~하게 되다",
+      "note": "앞선 행동의 뜻밖이거나 실망스러운 결과를 이어서 말할 때 쓰는 to부정사 결과 용법.",
+      "grammar": true,
+      "t": 497.12
+    },
+    {
+      "key": "Needless to say",
+      "ko": "말할 필요도 없이, 당연히",
+      "note": "앞선 맥락상 결과가 너무 뻔할 때 문두에 붙여 강조하는 관용구.",
+      "grammar": true,
+      "t": 500.4
+    },
+    {
+      "key": "pissed",
+      "ko": "엄청 화난, 빡친",
+      "note": "angry보다 훨씬 직설적이고 강한 구어체 형용사(미국 영어에서 pissed off의 축약).",
+      "grammar": false,
+      "t": 504.08
+    },
+    {
+      "key": "bear children",
+      "ko": "아이를 낳다",
+      "note": "bear는 '견디다' 외에 문어체로 '아이를 낳다/열매를 맺다'라는 뜻이 있음.",
+      "grammar": true,
+      "t": 533.88
+    },
+    {
+      "key": "discharge",
+      "ko": "분비물, 배출",
+      "note": "몸에서 밖으로 흘러나오는 액체나 분비물을 뜻하는 의학·생물학 용어.",
+      "grammar": false,
+      "t": 533.88
+    },
+    {
+      "key": "menses",
+      "ko": "월경, 생리",
+      "note": "period의 격식체·의학 용어.",
+      "grammar": false,
+      "t": 542.88
+    },
+    {
+      "key": "For starters",
+      "ko": "우선, 첫 번째로",
+      "note": "여러 예시나 이유 중 첫 항목을 가볍게 꺼낼 때 쓰는 구어체 표현.",
+      "grammar": true,
+      "t": 546.52
+    },
+    {
+      "key": "go sour",
+      "ko": "상하다, 시어지다",
+      "note": "음식이나 포도즙(must)이 발효·부패해 시큼하게 변질될 때 쓰는 연어.",
+      "grammar": true,
+      "t": 550.96
+    },
+    {
+      "key": "sterile",
+      "ko": "불임의, 싹이 트지 않는",
+      "note": "씨앗이 발아하지 못하거나 생물이 번식 능력을 잃은 상태.",
+      "grammar": false,
+      "t": 550.96
+    },
+    {
+      "key": "wither away",
+      "ko": "시들어 죽다, 점차 쇠퇴하다",
+      "note": "식물이 말라 죽거나 힘·기운 등이 서서히 사라지는 모습을 나타내는 구동사.",
+      "grammar": true,
+      "t": 550.96
+    },
+    {
+      "key": "What's more",
+      "ko": "게다가, 더 나아가",
+      "note": "앞선 내용에 더해 한층 더 놀랍거나 중요한 사실을 덧붙일 때 쓰는 연결 표현.",
+      "grammar": true,
+      "t": 550.96
+    },
+    {
+      "key": "gaze",
+      "ko": "응시, 시선",
+      "note": "단순히 힐끗 보는 게 아니라 지그시 오랫동안 바라보는 시선.",
+      "grammar": false,
+      "t": 550.96
+    },
+    {
+      "key": "blunt",
+      "ko": "무디게 하다, 날을 죽이다",
+      "note": "형용사 '무딘'뿐 아니라 동사로 칼날 등을 무디게 만들다는 뜻으로 쓰임.",
+      "grammar": false,
+      "t": 555.88
+    },
+    {
+      "key": "swarm",
+      "ko": "(벌 등의) 떼, 무리",
+      "note": "벌이나 곤충이 바글바글 모여 날아다니는 무리.",
+      "grammar": false,
+      "t": 559.88
+    },
+    {
+      "key": "rabies",
+      "ko": "광견병",
+      "note": "개나 야생동물에게 물려 감염되는 치명적인 바이러스 질환.",
+      "grammar": false,
+      "t": 564.08
+    },
+    {
+      "key": "incapable of",
+      "ko": "~할 능력이 없는, ~할 수 없는",
+      "note": "capable of의 반의어로, 어떤 행위나 기능을 전혀 수행할 수 없음을 격식 있게 표현.",
+      "grammar": true,
+      "t": 573.6
+    },
+    {
+      "key": "infants",
+      "ko": "유아, 아기",
+      "note": "갓난아기나 아주 어린 아기를 가리키는 격식 있는 표현.",
+      "grammar": false,
+      "t": 579.24
+    },
+    {
+      "key": "erupted",
+      "ko": "(치아가) 돋아난, 뚫고 나온",
+      "note": "화산이 폭발할 때뿐 아니라 잇몸을 뚫고 치아가 맹출할 때도 erupt를 씀.",
+      "grammar": false,
+      "t": 590.76
+    },
+    {
+      "key": "distinguished",
+      "ko": "저명한, 훌륭한, 기품 있는",
+      "note": "업적이나 지위가 뛰어나 남들에게 존경받는 인물을 수식함.",
+      "grammar": false,
+      "t": 595.12
+    },
+    {
+      "key": "statesman",
+      "ko": "정치가, 원로 정치인",
+      "note": "단순한 정치인(politician)보다 존경받는 경륜 있는 국가 지도자를 뜻함.",
+      "grammar": false,
+      "t": 595.12
+    },
+    {
+      "key": "soothsayers",
+      "ko": "예언자, 점쟁이",
+      "note": "고대에 징조를 보고 미래를 점치던 사람.",
+      "grammar": false,
+      "t": 602.96
+    },
+    {
+      "key": "flourishing",
+      "ko": "번영하는, 번창하는",
+      "note": "도시나 사업 등이 활기차게 성장하고 잘나가는 모습.",
+      "grammar": false,
+      "t": 609.12
+    },
+    {
+      "key": "razed to the ground",
+      "ko": "완전히 파괴되다, 초토화되다",
+      "note": "raze는 건물을 바닥까지 완전히 허물어뜨린다는 동사. 전쟁으로 도시가 잿더미가 될 때 쓰는 관용구.",
+      "grammar": true,
+      "t": 609.12
+    },
+    {
+      "key": "upright",
+      "ko": "똑바로 선, 직립한",
+      "note": "눕지 않고 수직으로 곧게 서 있는 자세.",
+      "grammar": false,
+      "t": 643.28
+    },
+    {
+      "key": "corpse",
+      "ko": "시신, 시체",
+      "note": "죽은 사람의 몸을 가리키는 명사.",
+      "grammar": false,
+      "t": 647.6
+    },
+    {
+      "key": "On the flip side",
+      "ko": "반면에, 다른 한편으로는",
+      "note": "방금 말한 내용과 대조적인 사례나 정반대의 면을 제시할 때 쓰는 구어체 표현.",
+      "grammar": true,
+      "t": 651.16
+    },
+    {
+      "key": "noteworthy",
+      "ko": "주목할 만한, 특기할 만한",
+      "note": "따로 기록하거나 언급할 가치가 있을 만큼 눈에 띄는.",
+      "grammar": false,
+      "t": 659.52
+    },
+    {
+      "key": "hit puberty",
+      "ko": "사춘기에 접어들다",
+      "note": "신체적·성적 성숙이 시작되는 사춘기에 도달하다는 일상 표현.",
+      "grammar": true,
+      "t": 659.52
+    },
+    {
+      "key": "devoid of",
+      "ko": "~이 전혀 없는, ~이 결여된",
+      "note": "무언가가 완전히 빠져 있거나 부족함을 격식 있게 표현할 때 씀.",
+      "grammar": true,
+      "t": 671.4
+    },
+    {
+      "key": "marrow",
+      "ko": "골수",
+      "note": "뼈 안쪽을 채우고 있는 부드러운 조직.",
+      "grammar": false,
+      "t": 671.4
+    },
+    {
+      "key": "set your mind to",
+      "ko": "~하기로 마음먹다, ~에 전념하다",
+      "note": "굳은 의지를 가지고 목표에 집중하면 해낼 수 있다는 의미로 자주 쓰임.",
+      "grammar": true,
+      "t": 682.6
+    },
+    {
+      "key": "dropsy",
+      "ko": "수종, 부종",
+      "note": "몸의 조직이나 체강에 체액이 비정상적으로 고이는 병의 옛 명칭.",
+      "grammar": false,
+      "t": 686.04
+    },
+    {
+      "key": "physicians",
+      "ko": "의사, 내과 의사",
+      "note": "doctor보다 격식 있고 역사적 맥락에 잘 어울리는 단어.",
+      "grammar": false,
+      "t": 686.04
+    },
+    {
+      "key": "buildup",
+      "ko": "축적, 쌓임",
+      "note": "체액이나 물질, 압력 등이 서서히 쌓여 많아지는 현상.",
+      "grammar": false,
+      "t": 689.76
+    },
+    {
+      "key": "no shortage of",
+      "ko": "~이 부족하지 않다, ~이 차고 넘치다",
+      "note": "특정 인물이나 사례가 아주 많다는 것을 강조하는 관용 표현.",
+      "grammar": true,
+      "t": 701.32
+    },
+    {
+      "key": "tug-of-war",
+      "ko": "줄다리기",
+      "note": "양쪽에서 줄을 잡아당겨 힘을 겨루는 경기.",
+      "grammar": false,
+      "t": 704.68
+    },
+    {
+      "key": "Bumpkin",
+      "ko": "촌뜨기, 시골뜨기",
+      "note": "세련되지 못한 시골 사람을 익살스럽거나 낮잡아 부르는 말.",
+      "grammar": false,
+      "t": 708.4
+    },
+    {
+      "key": "agility",
+      "ko": "민첩성, 기민함",
+      "note": "몸을 빠르고 유연하게 움직이는 능력.",
+      "grammar": false,
+      "t": 722.96
+    },
+    {
+      "key": "couriers",
+      "ko": "전령, 급사",
+      "note": "중요한 서신이나 소식을 빠르게 전달하는 임무를 맡은 사람.",
+      "grammar": false,
+      "t": 726.52
+    },
+    {
+      "key": "from dawn to dusk",
+      "ko": "새벽부터 해 질 녘까지, 온종일",
+      "note": "동틀 녘(dawn)부터 해 질 녘(dusk)까지 하루 종일이라는 관용구.",
+      "grammar": true,
+      "t": 736.4
+    },
+    {
+      "key": "acuteness",
+      "ko": "예리함, 민감함",
+      "note": "시력이나 감각이 아주 날카롭고 뛰어난 정도.",
+      "grammar": false,
+      "t": 741.76
+    },
+    {
+      "key": "parchment",
+      "ko": "양피지",
+      "note": "고대에 종이 대신 글씨를 쓰기 위해 동물의 가죽을 얇게 가공한 재료.",
+      "grammar": false,
+      "t": 745.4
+    },
+    {
+      "key": "enclosed",
+      "ko": "둘러싸인, 안에 들어간",
+      "note": "호두 껍질 같은 공간 안에 쏙 들어가 감싸인 상태.",
+      "grammar": false,
+      "t": 745.4
+    },
+    {
+      "key": "galleys",
+      "ko": "갤리선",
+      "note": "고대 지중해에서 주로 노를 저어 움직이던 대형 군함.",
+      "grammar": false,
+      "t": 761.84
+    },
+    {
+      "key": "mugged",
+      "ko": "강도질당하다, 습격당하다",
+      "note": "길거리에서 강도를 만나 털린다는 구어체 동사. 여기서는 도시가 파괴되는 걸 유머러스하게 표현.",
+      "grammar": false,
+      "t": 772.96
+    },
+    {
+      "key": "tolerance",
+      "ko": "내성, 인내력",
+      "note": "고통이나 불편함을 버텨내는 한계치.",
+      "grammar": false,
+      "t": 772.96
+    },
+    {
+      "key": "extract",
+      "ko": "(정보·성분 등을) 캐내다, 추출하다",
+      "note": "숨겨진 정보나 물질, 자백 등을 힘이나 노력을 들여 끌어낼 때 사용.",
+      "grammar": false,
+      "t": 776.68
+    },
+    {
+      "key": "spat",
+      "ko": "침을 뱉다, 뱉어내다",
+      "note": "spit(뱉다)의 과거형.",
+      "grammar": false,
+      "t": 780.6
+    },
+    {
+      "key": "arbitrary",
+      "ko": "임의의, 무작위의, 제멋대로인",
+      "note": "특정한 규칙이나 근거 없이 마음대로 정해진 것을 뜻함.",
+      "grammar": false,
+      "t": 800.4
+    },
+    {
+      "key": "delicate",
+      "ko": "섬세한, 깨지기 쉬운",
+      "note": "아주 약해서 작은 충격에도 쉽게 손상될 수 있는 성질.",
+      "grammar": false,
+      "t": 800.4
+    },
+    {
+      "key": "vigor",
+      "ko": "활력, 원기, 강인함",
+      "note": "정신적·신체적으로 넘치는 에너지와 힘.",
+      "grammar": false,
+      "t": 817.4
+    },
+    {
+      "key": "dictate",
+      "ko": "받아쓰게 하다, 구술하다",
+      "note": "비서 등에게 편지나 문서를 입으로 불러 주어 적게 하는 것.",
+      "grammar": false,
+      "t": 817.4
+    },
+    {
+      "key": "glorify",
+      "ko": "미화하다, 찬양하다",
+      "note": "실제보다 더 훌륭하거나 영광스러운 것처럼 띄워 주는 것.",
+      "grammar": false,
+      "t": 825.76
+    },
+    {
+      "key": "messed up",
+      "ko": "엉망인, 뒤틀린, 심각하게 잘못된",
+      "note": "도덕적으로나 상황적으로 몹시 잘못되고 끔찍하다는 구어체 표현.",
+      "grammar": true,
+      "t": 832.36
+    },
+    {
+      "key": "clemency",
+      "ko": "관용, 자비",
+      "note": "권력자나 승자가 패자·죄인에게 베푸는 너그러운 용서.",
+      "grammar": false,
+      "t": 835.72
+    },
+    {
+      "key": "all-timer",
+      "ko": "역대급 인물, 전설적인 존재",
+      "note": "all-time great의 구어적 축약으로, 역사상 손꼽히는 대단한 인물을 뜻함.",
+      "grammar": false,
+      "t": 839.92
+    },
+    {
+      "key": "entirety",
+      "ko": "전체, 전부",
+      "note": "부분이 아니라 처음부터 끝까지 통째로 전부.",
+      "grammar": false,
+      "t": 848.72
+    },
+    {
+      "key": "piracy",
+      "ko": "해적질, 약탈",
+      "note": "바다에서 배를 습격해 물건을 빼앗는 행위.",
+      "grammar": false,
+      "t": 856.84
+    },
+    {
+      "key": "subjugated",
+      "ko": "정복하다, 복종시키다",
+      "note": "무력으로 다른 민족이나 지역을 굴복시켜 지배 아래 두는 것.",
+      "grammar": false,
+      "t": 856.84
+    },
+    {
+      "key": "fortresses",
+      "ko": "요새",
+      "note": "적의 공격을 막기 위해 튼튼하게 지은 군사적 방어 시설.",
+      "grammar": false,
+      "t": 863.04
+    },
+    {
+      "key": "commissioned",
+      "ko": "(작품·동상 등을) 의뢰하다",
+      "note": "비용을 지불하고 예술가 등에게 특정 작품이나 동상 제작을 공식 주문하는 것.",
+      "grammar": false,
+      "t": 863.04
+    },
+    {
+      "key": "Honorable mention",
+      "ko": "가작, 특별 언급",
+      "note": "1등이나 본상에는 들지 못했지만 충분히 훌륭해서 추가로 언급할 만한 대상을 소개할 때 쓰는 표현.",
+      "grammar": true,
+      "t": 866.8
+    },
+    {
+      "key": "orator",
+      "ko": "웅변가, 연설가",
+      "note": "대중 앞에서 설득력 있고 훌륭하게 연설하는 사람.",
+      "grammar": false,
+      "t": 870.8
+    },
+    {
+      "key": "kicked ass",
+      "ko": "끝내주게 잘하다, 압도하다",
+      "note": "kick ass는 어떤 분야에서 남들을 압도할 만큼 기막히게 잘한다는 직설적인 미국식 속어.",
+      "grammar": true,
+      "t": 870.8
+    },
+    {
+      "key": "acquitted",
+      "ko": "무죄 판결을 받은, 방면된",
+      "note": "법정이나 심판에서 혐의가 없다고 공식적으로 인정받은 상태.",
+      "grammar": false,
+      "t": 874.64
+    },
+    {
+      "key": "impeachment",
+      "ko": "탄핵",
+      "note": "고위 공직자의 비위나 죄를 물어 파면하려 하는 공식 절차.",
+      "grammar": false,
+      "t": 874.64
+    },
+    {
+      "key": "contender",
+      "ko": "유력 후보, 경쟁자",
+      "note": "우승이나 타이틀을 놓고 유력하게 다투는 후보.",
+      "grammar": false,
+      "t": 882.36
+    },
+    {
+      "key": "decorated",
+      "ko": "훈장을 받은",
+      "note": "'장식된'이 아니라 군인이 수많은 무공훈장을 수여받았다는 뜻의 중요 다의어.",
+      "grammar": false,
+      "t": 891.56
+    },
+    {
+      "key": "spoils",
+      "ko": "전리품, 노획물",
+      "note": "전쟁에서 승리한 뒤 적에게서 빼앗은 귀중품이나 재물(주로 복수형).",
+      "grammar": false,
+      "t": 912.28
+    },
+    {
+      "key": "ornate",
+      "ko": "화려하게 장식된, 호화로운",
+      "note": "세부적인 무늬나 장식이 아주 정교하고 사치스럽게 꾸며진 모습.",
+      "grammar": false,
+      "t": 912.28
+    },
+    {
+      "key": "uttered",
+      "ko": "입 밖에 내다, 말하다",
+      "note": "say보다 문어적이며, 격언이나 중요한 말을 소리 내어 발화할 때 씀.",
+      "grammar": false,
+      "t": 929.32
+    },
+    {
+      "key": "under oath",
+      "ko": "선서하고, 맹세하에",
+      "note": "법정이나 의회에서 진실만을 말하겠다고 공식적으로 맹세한 상태.",
+      "grammar": true,
+      "t": 950.0
+    },
+    {
+      "key": "he's him",
+      "ko": "쟤가 바로 그 '본좌/진국'이다",
+      "note": "최근 영어권 스포츠·인터넷 밈에서 압도적인 능력이나 위상을 가진 인물을 치켜세울 때 쓰는 슬랭.",
+      "grammar": true,
+      "t": 950.0
+    },
+    {
+      "key": "exile",
+      "ko": "망명, 추방",
+      "note": "정치적 이유나 처벌로 고국이나 살던 곳을 떠나 쫓겨나 있는 상태.",
+      "grammar": false,
+      "t": 953.72
+    },
+    {
+      "key": "affection",
+      "ko": "애정, 사랑",
+      "note": "누군가를 아끼고 사랑하는 따뜻한 마음.",
+      "grammar": false,
+      "t": 953.72
+    },
+    {
+      "key": "periodically",
+      "ko": "주기적으로, 정기적으로",
+      "note": "일정한 간격을 두고 규칙적으로 반복되는 것.",
+      "grammar": false,
+      "t": 959.16
+    },
+    {
+      "key": "smuggling",
+      "ko": "밀수하다, 몰래 반입하다",
+      "note": "감시를 피해 금지된 물건이나 음식을 몰래 들여오는 행위.",
+      "grammar": false,
+      "t": 964.6
+    },
+    {
+      "key": "found a way around",
+      "ko": "~을 우회할 방법을 찾다",
+      "note": "규칙이나 장애물을 정면으로 어기지 않고 교묘하게 빠져나갈 구멍을 찾았다는 표현.",
+      "grammar": true,
+      "t": 967.84
+    },
+    {
+      "key": "nourish",
+      "ko": "영양분을 공급하다, 기르다",
+      "note": "음식이나 젖 등을 주어 생명을 유지하고 자라게 하는 것.",
+      "grammar": false,
+      "t": 971.76
+    },
+    {
+      "key": "let alone",
+      "ko": "~은 말할 것도 없고",
+      "note": "부정문이나 극단적 상황 뒤에서 '하물며 ~는 더더욱 그렇다/아니다'라고 강조할 때 쓰는 표현.",
+      "grammar": true,
+      "t": 978.0
+    },
+    {
+      "key": "pyre",
+      "ko": "화장용 장작더미",
+      "note": "고대에 시신을 올려놓고 불을 붙여 화장하던 장작더미.",
+      "grammar": false,
+      "t": 997.4
+    },
+    {
+      "key": "step aside",
+      "ko": "옆으로 비키다, 물러나다",
+      "note": "물리적으로 자리를 비켜주거나 누군가에게 주도권을 넘겨줄 때 쓰는 구동사.",
+      "grammar": true,
+      "t": 1001.28
+    },
+    {
+      "key": "so much as",
+      "ko": "심지어 ~하기라도 하다, 조금이라도 ~하다",
+      "note": "주로 조건문·부정문에서 동사 앞에 쓰여 '단 ~하기만 해도 / ~조차도'라는 최소한의 정도를 강조.",
+      "grammar": true,
+      "t": 1009.56
+    },
+    {
+      "key": "wager",
+      "ko": "내기, 도박",
+      "note": "bet보다 격식 있는 표현으로, 결과를 놓고 거는 내기.",
+      "grammar": false,
+      "t": 1013.6
+    },
+    {
+      "key": "upper crusts",
+      "ko": "상류층, 귀족 계급",
+      "note": "빵의 윗부분(upper crust)에서 유래해 사회의 최상류층이나 귀족을 약간 비꼬듯 일컫는 표현.",
+      "grammar": false,
+      "t": 1017.6
+    },
+    {
+      "key": "By virtue of",
+      "ko": "~의 덕분으로, ~에 의하여",
+      "note": "어떤 수단, 조건, 권한 덕분에 결과가 가능함을 나타내는 격식 있는 전치사구.",
+      "grammar": true,
+      "t": 1021.24
+    },
+    {
+      "key": "quantitatively",
+      "ko": "정량적으로, 수치로",
+      "note": "주관적 느낌이 아니라 객관적인 숫자나 금액으로 측정할 수 있게.",
+      "grammar": false,
+      "t": 1021.24
+    },
+    {
+      "key": "distinction",
+      "ko": "영예, 뛰어남, 구별",
+      "note": "남들과 구별되는 특별한 명예나 타이틀을 뜻할 때 자주 쓰임.",
+      "grammar": false,
+      "t": 1021.24
+    },
+    {
+      "key": "grammarian",
+      "ko": "문법학자",
+      "note": "언어의 문법과 고전을 연구·교육하는 학자.",
+      "grammar": false,
+      "t": 1026.92
+    },
+    {
+      "key": "MSRP",
+      "ko": "권장 소비자가격",
+      "note": "Manufacturer's Suggested Retail Price의 약자. 자기 목숨을 자기가 사니 정가보다 비싸게 낼 수밖에 없다는 현대식 농담.",
+      "grammar": false,
+      "t": 1045.96
+    },
+    {
+      "key": "subjective",
+      "ko": "주관적인",
+      "note": "개인의 감정이나 의견에 따라 달라지는 성질(반의어: objective).",
+      "grammar": false,
+      "t": 1049.32
+    },
+    {
+      "key": "Trick question",
+      "ko": "함정 질문, 낚시 질문",
+      "note": "겉보기엔 평범한 질문 같지만 실제로는 의외의 답이나 함정이 숨어 있는 질문.",
+      "grammar": true,
+      "t": 1058.12
+    },
+    {
+      "key": "haunted by",
+      "ko": "~에 시달리다, ~가 뇌리에서 떠나지 않다",
+      "note": "불쾌한 기억·두려움·죄책감 등이 계속 마음을 괴롭히는 상태를 수동태로 나타냄.",
+      "grammar": true,
+      "t": 1061.44
+    },
+    {
+      "key": "vanity",
+      "ko": "허영심, 자만심",
+      "note": "자기 외모나 능력에 지나치게 도취되거나 헛된 욕심을 부리는 성향.",
+      "grammar": false,
+      "t": 1064.84
+    },
+    {
+      "key": "in question",
+      "ko": "문제의, 지금 논의 중인",
+      "note": "명사 뒤에 붙어 '바로 그 화제가 되고 있는 대상'을 가리키는 격식 표현.",
+      "grammar": true,
+      "t": 1083.48
+    },
+    {
+      "key": "balance each other out",
+      "ko": "서로 상쇄되다, 균형을 이루다",
+      "note": "긍정적 요소와 부정적 요소가 맞물려 결과가 중립이 되는 것을 뜻하는 구동사 표현.",
+      "grammar": true,
+      "t": 1091.8
+    },
+    {
+      "key": "net negative",
+      "ko": "순손실, 전체적으로 마이너스인 결과",
+      "note": "장단점을 다 합산해 봤을 때 결국 손해나 나쁜 쪽으로 기운다는 표현.",
+      "grammar": false,
+      "t": 1091.8
+    },
+    {
+      "key": "had the nerve",
+      "ko": "뻔뻔하게도 ~할 배짱이 있다",
+      "note": "have the nerve to는 남의 눈치를 보지 않고 염치없이 대담한 짓을 저지른다는 부정적 뉘앙스의 관용구.",
+      "grammar": true,
+      "t": 1095.32
+    },
+    {
+      "key": "revived",
+      "ko": "부활시키다, 되살리다",
+      "note": "사라졌거나 중단되었던 제도·관습 등을 다시 살아나게 하는 것.",
+      "grammar": false,
+      "t": 1102.88
+    },
+    {
+      "key": "dictatorship",
+      "ko": "독재, 독재 정권",
+      "note": "한 사람이 절대 권력을 쥐고 통치하는 체제.",
+      "grammar": false,
+      "t": 1102.88
+    },
+    {
+      "key": "consolidate",
+      "ko": "공고히 하다, 통합하다",
+      "note": "권력·지위·세력 등을 더 단단하고 확실하게 다지거나 하나로 모을 때 쓰는 동사.",
+      "grammar": false,
+      "t": 1102.88
+    },
+    {
+      "key": "derive",
+      "ko": "끌어내다, 얻다",
+      "note": "derive A from B 형태로 'B로부터 A(행복·기원 등)를 얻어내다'라는 격식 동사.",
+      "grammar": false,
+      "t": 1107.72
+    },
+    {
+      "key": "disgrace",
+      "ko": "수치, 망신거리",
+      "note": "도덕적으로 형편없어 부끄럽고 창피한 존재나 행위.",
+      "grammar": false,
+      "t": 1107.72
+    },
+    {
+      "key": "Owned",
+      "ko": "완패당함, 제대로 털림",
+      "note": "게임·인터넷 슬랭으로, 상대를 말이나 실력으로 완전히 눌러버렸을 때 쓰는 감탄사.",
+      "grammar": false,
+      "t": 1107.72
+    },
+    {
+      "key": "deservedly",
+      "ko": "마땅히, 당연하게도",
+      "note": "그럴 만한 짓을 했으니 당연한 대가라는 뉘앙스의 부사.",
+      "grammar": false,
+      "t": 1113.88
+    },
+    {
+      "key": "vibing",
+      "ko": "여유롭게 즐기다, 분위기를 타다",
+      "note": "vibe의 진행형 슬랭으로, 별 걱정 없이 편안하게 현재를 즐기며 지내는 모습.",
+      "grammar": false,
+      "t": 1131.92
+    },
+    {
+      "key": "circle back to",
+      "ko": "~로 다시 돌아가다",
+      "note": "앞서 이야기했던 주제나 논점으로 다시 되돌아가서 논의를 이어갈 때 자주 쓰는 표현.",
+      "grammar": true,
+      "t": 1131.92
+    },
+    {
+      "key": "load of crap",
+      "ko": "완전히 헛소리, 개소리",
+      "note": "전혀 믿을 수 없는 터무니없는 거짓말이나 헛소리를 가리키는 직설적 구어체.",
+      "grammar": true,
+      "t": 1143.16
+    },
+    {
+      "key": "verifiable",
+      "ko": "검증 가능한, 입증할 수 있는",
+      "note": "사실 여부를 확인하고 증명할 수 있는 정보를 가리킬 때 쓰는 형용사.",
+      "grammar": false,
+      "t": 1157.88
+    },
+    {
+      "key": "handful",
+      "ko": "소수, 한 줌",
+      "note": "손에 쥘 수 있을 만큼의 적은 수(대략 서너 개~다섯 개 정도).",
+      "grammar": false,
+      "t": 1166.56
+    },
+    {
+      "key": "misleading",
+      "ko": "오해를 불러일으키는, 호도하는",
+      "note": "겉보기와 달라서 잘못된 판단이나 착각을 하게 만드는 성질.",
+      "grammar": false,
+      "t": 1178.08
+    },
+    {
+      "key": "GI tract",
+      "ko": "위장관, 소화기관",
+      "note": "gastrointestinal tract의 약자로, 식도에서 위·장으로 이어지는 소화 계통 전체.",
+      "grammar": false,
+      "t": 1192.04
+    },
+    {
+      "key": "decaying",
+      "ko": "부패하는, 쇠퇴하는",
+      "note": "생명력을 잃고 서서히 썩거나 무너져 내리는 상태.",
+      "grammar": false,
+      "t": 1192.04
+    },
+    {
+      "key": "imminent",
+      "ko": "임박한, 곧 닥칠 것 같은",
+      "note": "특히 좋지 않은 일이나 중대한 사건(죽음 등)이 아주 가까운 시일 내에 일어날 것임을 나타냄.",
+      "grammar": false,
+      "t": 1199.52
+    },
+    {
+      "key": "involuntary",
+      "ko": "불수의적인, 무의식적인",
+      "note": "본인의 의지와 상관없이 저절로 일어나는 신체 반응.",
+      "grammar": false,
+      "t": 1203.0
+    },
+    {
+      "key": "elaborate",
+      "ko": "자세히 설명하다",
+      "note": "형용사 '정교한'이 아니라 동사로 쓰여 '더 구체적으로 부연 설명하다'라는 뜻.",
+      "grammar": false,
+      "t": 1207.76
+    },
+    {
+      "key": "feeble",
+      "ko": "미약한, 허약한",
+      "note": "맥박이나 힘 등이 아주 약하고 힘없는 상태.",
+      "grammar": false,
+      "t": 1207.76
+    },
+    {
+      "key": "All things considered",
+      "ko": "모든 것을 고려해 볼 때",
+      "note": "여러 사정이나 장단점을 종합적으로 따져 본 뒤 결론을 내릴 때 문두에 쓰는 관용구.",
+      "grammar": true,
+      "t": 1211.52
+    },
+    {
+      "key": "consul",
+      "ko": "집정관",
+      "note": "고대 로마 공화정 시대의 최고 행정·군사 관직.",
+      "grammar": false,
+      "t": 1214.88
+    },
+    {
+      "key": "floating around",
+      "ko": "(소문·이야기 등이) 떠돌아다니다",
+      "note": "특정 소문이나 이야기, 물건 등이 사람들 사이에 여기저기 돌아다닐 때 쓰는 구동사.",
+      "grammar": true,
+      "t": 1245.64
+    },
+    {
+      "key": "heir",
+      "ko": "상속인, 후계자",
+      "note": "재산이나 지위를 물려받을 법적 권리가 있는 사람(h는 묵음).",
+      "grammar": false,
+      "t": 1264.76
+    },
+    {
+      "key": "estate",
+      "ko": "재산, 유산, 사유지",
+      "note": "특히 고인이 남긴 토지·건물·자산 전체를 가리키는 법률·격식 용어.",
+      "grammar": false,
+      "t": 1264.76
+    },
+    {
+      "key": "occurrence",
+      "ko": "사건, 발생",
+      "note": "어떤 일이 일어나는 현상이나 빈도.",
+      "grammar": false,
+      "t": 1268.12
+    },
+    {
+      "key": "posed",
+      "ko": "(질문·문제를) 제기하다, 던지다",
+      "note": "pose a question/problem 형태로 까다로운 질문이나 난제를 던질 때 쓰는 동사.",
+      "grammar": false,
+      "t": 1279.48
+    },
+    {
+      "key": "subsequently",
+      "ko": "그 뒤에, 이어서",
+      "note": "어떤 사건이나 행동이 일어난 바로 다음의 결과나 순서를 나타내는 부사.",
+      "grammar": false,
+      "t": 1279.48
+    },
+    {
+      "key": "apparent",
+      "ko": "명백한, 뚜렷한",
+      "note": "겉으로 보기에 분명하게 드러나는, 쉽게 알 수 있는.",
+      "grammar": false,
+      "t": 1279.48
+    },
+    {
+      "key": "going about their day",
+      "ko": "평소처럼 하루를 보내다",
+      "note": "go about one's day/business는 별일 없이 일상적인 일을 계속 처리하며 지낸다는 관용 표현.",
+      "grammar": true,
+      "t": 1284.96
+    },
+    {
+      "key": "stubbing",
+      "ko": "(발가락 등을) 찧다, 부딪히다",
+      "note": "stub one's toe는 걸어가다 가구 모서리 등에 발가락을 쾅 찧는 것을 뜻하는 필수 일상 표현.",
+      "grammar": false,
+      "t": 1288.28
+    },
+    {
+      "key": "ointment",
+      "ko": "연고",
+      "note": "피부나 눈 등 상처·질환 부위에 바르는 약.",
+      "grammar": false,
+      "t": 1293.96
+    },
+    {
+      "key": "dispose of",
+      "ko": "~을 처리하다, 처분하다",
+      "note": "쓰레기나 시신 등을 치우거나 최종적으로 처리한다는 구동사.",
+      "grammar": true,
+      "t": 1301.96
+    },
+    {
+      "key": "gathered",
+      "ko": "짐작하다, 추측하다",
+      "note": "'모으다' 외에 '앞선 내용으로 미루어 파악하다/눈치채다'라는 뜻으로 자주 쓰임.",
+      "grammar": false,
+      "t": 1301.96
+    },
+    {
+      "key": "oblivion",
+      "ko": "망각, 완전한 무(無)의 상태",
+      "note": "기억이나 의식이 완전히 사라져 아무것도 존재하지 않는 상태.",
+      "grammar": false,
+      "t": 1325.64
+    },
+    {
+      "key": "immortal",
+      "ko": "불멸의, 죽지 않는",
+      "note": "영원히 죽지 않고 살아 있는(반의어: mortal).",
+      "grammar": false,
+      "t": 1329.4
+    },
+    {
+      "key": "reincarnation",
+      "ko": "환생, 윤회",
+      "note": "죽은 뒤 영혼이 다른 몸으로 다시 태어난다는 믿음.",
+      "grammar": false,
+      "t": 1329.4
+    },
+    {
+      "key": "the departed",
+      "ko": "고인, 세상을 떠난 사람들",
+      "note": "죽은 사람들을 완곡하고 정중하게 부르는 표현.",
+      "grammar": false,
+      "t": 1336.24
+    },
+    {
+      "key": "stems from",
+      "ko": "~에서 비롯되다, 기인하다",
+      "note": "어떤 현상이나 감정이 특정 원인에서 유래해 생겨났음을 나타내는 구동사.",
+      "grammar": true,
+      "t": 1339.44
+    },
+    {
+      "key": "Matter of fact",
+      "ko": "사실은, 실제로",
+      "note": "As a matter of fact의 구어적 축약으로, 앞의 말을 덧붙여 강조하거나 바로잡을 때 문두에 씀.",
+      "grammar": true,
+      "t": 1343.44
+    },
+    {
+      "key": "as peaceful as it gets",
+      "ko": "이보다 더 평화로울 수 없는",
+      "note": "as [형용사] as it gets는 '더할 나위 없이 ~한, 최고로 ~한'이라는 원어민 필수 관용 구문.",
+      "grammar": true,
+      "t": 1348.64
+    },
+    {
+      "key": "worked up",
+      "ko": "흥분한, 잔뜩 열이 오른",
+      "note": "불안·분노·걱정 등으로 감정적으로 동요하거나 흥분한 상태를 나타내는 관용 표현.",
+      "grammar": true,
+      "t": 1356.24
+    },
+    {
+      "key": "sundials",
+      "ko": "해시계",
+      "note": "햇빛에 의한 그림자의 위치로 시각을 재는 고대 시계.",
+      "grammar": false,
+      "t": 1363.24
+    },
+    {
+      "key": "Terrestrial",
+      "ko": "육지의, 지상의",
+      "note": "바다나 하늘이 아니라 땅 위에 사는 생물이나 지구의 것을 뜻하는 형용사.",
+      "grammar": false,
+      "t": 1372.2
+    }
+  ]
+}
