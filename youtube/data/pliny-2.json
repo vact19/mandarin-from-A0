@@ -222,7 +222,7 @@
     {
       "s": 103.76,
       "e": 107.51,
-      "text": "event he describes, if it's entirely plausible that it may be happen, it gets",
+      "text": "event he describes, if it's entirely plausible that it maybe happened, it gets",
       "ko": "어떤 사건이 실제로 일어났을 법한 일이라면,"
     },
     {
@@ -386,7 +386,7 @@
     {
       "s": 215.88,
       "e": 219.23,
-      "text": "order to steal their hordes of gold. In the valley of Mount Immaus live the",
+      "text": "order to steal their hoards of gold. In the valley of Mount Immaus live the",
       "ko": "외눈박이 종족이다. 이마우스산 계곡에는"
     },
     {
@@ -535,7 +535,7 @@
     {
       "s": 309.36,
       "e": 313.03,
-      "text": "threatened too if you were yay big. Every spring, they descend on Goat Back",
+      "text": "threatened too if you were yay big. Every spring, they descend on goatback",
       "ko": "너도 키가 요만했으면 충분히 위협을 느꼈을 거다. 매년 봄이면 염소 등을 타고"
     },
     {
@@ -1105,7 +1105,7 @@
     {
       "s": 689.76,
       "e": 693.87,
-      "text": "fluid buildup up body is, naturally, to stop putting fluids in your body. By the",
+      "text": "fluid buildup in your body is, naturally, to stop putting fluids in your body. By the",
       "ko": "치료법은 당연히 몸에 물 넣는 걸 멈추는 거라고 했죠. 그가"
     },
     {
@@ -1210,7 +1210,7 @@
     {
       "s": 761.84,
       "e": 765.75,
-      "text": "I'm seeing 15 galleys in a canoe. Meanwhile, we have one example of good",
+      "text": "I'm seeing 15 galleys and a canoe. Meanwhile, we have one example of good",
       "ko": "갤리선 15척에 카누 한 척 보이네.\" 한편, 청력이 좋았던 기록도 하나"
     },
     {
@@ -1600,7 +1600,7 @@
     {
       "s": 1031.4,
       "e": 1035.59,
-      "text": "sesterces. Same sidebar, based on prices from around Pliny's time, And equivalent",
+      "text": "sesterces. Sam sidebar, based on prices from around Pliny's time, an equivalent",
       "ko": "세스테르티우스에 팔렸거든. 잠깐 곁다리로, 플리니우스 시절 물가 기준으로 보면, 이건 대충"
     },
     {
@@ -2102,7 +2102,7 @@
     {
       "s": 1363.24,
       "e": 1368.39,
-      "text": "of every invention and their inventors in three dedicated chapters about the alphabet, barbers, and sundials for some",
+      "text": "of every invention and their inventors and three dedicated chapters about the alphabet, barbers, and sundials for some",
       "ko": "왠지 모르게 알파벳, 이발사, 그리고 해시계에 관한 전용 챕터가 세 개나 들어 있네."
     },
     {
@@ -2114,7 +2114,7 @@
     {
       "s": 1372.2,
       "e": 1378.44,
-      "text": "the Terrestrial Animals, which I will present eventually. Plenty out.",
+      "text": "the Terrestrial Animals, which I will present eventually. Pliny out.",
       "ko": "언젠가 올리겠지 뭐. 이상 플리니우스였다!"
     }
   ],
@@ -2435,9 +2435,9 @@
       "t": 211.6
     },
     {
-      "key": "hordes",
-      "ko": "엄청난 무리, (보물) 더미",
-      "note": "원래 '보물 더미'는 hoards지만 발음이 같은 hordes로 표기된 자막. 대량의 무리·더미를 뜻함.",
+      "key": "hoards",
+      "ko": "보물 더미, 비축물",
+      "note": "귀중한 물건이나 재물을 쌓아 둔 더미·비축물을 뜻함. 여기서는 그리핀이 지키는 황금 더미를 가리킴.",
       "grammar": false,
       "t": 215.88
     },
