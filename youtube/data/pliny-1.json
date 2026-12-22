@@ -1375,8 +1375,8 @@
     {
       "s": 867.28,
       "e": 870.79,
-      "text": "Timber and stone she can bear and then we use that iron to tear out our",
-      "ko": "대지를 고문하고, 그 철로 우리 내장을 찢어가며 손가락에 낄"
+      "text": "Timber and stone she can bear and then we use that iron to tear out her",
+      "ko": "대지를 고문하고, 그 철로 대지의 내장을 찢어가며 손가락에 낄"
     },
     {
       "s": 870.8,
@@ -3852,6 +3852,13 @@
       "t": 1300.28
     },
     {
+      "key": "bodies of water",
+      "ko": "수역, 물이 모여 있는 곳들(바다, 호수, 강 등)",
+      "note": "단수형은 a body of water. 바다, 호수, 강, 연못, 저수지처럼 물이 모여 있는 곳을 통틀어 부르는 표현이다.",
+      "grammar": false,
+      "t": 1300.28
+    },
+    {
       "key": "Chuck",
       "ko": "(구어체) 휙 던지다, 내던지다",
       "note": "throw보다 훨씬 가볍고 무심하게 물건을 휙 집어 던지는 구어체 동사다.",
@@ -3899,6 +3906,20 @@
       "note": "생명이나 불길, 활동 등이 꺼지지 않고 계속 이어지도록 받쳐 주는 동사다.",
       "grammar": false,
       "t": 1382.44
+    },
+    {
+      "key": "thinker",
+      "ko": "생각해 볼 만한 문제, 골치 아픈 질문",
+      "note": "여기서는 사상가가 아니라 곰곰이 생각하게 만드는 수수께끼나 문제를 뜻하는 구어적 표현이다. there's a thinker for ye는 \"꽤 생각해 볼 만한 문제네\"라는 뉘앙스다.",
+      "grammar": false,
+      "t": 1385.88
+    },
+    {
+      "key": "ye",
+      "ko": "너, 너희 (you의 고어/방언형)",
+      "note": "you의 옛날식/방언식(아일랜드, 스코틀랜드 등) 표현으로, 장난스럽거나 구어적인 말투에서 쓰인다. 자동자막에서는 fast speech의 for you가 for ye로 적히기도 한다.",
+      "grammar": false,
+      "t": 1385.88
     },
     {
       "key": "innately",

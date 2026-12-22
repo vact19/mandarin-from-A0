@@ -281,6 +281,32 @@
       background: var(--surface);
     }
 
+    .tab-icon-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-left: 1px solid var(--border);
+      padding: 0 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tab-icon-btn:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .tab-icon-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
     .panel {
       display: none;
       flex-direction: column;
@@ -372,12 +398,65 @@
 
     .cue-row {
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 10px;
-      padding: 14px 14px;
+      grid-template-columns: 24px 44px 1fr;
+      gap: 8px;
+      padding: 14px 14px 14px 8px;
       border-radius: 6px;
       cursor: pointer;
       border: 1px solid transparent;
+      align-items: start;
+    }
+
+    .cue-star {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 3px 0 0;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-faint);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.12s ease, color 0.12s ease, transform 0.12s ease;
+    }
+
+    .cue-row:hover .cue-star,
+    .cue-row.active .cue-star,
+    .cue-star.bookmarked {
+      opacity: 1;
+    }
+
+    .cue-star:hover {
+      color: #f59e0b;
+      transform: scale(1.12);
+    }
+
+    .cue-star.bookmarked {
+      color: #f59e0b;
+    }
+
+    @media (hover: none) {
+      .cue-star {
+        opacity: 0.45;
+      }
+      .cue-star.bookmarked {
+        opacity: 1;
+      }
+    }
+
+    .bookmark-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .bookmark-list {
+      overflow-y: auto;
     }
 
     .cue-row:hover {
@@ -651,7 +730,9 @@
       }
 
       .workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
         padding: 0 0 24px;
         gap: 10px;
       }
@@ -665,6 +746,9 @@
         position: sticky;
         top: 0;
         z-index: 15;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         border-radius: 0;
         border-left: none;
         border-right: none;
@@ -674,6 +758,8 @@
       .right-col {
         order: 2;
         min-height: auto;
+        min-width: 0;
+        max-width: 100%;
         margin: 0 10px;
       }
 
@@ -709,9 +795,12 @@
 
       .playback-bar {
         order: 3;
+        min-width: 0;
+        max-width: 100%;
         margin: 0 10px;
         padding: 8px 10px;
         gap: 8px;
+        flex-wrap: wrap;
       }
 
       .pb-vol {
@@ -720,7 +809,10 @@
 
       .controls {
         order: 4;
+        min-width: 0;
+        max-width: 100%;
         margin: 0 10px;
+        flex-wrap: wrap;
       }
 
       .tab-btn {
@@ -738,13 +830,19 @@
       }
 
       .cue-row {
-        padding: 10px 10px;
-        gap: 8px;
+        grid-template-columns: 22px 42px minmax(0, 1fr);
+        padding: 10px 10px 10px 6px;
+        gap: 6px;
       }
 
       .cue-text {
         font-size: 1.06rem;
         line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .cue-ko {
+        overflow-wrap: anywhere;
       }
 
       body.lang-zh .cue-text {
@@ -988,7 +1086,13 @@
     <aside class="right-col">
       <div class="tabs">
         <button class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
-        <button class="tab-btn" data-tab="vocab">단어·문법장 검색</button>
+        <button class="tab-btn" data-tab="bookmarks">즐겨찾기 (<span id="bookmark-count">0</span>)</button>
+        <button class="tab-icon-btn" id="btn-tab-search" data-tab="vocab" title="단어·문법 검색 (/)" aria-label="단어·문법 검색">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
       </div>
 
       <div id="panel-subtitles" class="panel active">
@@ -1006,6 +1110,10 @@
           </div>
         </div>
         <div id="paged-cues" class="paged-cues"></div>
+      </div>
+
+      <div id="panel-bookmarks" class="panel">
+        <div id="bookmark-list" class="paged-cues bookmark-list"></div>
       </div>
 
       <div id="panel-vocab" class="panel">
@@ -1198,7 +1306,13 @@
         ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
         : "";
       const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
+      const isBm = isBookmarked(cue.s);
       row.innerHTML = `
+        <button type="button" class="cue-star${isBm ? " bookmarked" : ""}" title="즐겨찾기 토글 (b)" aria-label="즐겨찾기 토글">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="${isBm ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
         <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
         <div>
           <div class="cue-text">${annotateText(cue.text)}</div>
@@ -1207,6 +1321,11 @@
           ${detailHtml}
         </div>
       `;
+      const starBtn = row.querySelector(".cue-star");
+      starBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleBookmark(i);
+      });
       if (bindClick) {
         row.addEventListener("click", () => {
           setAutoTrack(true);
@@ -1778,12 +1897,126 @@
       if (nextPage !== currentPage) renderPage(nextPage);
     }, { passive: false });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const bookmarkListEl = document.getElementById("bookmark-list");
+    const bookmarkCountEl = document.getElementById("bookmark-count");
+    let BOOKMARKS = [];
+
+    function bmStorageKey() {
+      return `yt_ci_bookmarks_${CURRENT_SLUG || "default"}`;
+    }
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(bmStorageKey());
+        BOOKMARKS = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(BOOKMARKS)) BOOKMARKS = [];
+      } catch {
+        BOOKMARKS = [];
+      }
+      updateBookmarkCount();
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(bmStorageKey(), JSON.stringify(BOOKMARKS));
+      } catch {}
+    }
+
+    function isBookmarked(sec) {
+      return BOOKMARKS.some((b) => Math.abs(b.s - sec) < 0.05);
+    }
+
+    function updateBookmarkCount() {
+      if (bookmarkCountEl) bookmarkCountEl.textContent = String(BOOKMARKS.length);
+    }
+
+    function syncStarButtons() {
+      document.querySelectorAll("#paged-cues .cue-row").forEach((row) => {
+        const idx = Number(row.dataset.idx);
+        const cue = CUES[idx];
+        const btn = row.querySelector(".cue-star");
+        if (!cue || !btn) return;
+        const active = isBookmarked(cue.s);
+        btn.classList.toggle("bookmarked", active);
+        const poly = btn.querySelector("polygon");
+        if (poly) poly.setAttribute("fill", active ? "currentColor" : "none");
+      });
+    }
+
+    function toggleBookmark(cueIdx) {
+      const cue = CUES[cueIdx];
+      if (!cue) return;
+      const existIdx = BOOKMARKS.findIndex((b) => Math.abs(b.s - cue.s) < 0.05);
+      if (existIdx >= 0) {
+        BOOKMARKS.splice(existIdx, 1);
+      } else {
+        BOOKMARKS.push({
+          s: cue.s,
+          text: cue.text || "",
+          ko: cue.ko || "",
+          createdAt: Date.now()
+        });
+        BOOKMARKS.sort((a, b) => a.s - b.s);
+      }
+      saveBookmarks();
+      updateBookmarkCount();
+      syncStarButtons();
+      renderBookmarks();
+    }
+
+    function renderBookmarks() {
+      if (!bookmarkListEl) return;
+      if (BOOKMARKS.length === 0) {
+        bookmarkListEl.innerHTML = `<div class="bookmark-empty">아직 즐겨찾기한 문장이 없습니다.<br>자막 왼쪽의 별표를 누르거나 재생 중 <code>b</code> 키를 눌러 추가하세요.</div>`;
+        return;
+      }
+      bookmarkListEl.innerHTML = "";
+      BOOKMARKS.forEach((bm) => {
+        const cueIdx = findCueAtTime(bm.s);
+        const row = document.createElement("div");
+        row.className = "cue-row";
+        row.innerHTML = `
+          <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+          <div class="cue-time">${fmtTime(bm.s)}</div>
+          <div>
+            <div class="cue-text">${bm.text}</div>
+            <div class="cue-ko ko-text">${bm.ko || ""}</div>
+          </div>
+        `;
+        row.querySelector(".cue-star").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = BOOKMARKS.findIndex((b) => Math.abs(b.s - bm.s) < 0.05);
+          if (idx >= 0) BOOKMARKS.splice(idx, 1);
+          saveBookmarks();
+          updateBookmarkCount();
+          syncStarButtons();
+          renderBookmarks();
+        });
+        row.addEventListener("click", () => {
+          setAutoTrack(true);
+          if (cueIdx >= 0) seekToCue(cueIdx, true);
+        });
+        bookmarkListEl.appendChild(row);
+      });
+    }
+
+    function activateTab(tabName) {
+      document.querySelectorAll(".tab-btn, .tab-icon-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${tabName}`);
+      });
+      if (tabName === "bookmarks") renderBookmarks();
+    }
+
+    document.querySelectorAll(".tab-btn, .tab-icon-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+        activateTab(btn.dataset.tab);
       });
     });
 
@@ -1804,6 +2037,12 @@
         seekToCue(Math.min(CUES.length - 1, activeIdx + 1), true);
       } else if (e.key === "r" || e.key === "R") {
         seekToCue(Math.max(0, activeIdx), true);
+      } else if (e.key === "b" || e.key === "B") {
+        if (activeIdx >= 0 && activeIdx < CUES.length) toggleBookmark(activeIdx);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        activateTab("vocab");
+        if (vocabSearch) vocabSearch.focus();
       } else if (e.key === "k" || e.key === "K") {
         btnKo.click();
       } else if (IS_ZH && (e.key === "p" || e.key === "P")) {
@@ -1860,6 +2099,8 @@
       SCENES = data.scenes || [];
       CUES = data.cues || [];
       DICT = data.dict || [];
+      loadBookmarks();
+      renderBookmarks();
 
       document.title = `${data.title} — ${IS_MINING ? "Sentence Mining" : "CI 플레이어"}`;
       document.getElementById("page-title").textContent = data.title;
