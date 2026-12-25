@@ -1804,8 +1804,8 @@
     {
       "s": 1137.52,
       "e": 1141.99,
-      "text": "earthquake barring all that at least things are usually over with quickly although some earthquakes have been",
-      "ko": "뭐 그 모든 걸 제쳐두고라도 보통은 금방 끝나는 편입니다. 다만 어떤 지진은"
+      "text": "earthquake barring all else at least things are usually over with quickly although some earthquakes have been",
+      "ko": "다른 모든 건 제쳐두고라도 보통은 금방 끝나는 편입니다. 다만 어떤 지진은"
     },
     {
       "s": 1142.0,
@@ -3698,6 +3698,13 @@
       "t": 1134.68
     },
     {
+      "key": "barring all else",
+      "ko": "다른 모든 건 제쳐두고라도, 그 밖의 것은 제외하고",
+      "note": "barring은 '~을 제외하고, ~이 없다면'이라는 뜻의 전치사다. barring all else는 앞선 세부 사항이나 다른 요인은 일단 접어두고 핵심으로 넘어갈 때 쓰는 표현이다.",
+      "grammar": true,
+      "t": 1137.52
+    },
+    {
       "key": "over with",
       "ko": "(불쾌한 일이) 끝나다, 마무리되다",
       "note": "be over with: 지진이나 힘든 일이 빨리 지나가서 끝난다는 구어체 표현이다.",
@@ -3892,6 +3899,13 @@
       "note": "산의 가장 높은 꼭대기(또는 정상회담)를 뜻하는 명사다.",
       "grammar": false,
       "t": 1371.12
+    },
+    {
+      "key": "as are the occasional crater and field",
+      "ko": "가끔 있는 분화구나 들판도 마찬가지다",
+      "note": "앞 문장의 are home to such Flames를 받아 반복을 피한 도치 구문(as + 동사 + 주어)이다. 정상 어순은 and the occasional crater and field are (home to such flames), too.이며, 앞 문장 동사가 be동사(are)라 as are를 썼다. the occasional + 단수 명사는 '가끔씩 있는, 드문드문 보이는 ~'라는 뜻이다.",
+      "grammar": true,
+      "t": 1374.72
     },
     {
       "key": "crater",

@@ -97,13 +97,141 @@
     }
 
     .workspace {
+      position: relative;
+      width: var(--workspace-w, 87%);
       max-width: 1440px;
       margin: 0 auto;
       padding: 18px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, var(--split-left, 0.53fr)) 20px minmax(0, var(--split-right, 0.47fr));
+      gap: 0;
       align-items: start;
+    }
+
+    .edge-resizer {
+      position: absolute;
+      top: 18px;
+      bottom: 28px;
+      width: 16px;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      z-index: 6;
+    }
+
+    .edge-resizer--left {
+      left: 2px;
+    }
+
+    .edge-resizer--right {
+      right: 2px;
+    }
+
+    .edge-resizer::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: transparent;
+      transition: background 0.14s ease;
+    }
+
+    .edge-resizer:hover::before,
+    body.is-edge-resizing .edge-resizer::before {
+      background: var(--accent-border);
+    }
+
+    .edge-resizer .split-reset {
+      top: 10px;
+    }
+
+    .edge-resizer:hover .split-reset,
+    .edge-resizer .split-reset:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.is-edge-resizing {
+      cursor: ew-resize !important;
+      user-select: none !important;
+    }
+
+    body.is-edge-resizing iframe {
+      pointer-events: none !important;
+    }
+
+    .split-resizer {
+      position: relative;
+      align-self: stretch;
+      min-height: 360px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .split-resizer::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: transparent;
+      transition: background 0.14s ease;
+    }
+
+    .split-resizer:hover::before,
+    body.is-resizing .split-resizer::before {
+      background: var(--accent-border);
+    }
+
+    .split-reset {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: opacity 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      z-index: 5;
+    }
+
+    .split-resizer:hover .split-reset,
+    .split-reset:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .split-reset:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    body.is-resizing {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+
+    body.is-resizing iframe {
+      pointer-events: none !important;
     }
 
     .left-col {
@@ -398,22 +526,29 @@
 
     .cue-row {
       display: grid;
-      grid-template-columns: 24px 44px 1fr;
-      gap: 8px;
-      padding: 14px 14px 14px 8px;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      padding: 14px 14px;
       border-radius: 6px;
       cursor: pointer;
       border: 1px solid transparent;
       align-items: start;
     }
 
+    .cue-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
     .cue-star {
       appearance: none;
       background: transparent;
       border: none;
-      padding: 3px 0 0;
-      width: 24px;
-      height: 24px;
+      padding: 0;
+      width: 20px;
+      height: 20px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -737,6 +872,11 @@
         gap: 10px;
       }
 
+      .split-resizer,
+      .edge-resizer {
+        display: none;
+      }
+
       .left-col {
         display: contents;
       }
@@ -830,9 +970,9 @@
       }
 
       .cue-row {
-        grid-template-columns: 22px 42px minmax(0, 1fr);
-        padding: 10px 10px 10px 6px;
-        gap: 6px;
+        grid-template-columns: 42px minmax(0, 1fr);
+        padding: 10px 10px;
+        gap: 8px;
       }
 
       .cue-text {
@@ -897,14 +1037,35 @@
       gap: 12px;
     }
 
+    body.bed-cw .split-resizer,
+    body.bed-ccw .split-resizer {
+      display: none;
+    }
+
     body.bed-cw .left-col,
     body.bed-ccw .left-col {
-      position: static;
+      display: contents;
+    }
+
+    body.bed-cw .player-card,
+    body.bed-ccw .player-card {
+      order: 1;
     }
 
     body.bed-cw .right-col,
     body.bed-ccw .right-col {
+      order: 2;
       min-height: auto;
+    }
+
+    body.bed-cw .playback-bar,
+    body.bed-ccw .playback-bar {
+      order: 3;
+    }
+
+    body.bed-cw .controls,
+    body.bed-ccw .controls {
+      order: 4;
     }
 
     body.bed-cw .shortcuts-hint,
@@ -1083,6 +1244,17 @@
       </div>
     </section>
 
+    <div id="edge-resizer-left" class="edge-resizer edge-resizer--left" data-side="left" title="드래그해서 좌우 여백 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="전체 화면 너비 조절 (왼쪽)">
+      <button type="button" class="split-reset edge-reset" title="기본 너비로 복원" aria-label="기본 너비로 복원">↺</button>
+    </div>
+    <div id="edge-resizer-right" class="edge-resizer edge-resizer--right" data-side="right" title="드래그해서 좌우 여백 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="전체 화면 너비 조절 (오른쪽)">
+      <button type="button" class="split-reset edge-reset" title="기본 너비로 복원" aria-label="기본 너비로 복원">↺</button>
+    </div>
+
+    <div id="split-resizer" class="split-resizer" title="드래그해서 비율 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="영상과 자막 영역 폭 조절">
+      <button type="button" id="split-reset" class="split-reset" title="기본 비율로 복원" aria-label="기본 비율로 복원">↺</button>
+    </div>
+
     <aside class="right-col">
       <div class="tabs">
         <button class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
@@ -1258,17 +1430,42 @@
       }
 
       popoverEl.classList.add("visible");
-      const rect = tokenEl.getBoundingClientRect();
-      const popRect = popoverEl.getBoundingClientRect();
+      const rawRect = tokenEl.getBoundingClientRect();
+      const rect = toPopoverSpace(rawRect);
+      const popW = popoverEl.offsetWidth;
+      const popH = popoverEl.offsetHeight;
+      const boundW = bedMode === "off" ? window.innerWidth : document.body.clientWidth;
 
-      let top = rect.top - popRect.height - 8;
+      let top = rect.top - popH - 8;
       if (top < 8) top = rect.bottom + 8;
 
-      let left = rect.left + rect.width / 2 - popRect.width / 2;
-      left = Math.max(10, Math.min(window.innerWidth - popRect.width - 10, left));
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(10, Math.min(boundW - popW - 10, left));
 
       popoverEl.style.top = `${top}px`;
       popoverEl.style.left = `${left}px`;
+    }
+
+    function toPopoverSpace(rect) {
+      if (bedMode === "off") return rect;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const bw = document.body.clientWidth;
+      const bh = document.body.clientHeight;
+      const toLocal = (vx, vy) => {
+        const dx = vx - cx;
+        const dy = vy - cy;
+        return bedMode === "cw"
+          ? { x: dy + bw / 2, y: -dx + bh / 2 }
+          : { x: -dy + bw / 2, y: dx + bh / 2 };
+      };
+      const p1 = toLocal(rect.left, rect.top);
+      const p2 = toLocal(rect.right, rect.bottom);
+      const left = Math.min(p1.x, p2.x);
+      const right = Math.max(p1.x, p2.x);
+      const top = Math.min(p1.y, p2.y);
+      const bottom = Math.max(p1.y, p2.y);
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
     }
 
     function hidePopover() {
@@ -1308,12 +1505,14 @@
       const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
       const isBm = isBookmarked(cue.s);
       row.innerHTML = `
-        <button type="button" class="cue-star${isBm ? " bookmarked" : ""}" title="즐겨찾기 토글 (b)" aria-label="즐겨찾기 토글">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="${isBm ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-          </svg>
-        </button>
-        <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
+        <div class="cue-side">
+          <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
+          <button type="button" class="cue-star${isBm ? " bookmarked" : ""}" title="즐겨찾기 토글 (b)" aria-label="즐겨찾기 토글">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isBm ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        </div>
         <div>
           <div class="cue-text">${annotateText(cue.text)}</div>
           ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
@@ -1976,12 +2175,14 @@
         const row = document.createElement("div");
         row.className = "cue-row";
         row.innerHTML = `
-          <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </button>
-          <div class="cue-time">${fmtTime(bm.s)}</div>
+          <div class="cue-side">
+            <div class="cue-time">${fmtTime(bm.s)}</div>
+            <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          </div>
           <div>
             <div class="cue-text">${bm.text}</div>
             <div class="cue-ko ko-text">${bm.ko || ""}</div>
@@ -2154,6 +2355,155 @@
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => recomputeLayoutAndRender(), 120);
+      });
+
+      const SPLIT_KEY = "yt_ci_split_ratio";
+      const workspaceEl = document.querySelector(".workspace");
+      const splitResizer = document.getElementById("split-resizer");
+      const splitReset = document.getElementById("split-reset");
+
+      function applySplitRatio(ratio) {
+        if (!workspaceEl) return;
+        if (typeof ratio === "number" && Number.isFinite(ratio)) {
+          const clamped = Math.max(0.25, Math.min(0.78, ratio));
+          workspaceEl.style.setProperty("--split-left", `${clamped.toFixed(4)}fr`);
+          workspaceEl.style.setProperty("--split-right", `${(1 - clamped).toFixed(4)}fr`);
+        } else {
+          workspaceEl.style.removeProperty("--split-left");
+          workspaceEl.style.removeProperty("--split-right");
+        }
+      }
+
+      try {
+        const savedRatio = parseFloat(localStorage.getItem(SPLIT_KEY));
+        if (Number.isFinite(savedRatio)) applySplitRatio(savedRatio);
+      } catch {}
+
+      function resetSplitRatio() {
+        applySplitRatio(null);
+        try {
+          localStorage.removeItem(SPLIT_KEY);
+        } catch {}
+        recomputeLayoutAndRender();
+      }
+
+      if (splitReset) {
+        splitReset.addEventListener("pointerdown", (e) => e.stopPropagation());
+        splitReset.addEventListener("click", (e) => {
+          e.stopPropagation();
+          resetSplitRatio();
+        });
+      }
+
+      if (splitResizer && workspaceEl) {
+        splitResizer.addEventListener("dblclick", resetSplitRatio);
+        splitResizer.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target === splitReset) return;
+          e.preventDefault();
+          splitResizer.setPointerCapture(e.pointerId);
+          document.body.classList.add("is-resizing");
+
+          const onMove = (ev) => {
+            const rect = workspaceEl.getBoundingClientRect();
+            const cs = getComputedStyle(workspaceEl);
+            const padL = parseFloat(cs.paddingLeft) || 0;
+            const padR = parseFloat(cs.paddingRight) || 0;
+            const innerW = rect.width - padL - padR - 20;
+            if (innerW <= 0) return;
+            const minLeft = 380;
+            const minRight = 320;
+            const rawLeft = ev.clientX - rect.left - padL;
+            const clampedLeft = Math.max(minLeft, Math.min(innerW - minRight, rawLeft));
+            const ratio = clampedLeft / innerW;
+            applySplitRatio(ratio);
+            try {
+              localStorage.setItem(SPLIT_KEY, String(ratio.toFixed(4)));
+            } catch {}
+          };
+
+          const onEnd = () => {
+            document.body.classList.remove("is-resizing");
+            splitResizer.removeEventListener("pointermove", onMove);
+            splitResizer.removeEventListener("pointerup", onEnd);
+            splitResizer.removeEventListener("pointercancel", onEnd);
+            recomputeLayoutAndRender();
+          };
+
+          splitResizer.addEventListener("pointermove", onMove);
+          splitResizer.addEventListener("pointerup", onEnd);
+          splitResizer.addEventListener("pointercancel", onEnd);
+        });
+      }
+
+      const WORKSPACE_W_KEY = "yt_ci_workspace_width";
+      const DEFAULT_WORKSPACE_W = 87;
+      const edgeResizers = Array.from(document.querySelectorAll(".edge-resizer"));
+
+      function applyWorkspaceWidth(pct) {
+        if (!workspaceEl) return;
+        if (typeof pct === "number" && Number.isFinite(pct)) {
+          const clamped = Math.max(55, Math.min(100, pct));
+          workspaceEl.style.setProperty("--workspace-w", `${clamped.toFixed(2)}%`);
+        } else {
+          workspaceEl.style.removeProperty("--workspace-w");
+        }
+      }
+
+      try {
+        const savedW = parseFloat(localStorage.getItem(WORKSPACE_W_KEY));
+        if (Number.isFinite(savedW)) applyWorkspaceWidth(savedW);
+      } catch {}
+
+      function resetWorkspaceWidth() {
+        applyWorkspaceWidth(DEFAULT_WORKSPACE_W);
+        try {
+          localStorage.removeItem(WORKSPACE_W_KEY);
+        } catch {}
+        recomputeLayoutAndRender();
+      }
+
+      edgeResizers.forEach((handle) => {
+        const resetBtn = handle.querySelector(".edge-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+          resetBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            resetWorkspaceWidth();
+          });
+        }
+
+        handle.addEventListener("dblclick", resetWorkspaceWidth);
+        handle.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target === resetBtn) return;
+          e.preventDefault();
+          handle.setPointerCapture(e.pointerId);
+          document.body.classList.add("is-edge-resizing");
+
+          const side = handle.dataset.side;
+          const onMove = (ev) => {
+            const vw = window.innerWidth;
+            if (!vw) return;
+            const centerX = vw / 2;
+            const halfW = side === "left" ? centerX - ev.clientX : ev.clientX - centerX;
+            const pct = Math.max(55, Math.min(100, ((halfW * 2) / vw) * 100));
+            applyWorkspaceWidth(pct);
+            try {
+              localStorage.setItem(WORKSPACE_W_KEY, pct.toFixed(2));
+            } catch {}
+          };
+
+          const onEnd = () => {
+            document.body.classList.remove("is-edge-resizing");
+            handle.removeEventListener("pointermove", onMove);
+            handle.removeEventListener("pointerup", onEnd);
+            handle.removeEventListener("pointercancel", onEnd);
+            recomputeLayoutAndRender();
+          };
+
+          handle.addEventListener("pointermove", onMove);
+          handle.addEventListener("pointerup", onEnd);
+          handle.addEventListener("pointercancel", onEnd);
+        });
       });
 
       dataReady = true;
