@@ -594,6 +594,29 @@
       overflow-y: auto;
     }
 
+    .bookmark-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .bookmark-sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bookmark-sync-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .cue-row:hover {
       background: var(--surface-subtle);
     }
@@ -1285,6 +1308,14 @@
       </div>
 
       <div id="panel-bookmarks" class="panel">
+        <div class="bookmark-sync-bar">
+          <div class="bookmark-sync-actions">
+            <button type="button" id="btn-sync-key" class="page-btn" title="동기화 API 키 설정">키 설정</button>
+            <button type="button" id="btn-sync-push" class="page-btn" title="모든 영상 즐겨찾기를 클라우드에 업로드">업로드</button>
+            <button type="button" id="btn-sync-pull" class="page-btn" title="클라우드 즐겨찾기를 불러와 병합">불러오기</button>
+          </div>
+          <span id="sync-status" class="bookmark-sync-status"></span>
+        </div>
         <div id="bookmark-list" class="paged-cues bookmark-list"></div>
       </div>
 
@@ -2214,6 +2245,135 @@
       });
       if (tabName === "bookmarks") renderBookmarks();
     }
+
+    const SYNC_API_URL = "https://168-107-2-146.sslip.io/api/bookmarks";
+    const SYNC_KEY_STORAGE = "yt_ci_sync_api_key";
+    const syncStatusEl = document.getElementById("sync-status");
+
+    function setSyncStatus(msg, isError = false) {
+      if (!syncStatusEl) return;
+      syncStatusEl.textContent = msg;
+      syncStatusEl.style.color = isError ? "#dc2626" : "var(--text-muted)";
+    }
+
+    function getSyncKey() {
+      try {
+        return (localStorage.getItem(SYNC_KEY_STORAGE) || "").trim();
+      } catch {
+        return "";
+      }
+    }
+
+    function promptSyncKey() {
+      const current = getSyncKey();
+      const input = window.prompt(
+        "OCI 동기화 API 키를 입력하세요 (비워두면 삭제):",
+        current
+      );
+      if (input === null) return false;
+      const trimmed = input.trim();
+      try {
+        if (trimmed) {
+          localStorage.setItem(SYNC_KEY_STORAGE, trimmed);
+          setSyncStatus("동기화 키 저장됨");
+        } else {
+          localStorage.removeItem(SYNC_KEY_STORAGE);
+          setSyncStatus("동기화 키 삭제됨");
+        }
+      } catch {}
+      return Boolean(trimmed);
+    }
+
+    function collectAllBookmarks() {
+      const prefix = "yt_ci_bookmarks_";
+      const result = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || !k.startsWith(prefix)) continue;
+          const slug = k.slice(prefix.length);
+          const parsed = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(parsed)) result[slug] = parsed;
+        }
+      } catch {}
+      return result;
+    }
+
+    function mergeBookmarkLists(localList, remoteList) {
+      const merged = Array.isArray(localList) ? [...localList] : [];
+      (Array.isArray(remoteList) ? remoteList : []).forEach((item) => {
+        if (!item || typeof item.s !== "number") return;
+        const exists = merged.some((b) => Math.abs(b.s - item.s) < 0.05);
+        if (!exists) merged.push(item);
+      });
+      merged.sort((a, b) => a.s - b.s);
+      return merged;
+    }
+
+    async function pushBookmarksToCloud() {
+      let key = getSyncKey();
+      if (!key && !promptSyncKey()) return;
+      key = getSyncKey();
+      setSyncStatus("업로드 중...");
+      try {
+        const data = collectAllBookmarks();
+        const res = await fetch(SYNC_API_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-API-Key": key,
+          },
+          body: JSON.stringify({ data }),
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? "API 키가 일치하지 않음" : `HTTP ${res.status}`);
+        }
+        const total = Object.values(data).reduce((sum, arr) => sum + arr.length, 0);
+        setSyncStatus(`업로드 완료 (${total}개)`);
+      } catch (err) {
+        setSyncStatus(`업로드 실패: ${err.message}`, true);
+      }
+    }
+
+    async function pullBookmarksFromCloud() {
+      let key = getSyncKey();
+      if (!key && !promptSyncKey()) return;
+      key = getSyncKey();
+      setSyncStatus("불러오는 중...");
+      try {
+        const res = await fetch(SYNC_API_URL, {
+          method: "GET",
+          headers: { "X-API-Key": key },
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? "API 키가 일치하지 않음" : `HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        const remote = payload?.data || {};
+        const prefix = "yt_ci_bookmarks_";
+        let total = 0;
+        Object.entries(remote).forEach(([slug, list]) => {
+          const storageKey = `${prefix}${slug}`;
+          let localList = [];
+          try {
+            localList = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          } catch {}
+          const merged = mergeBookmarkLists(localList, list);
+          localStorage.setItem(storageKey, JSON.stringify(merged));
+          total += merged.length;
+        });
+        loadBookmarks();
+        syncStarButtons();
+        renderBookmarks();
+        setSyncStatus(`불러오기 완료 (${total}개)`);
+      } catch (err) {
+        setSyncStatus(`불러오기 실패: ${err.message}`, true);
+      }
+    }
+
+    document.getElementById("btn-sync-key")?.addEventListener("click", promptSyncKey);
+    document.getElementById("btn-sync-push")?.addEventListener("click", pushBookmarksToCloud);
+    document.getElementById("btn-sync-pull")?.addEventListener("click", pullBookmarksFromCloud);
 
     document.querySelectorAll(".tab-btn, .tab-icon-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
