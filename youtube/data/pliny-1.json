@@ -356,7 +356,7 @@
     {
       "s": 192.28,
       "e": 195.44,
-      "text": "utterly scatterbrained it's his fault not mine anyway take it",
+      "text": "utterly scatterbrained it's his fault not mine anyway take it away",
       "ko": "[음악]"
     },
     {
@@ -369,7 +369,7 @@
       "s": 214.64,
       "e": 216.71,
       "text": "right let me get right ahead of things these books are strictly about this",
-      "ko": "좋아, 바로 본론부터 치고 나가지. 이 책들은 오직 이 세상과"
+      "ko": "좋아, 시작하기 전에 미리 선부터 긋고 가지. 이 책들은 오직 이 세상과"
     },
     {
       "s": 216.72,
@@ -501,8 +501,8 @@
     {
       "s": 298.08,
       "e": 301.63,
-      "text": "others that's the way the old Roman not no and that's the way the noblest Noble",
-      "ko": "그게 옛 로마 방식— 아, 아니지, 그게 가장 고귀한 귀족 중의 귀족,"
+      "text": "others that's the way the old Roman nobles and that's the way the noblest Noble",
+      "ko": "그게 옛 로마 귀족들의 방식이고, 가장 고귀한 귀족 중의 귀족,"
     },
     {
       "s": 301.64,
@@ -1333,7 +1333,7 @@
     {
       "s": 837.44,
       "e": 842.43,
-      "text": "clouds air and Fire Let's down from the air onto the Earth Good Old Mother Earth",
+      "text": "clouds air and Fire Let's come down from the air onto the Earth Good Old Mother Earth",
       "ko": "섞여서 나오는 거야. 자, 대기에서 내려와 땅으로, 우리 정겨운 어머니 대지로 가보자."
     },
     {
@@ -1574,7 +1574,7 @@
     {
       "s": 987.64,
       "e": 991.39,
-      "text": "stars squink their way out of of the Horizon as they go also eclipses show",
+      "text": "stars squink their way out of the Horizon as they go also eclipses show",
       "ko": "새로운 별들이 수평선 너머로 빼꼼 고개를 내밀거든요. 또 일식과 월식을 보면"
     },
     {
@@ -1666,7 +1666,7 @@
     {
       "s": 1046.92,
       "e": 1049.67,
-      "text": "people there don't know what hours are but because because of the way the sun",
+      "text": "people there don't know what hours are but because of the way the sun",
       "ko": "거기 사람들은 '몇 시'라는 개념 자체를 모릅니다. 어쨌든 태양이 움직이는 방식 때문에"
     },
     {
@@ -2121,7 +2121,7 @@
     {
       "s": 1345.56,
       "e": 1349.27,
-      "text": "are three Springs all of which also kill you instantly but but in a much less",
+      "text": "are three Springs all of which also kill you instantly but in a much less",
       "ko": "샘이 세 개 있는데 셋 다 마찬가지로 사람을 즉사시키지만,"
     },
     {
@@ -2293,13 +2293,13 @@
     {
       "s": 1456.76,
       "e": 1460.35,
-      "text": "I'm Pliny the Elder et",
-      "ko": "난 대 플리니우스였고, 그라치... 아무튼 이만."
+      "text": "I'm Pliny the Elder et gratias ago tibi qui spectandi",
+      "ko": "난 대 플리니우스였고, 시청해 줘서 고맙다. (라틴어: et gratias ago tibi qui spectandi)"
     },
     {
       "s": 1463.0,
       "e": 1467.16,
-      "text": "gratias the pope sitting at home fuming in my pronunciation right there",
+      "text": "the pope sitting at home fuming at my pronunciation right there",
       "ko": "지금쯤 교황님이 집에서 내 발음 듣고 열받아 씩씩거리고 계시겠네."
     }
   ],
@@ -2643,7 +2643,7 @@
     {
       "key": "get right ahead of",
       "ko": "~에 앞서 먼저 짚고 넘어가다",
-      "note": "본격적인 이야기에 들어가기 전에 미리 선을 긋고 오해를 차단하겠다는 구어체 표현이다.",
+      "note": "여기서 right는 뒤에 오는 ahead of를 강조하는 부사(바로, 곧장)다. get ahead 단독으로는 (경쟁·커리어 등에서) 앞서나가다/성공하다는 뜻이고, get ahead of things/a problem은 오해나 문제가 생기기 전에 미리 선제 대응하다·짚고 넘어가다는 뜻이다. 참고로 get ahead of yourself처럼 재귀대명사를 쓰면 현실보다 혼자 앞서가며 김칫국 마시다/성급하게 굴다는 뜻이 된다.",
       "grammar": true,
       "t": 214.64
     },
