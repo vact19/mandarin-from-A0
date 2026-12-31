@@ -94,7 +94,7 @@
       "range_label": "전체 (0:00–3:23)",
       "start": 0.0,
       "end": 220.0,
-      "cue_count": 156
+      "cue_count": 78
     },
     {
       "slug": "sam-baby-superpowers",
@@ -104,7 +104,7 @@
       "range_label": "전체 (0:00–3:37)",
       "start": 0.0,
       "end": 230.0,
-      "cue_count": 200
+      "cue_count": 100
     },
     {
       "slug": "sam-medieval-weapons",
@@ -114,7 +114,7 @@
       "range_label": "전체 (0:00–4:58)",
       "start": 0.0,
       "end": 310.0,
-      "cue_count": 276
+      "cue_count": 138
     },
     {
       "slug": "sam-obscure-units",
@@ -124,17 +124,7 @@
       "range_label": "전체 (0:00–4:52)",
       "start": 0.0,
       "end": 305.0,
-      "cue_count": 262
-    },
-    {
-      "slug": "sam-weird-laws",
-      "video_id": "jAd4fSUEVnU",
-      "lang": "en",
-      "title": "Weird Laws from Around the World — Sam O'Nella",
-      "range_label": "전체 (0:00–6:46)",
-      "start": 0.0,
-      "end": 420.0,
-      "cue_count": 270
+      "cue_count": 131
     },
     {
       "slug": "sam-why-produce-sucked",
@@ -144,7 +134,7 @@
       "range_label": "전체 (0:00–7:33)",
       "start": 0.0,
       "end": 465.0,
-      "cue_count": 428
+      "cue_count": 214
     },
     {
       "slug": "sam-obsolete-inventions",
@@ -154,7 +144,7 @@
       "range_label": "전체 (0:00–6:56)",
       "start": 0.0,
       "end": 430.0,
-      "cue_count": 452
+      "cue_count": 226
     },
     {
       "slug": "sam-straws",
@@ -164,7 +154,7 @@
       "range_label": "전체 (0:00–2:32)",
       "start": 0.0,
       "end": 165.0,
-      "cue_count": 120
+      "cue_count": 60
     },
     {
       "slug": "sam-thorium",
@@ -174,7 +164,7 @@
       "range_label": "전체 (0:00–4:33)",
       "start": 0.0,
       "end": 285.0,
-      "cue_count": 220
+      "cue_count": 110
     },
     {
       "slug": "sam-childhood-story",
@@ -184,7 +174,7 @@
       "range_label": "전체 (0:00–2:20)",
       "start": 0.0,
       "end": 155.0,
-      "cue_count": 110
+      "cue_count": 55
     },
     {
       "slug": "sam-unicycling",
@@ -194,7 +184,7 @@
       "range_label": "전체 (0:00–4:07)",
       "start": 0.0,
       "end": 260.0,
-      "cue_count": 192
+      "cue_count": 96
     },
     {
       "slug": "sam-gain-weight",
@@ -204,7 +194,7 @@
       "range_label": "전체 (0:00–4:39)",
       "start": 0.0,
       "end": 290.0,
-      "cue_count": 200
+      "cue_count": 100
     },
     {
       "slug": "sam-announcements",
@@ -214,7 +204,7 @@
       "range_label": "전체 (0:00–1:39)",
       "start": 0.0,
       "end": 110.0,
-      "cue_count": 94
+      "cue_count": 47
     }
   ]
 }
