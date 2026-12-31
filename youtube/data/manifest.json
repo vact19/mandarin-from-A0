@@ -185,6 +185,36 @@
       "start": 0.0,
       "end": 155.0,
       "cue_count": 110
+    },
+    {
+      "slug": "sam-unicycling",
+      "video_id": "yhRQsBICnPY",
+      "lang": "en",
+      "title": "Beginner's Guide to Unicycling — Sam O'Nella",
+      "range_label": "전체 (0:00–4:07)",
+      "start": 0.0,
+      "end": 260.0,
+      "cue_count": 192
+    },
+    {
+      "slug": "sam-gain-weight",
+      "video_id": "7XUHmxx4_dY",
+      "lang": "en",
+      "title": "How to Gain Weight — Sam O'Nella",
+      "range_label": "전체 (0:00–4:39)",
+      "start": 0.0,
+      "end": 290.0,
+      "cue_count": 200
+    },
+    {
+      "slug": "sam-announcements",
+      "video_id": "tOryRCeIAos",
+      "lang": "en",
+      "title": "A Few Announcements — Sam O'Nella",
+      "range_label": "전체 (0:00–1:39)",
+      "start": 0.0,
+      "end": 110.0,
+      "cue_count": 94
     }
   ]
 }
