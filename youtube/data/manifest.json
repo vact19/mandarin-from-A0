@@ -135,6 +135,56 @@
       "start": 0.0,
       "end": 420.0,
       "cue_count": 270
+    },
+    {
+      "slug": "sam-why-produce-sucked",
+      "video_id": "rZizVUKe4sQ",
+      "lang": "en",
+      "title": "Why Produce Used to Suck — Sam O'Nella",
+      "range_label": "전체 (0:00–7:33)",
+      "start": 0.0,
+      "end": 465.0,
+      "cue_count": 428
+    },
+    {
+      "slug": "sam-obsolete-inventions",
+      "video_id": "K_NRBkJtNAI",
+      "lang": "en",
+      "title": "Obscure Obsolete Inventions — Sam O'Nella",
+      "range_label": "전체 (0:00–6:56)",
+      "start": 0.0,
+      "end": 430.0,
+      "cue_count": 452
+    },
+    {
+      "slug": "sam-straws",
+      "video_id": "lO27dEaCS3c",
+      "lang": "en",
+      "title": "The Different Kinds of Straws — Sam O'Nella",
+      "range_label": "전체 (0:00–2:32)",
+      "start": 0.0,
+      "end": 165.0,
+      "cue_count": 120
+    },
+    {
+      "slug": "sam-thorium",
+      "video_id": "jjM9E6d42-M",
+      "lang": "en",
+      "title": "Why Thorium rocks — Sam O'Nella",
+      "range_label": "전체 (0:00–4:33)",
+      "start": 0.0,
+      "end": 285.0,
+      "cue_count": 220
+    },
+    {
+      "slug": "sam-childhood-story",
+      "video_id": "VCX9Ia-CYPo",
+      "lang": "en",
+      "title": "A Childhood Story — Sam O'Nella",
+      "range_label": "전체 (0:00–2:20)",
+      "start": 0.0,
+      "end": 155.0,
+      "cue_count": 110
     }
   ]
 }
