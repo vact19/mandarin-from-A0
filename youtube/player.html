@@ -97,13 +97,141 @@
     }
 
     .workspace {
+      position: relative;
+      width: var(--workspace-w, 87%);
       max-width: 1440px;
       margin: 0 auto;
       padding: 18px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, var(--split-left, 0.53fr)) 20px minmax(0, var(--split-right, 0.47fr));
+      gap: 0;
       align-items: start;
+    }
+
+    .edge-resizer {
+      position: absolute;
+      top: 18px;
+      bottom: 28px;
+      width: 16px;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      z-index: 6;
+    }
+
+    .edge-resizer--left {
+      left: 2px;
+    }
+
+    .edge-resizer--right {
+      right: 2px;
+    }
+
+    .edge-resizer::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: transparent;
+      transition: background 0.14s ease;
+    }
+
+    .edge-resizer:hover::before,
+    body.is-edge-resizing .edge-resizer::before {
+      background: var(--accent-border);
+    }
+
+    .edge-resizer .split-reset {
+      top: 10px;
+    }
+
+    .edge-resizer:hover .split-reset,
+    .edge-resizer .split-reset:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.is-edge-resizing {
+      cursor: ew-resize !important;
+      user-select: none !important;
+    }
+
+    body.is-edge-resizing iframe {
+      pointer-events: none !important;
+    }
+
+    .split-resizer {
+      position: relative;
+      align-self: stretch;
+      min-height: 360px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .split-resizer::before {
+      content: "";
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: transparent;
+      transition: background 0.14s ease;
+    }
+
+    .split-resizer:hover::before,
+    body.is-resizing .split-resizer::before {
+      background: var(--accent-border);
+    }
+
+    .split-reset {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: opacity 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      z-index: 5;
+    }
+
+    .split-resizer:hover .split-reset,
+    .split-reset:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .split-reset:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    body.is-resizing {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+
+    body.is-resizing iframe {
+      pointer-events: none !important;
     }
 
     .left-col {
@@ -130,6 +258,67 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .playback-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pb-btn {
+      appearance: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pb-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .pb-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pb-seek {
+      flex: 1;
+      min-width: 80px;
+      height: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pb-vol-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pb-vol {
+      width: 72px;
+      height: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .controls {
@@ -216,6 +405,32 @@
 
     .tab-btn.active {
       color: var(--text);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .tab-icon-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-left: 1px solid var(--border);
+      padding: 0 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tab-icon-btn:hover {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+
+    .tab-icon-btn.active {
+      color: var(--accent);
       border-bottom-color: var(--accent);
       background: var(--surface);
     }
@@ -317,6 +532,89 @@
       border-radius: 6px;
       cursor: pointer;
       border: 1px solid transparent;
+      align-items: start;
+    }
+
+    .cue-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .cue-star {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-faint);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.12s ease, color 0.12s ease, transform 0.12s ease;
+    }
+
+    .cue-row:hover .cue-star,
+    .cue-row.active .cue-star,
+    .cue-star.bookmarked {
+      opacity: 1;
+    }
+
+    .cue-star:hover {
+      color: #f59e0b;
+      transform: scale(1.12);
+    }
+
+    .cue-star.bookmarked {
+      color: #f59e0b;
+    }
+
+    @media (hover: none) {
+      .cue-star {
+        opacity: 0.45;
+      }
+      .cue-star.bookmarked {
+        opacity: 1;
+      }
+    }
+
+    .bookmark-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .bookmark-list {
+      overflow-y: auto;
+    }
+
+    .bookmark-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-wrap: wrap;
+    }
+
+    .bookmark-sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bookmark-sync-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     .cue-row:hover {
@@ -580,26 +878,146 @@
     }
 
     @media (max-width: 960px) {
+      header {
+        position: static;
+        padding: 10px 12px;
+      }
+
       .shortcuts-hint {
         display: none;
       }
 
       .workspace {
-        grid-template-columns: 1fr;
-        padding: 10px 12px 24px;
-        gap: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0 24px;
+        gap: 10px;
+      }
+
+      .split-resizer,
+      .edge-resizer {
+        display: none;
       }
 
       .left-col {
-        position: static;
+        display: contents;
+      }
+
+      .player-card {
+        order: 1;
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
       }
 
       .right-col {
+        order: 2;
         min-height: auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 10px;
+      }
+
+      .right-col .panel {
+        order: 1;
+      }
+
+      .right-col .tabs {
+        order: 2;
+        border-bottom: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .right-col .tab-btn {
+        border-bottom: none;
+        border-top: 2px solid transparent;
+      }
+
+      .right-col .tab-btn.active {
+        border-top-color: var(--accent);
+      }
+
+      #panel-subtitles .paged-cues {
+        order: 1;
+      }
+
+      #panel-subtitles .section-bar,
+      #panel-subtitles .mining-bar {
+        order: 2;
+        border-bottom: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .playback-bar {
+        order: 3;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 10px;
+        padding: 8px 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pb-vol {
+        width: 54px;
+      }
+
+      .controls {
+        order: 4;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0 10px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.84rem;
+      }
+
+      .section-bar {
+        padding: 8px 12px;
+      }
+
+      .paged-cues {
+        padding: 10px 12px 12px;
+        gap: 6px;
+      }
+
+      .cue-row {
+        grid-template-columns: 42px minmax(0, 1fr);
+        padding: 10px 10px;
+        gap: 8px;
       }
 
       .cue-text {
-        font-size: 1.1rem;
+        font-size: 1.06rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .cue-ko {
+        overflow-wrap: anywhere;
+      }
+
+      body.lang-zh .cue-text {
+        font-size: 1.12rem;
+      }
+
+      .cue-py {
+        font-size: 0.82rem;
+      }
+
+      .cue-ko {
+        font-size: 0.86rem;
       }
     }
 
@@ -642,14 +1060,35 @@
       gap: 12px;
     }
 
+    body.bed-cw .split-resizer,
+    body.bed-ccw .split-resizer {
+      display: none;
+    }
+
     body.bed-cw .left-col,
     body.bed-ccw .left-col {
-      position: static;
+      display: contents;
+    }
+
+    body.bed-cw .player-card,
+    body.bed-ccw .player-card {
+      order: 1;
     }
 
     body.bed-cw .right-col,
     body.bed-ccw .right-col {
+      order: 2;
       min-height: auto;
+    }
+
+    body.bed-cw .playback-bar,
+    body.bed-ccw .playback-bar {
+      order: 3;
+    }
+
+    body.bed-cw .controls,
+    body.bed-ccw .controls {
+      order: 4;
     }
 
     body.bed-cw .shortcuts-hint,
@@ -789,6 +1228,20 @@
         <div id="yt-player"></div>
       </div>
 
+      <div class="playback-bar" aria-label="재생 바">
+        <button id="pb-play" class="pb-btn" title="재생/일시정지 (Space)" aria-label="재생/일시정지">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>
+        </button>
+        <span id="pb-time" class="pb-time">0:00 / 0:00</span>
+        <input id="pb-seek" class="pb-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치" />
+        <div class="pb-vol-group">
+          <button id="pb-mute" class="pb-btn" title="음소거 토글" aria-label="음소거">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5.5h3l4-3v11l-4-3H2v-5zm9.5 2.5c0-1.2-.6-2.2-1.5-2.8v5.6c.9-.6 1.5-1.6 1.5-2.8z"/></svg>
+          </button>
+          <input id="pb-vol" class="pb-vol" type="range" min="0" max="100" step="1" value="100" aria-label="음량" />
+        </div>
+      </div>
+
       <div class="controls">
         <div class="btn-group">
           <button id="btn-pinyin" class="ctrl-btn active">병음 ON</button>
@@ -814,10 +1267,27 @@
       </div>
     </section>
 
+    <div id="edge-resizer-left" class="edge-resizer edge-resizer--left" data-side="left" title="드래그해서 좌우 여백 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="전체 화면 너비 조절 (왼쪽)">
+      <button type="button" class="split-reset edge-reset" title="기본 너비로 복원" aria-label="기본 너비로 복원">↺</button>
+    </div>
+    <div id="edge-resizer-right" class="edge-resizer edge-resizer--right" data-side="right" title="드래그해서 좌우 여백 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="전체 화면 너비 조절 (오른쪽)">
+      <button type="button" class="split-reset edge-reset" title="기본 너비로 복원" aria-label="기본 너비로 복원">↺</button>
+    </div>
+
+    <div id="split-resizer" class="split-resizer" title="드래그해서 비율 조절 (더블클릭: 기본값)" role="separator" aria-orientation="vertical" aria-label="영상과 자막 영역 폭 조절">
+      <button type="button" id="split-reset" class="split-reset" title="기본 비율로 복원" aria-label="기본 비율로 복원">↺</button>
+    </div>
+
     <aside class="right-col">
       <div class="tabs">
         <button class="tab-btn active" data-tab="subtitles">자막 (4줄)</button>
-        <button class="tab-btn" data-tab="vocab">단어·문법장 검색</button>
+        <button class="tab-btn" data-tab="bookmarks">즐겨찾기 (<span id="bookmark-count">0</span>)</button>
+        <button class="tab-icon-btn" id="btn-tab-search" data-tab="vocab" title="단어·문법 검색 (/)" aria-label="단어·문법 검색">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
       </div>
 
       <div id="panel-subtitles" class="panel active">
@@ -835,6 +1305,16 @@
           </div>
         </div>
         <div id="paged-cues" class="paged-cues"></div>
+      </div>
+
+      <div id="panel-bookmarks" class="panel">
+        <div class="bookmark-sync-bar">
+          <div class="bookmark-sync-actions">
+            <button type="button" id="btn-sync-key" class="page-btn" title="클라우드 동기화 API 키 설정">키 설정</button>
+          </div>
+          <span id="sync-status" class="bookmark-sync-status"></span>
+        </div>
+        <div id="bookmark-list" class="paged-cues bookmark-list"></div>
       </div>
 
       <div id="panel-vocab" class="panel">
@@ -880,6 +1360,7 @@
     let isPlayerReady = false;
     let activeIdx = -1;
     let currentPage = -1;
+    let pageRanges = [];
     let autoTrack = true;
     let loopMode = false;
     let popupEnabled = true;
@@ -978,17 +1459,42 @@
       }
 
       popoverEl.classList.add("visible");
-      const rect = tokenEl.getBoundingClientRect();
-      const popRect = popoverEl.getBoundingClientRect();
+      const rawRect = tokenEl.getBoundingClientRect();
+      const rect = toPopoverSpace(rawRect);
+      const popW = popoverEl.offsetWidth;
+      const popH = popoverEl.offsetHeight;
+      const boundW = bedMode === "off" ? window.innerWidth : document.body.clientWidth;
 
-      let top = rect.top - popRect.height - 8;
+      let top = rect.top - popH - 8;
       if (top < 8) top = rect.bottom + 8;
 
-      let left = rect.left + rect.width / 2 - popRect.width / 2;
-      left = Math.max(10, Math.min(window.innerWidth - popRect.width - 10, left));
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(10, Math.min(boundW - popW - 10, left));
 
       popoverEl.style.top = `${top}px`;
       popoverEl.style.left = `${left}px`;
+    }
+
+    function toPopoverSpace(rect) {
+      if (bedMode === "off") return rect;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const bw = document.body.clientWidth;
+      const bh = document.body.clientHeight;
+      const toLocal = (vx, vy) => {
+        const dx = vx - cx;
+        const dy = vy - cy;
+        return bedMode === "cw"
+          ? { x: dy + bw / 2, y: -dx + bh / 2 }
+          : { x: -dy + bw / 2, y: dx + bh / 2 };
+      };
+      const p1 = toLocal(rect.left, rect.top);
+      const p2 = toLocal(rect.right, rect.bottom);
+      const left = Math.min(p1.x, p2.x);
+      const right = Math.max(p1.x, p2.x);
+      const top = Math.min(p1.y, p2.y);
+      const bottom = Math.max(p1.y, p2.y);
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
     }
 
     function hidePopover() {
@@ -1007,6 +1513,140 @@
     pagedCuesEl.addEventListener("mouseout", (e) => {
       if (e.target.closest(".gloss-token")) hidePopover();
     });
+
+    function isMobileViewport() {
+      return window.innerWidth <= 960;
+    }
+
+    function createCueRow(i, bindClick = true) {
+      const cue = CUES[i];
+      const row = document.createElement("div");
+      row.className = "cue-row" + (i === activeIdx ? " active" : "");
+      row.dataset.idx = i;
+      const pointsHtml = (cue.points || []).length
+        ? `<div class="mining-section-title">핵심 포인트</div><ul class="mining-points">${cue.points
+            .map((p) => `<li>${p.key ? `<strong>${p.key}</strong>: ` : ""}${p.desc || ""}</li>`)
+            .join("")}</ul>`
+        : "";
+      const ctxHtml = cue.context
+        ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
+        : "";
+      const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
+      const isBm = isBookmarked(cue.s);
+      row.innerHTML = `
+        <div class="cue-side">
+          <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
+          <button type="button" class="cue-star${isBm ? " bookmarked" : ""}" title="즐겨찾기 토글 (b)" aria-label="즐겨찾기 토글">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isBm ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div>
+          <div class="cue-text">${annotateText(cue.text)}</div>
+          ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
+          <div class="cue-ko ko-text">${cue.ko || ""}</div>
+          ${detailHtml}
+        </div>
+      `;
+      const starBtn = row.querySelector(".cue-star");
+      starBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleBookmark(i);
+      });
+      if (bindClick) {
+        row.addEventListener("click", () => {
+          setAutoTrack(true);
+          seekToCue(i, true);
+        });
+      }
+      return row;
+    }
+
+    function buildPageRanges() {
+      if (IS_MINING || CUES.length === 0) {
+        pageRanges = [];
+        return;
+      }
+
+      const subTabBtn = document.querySelector('.tab-btn[data-tab="subtitles"]');
+      if (!isMobileViewport()) {
+        if (subTabBtn) subTabBtn.textContent = `자막 (${PAGE_SIZE}줄)`;
+        pageRanges = [];
+        for (let i = 0; i < CUES.length; i += PAGE_SIZE) {
+          pageRanges.push({ start: i, end: Math.min(CUES.length, i + PAGE_SIZE) });
+        }
+        return;
+      }
+
+      if (subTabBtn) subTabBtn.textContent = "자막";
+
+      const playerEl = document.querySelector(".player-card");
+      const tabsEl = document.querySelector(".right-col .tabs");
+      const sectionBarEl = document.querySelector(".section-bar");
+      const playerH = playerEl ? playerEl.getBoundingClientRect().height : window.innerWidth * (9 / 16);
+      const tabsH = tabsEl ? tabsEl.getBoundingClientRect().height : 40;
+      const sectionBarH = sectionBarEl ? sectionBarEl.getBoundingClientRect().height : 44;
+      const maxCuesH = Math.max(140, window.innerHeight - playerH - tabsH - sectionBarH - 22);
+
+      const measurer = document.createElement("div");
+      measurer.className = "paged-cues";
+      measurer.style.position = "fixed";
+      measurer.style.left = "-9999px";
+      measurer.style.top = "0";
+      measurer.style.visibility = "hidden";
+      measurer.style.pointerEvents = "none";
+      measurer.style.width = `${pagedCuesEl.clientWidth || Math.max(280, window.innerWidth - 22)}px`;
+      document.body.appendChild(measurer);
+
+      const rows = [];
+      for (let i = 0; i < CUES.length; i++) {
+        const r = createCueRow(i, false);
+        measurer.appendChild(r);
+        rows.push(r);
+      }
+
+      const style = getComputedStyle(measurer);
+      const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+      const gap = parseFloat(style.rowGap || style.gap) || 6;
+      const heights = rows.map((r) => r.offsetHeight);
+      measurer.remove();
+
+      pageRanges = [];
+      let start = 0;
+      while (start < CUES.length) {
+        let used = padY;
+        let end = start;
+        while (end < CUES.length) {
+          const h = heights[end] + (end > start ? gap : 0);
+          if (end > start && used + h > maxCuesH) break;
+          used += h;
+          end++;
+        }
+        pageRanges.push({ start, end });
+        start = end;
+      }
+    }
+
+    function findPageForCue(idx) {
+      if (!pageRanges.length) return 0;
+      for (let p = 0; p < pageRanges.length; p++) {
+        if (idx >= pageRanges[p].start && idx < pageRanges[p].end) return p;
+      }
+      return Math.max(0, pageRanges.length - 1);
+    }
+
+    function recomputeLayoutAndRender() {
+      if (IS_MINING || CUES.length === 0) return;
+      const anchorIdx =
+        activeIdx >= 0
+          ? activeIdx
+          : pageRanges[currentPage]
+            ? pageRanges[currentPage].start
+            : 0;
+      buildPageRanges();
+      renderPage(findPageForCue(anchorIdx));
+    }
 
     function renderPage(pageIdx) {
       hidePopover();
@@ -1051,12 +1691,14 @@
         return;
       }
 
-      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      if (!pageRanges.length) buildPageRanges();
+      const totalPages = Math.max(1, pageRanges.length);
       pageIdx = Math.max(0, Math.min(totalPages - 1, pageIdx));
       currentPage = pageIdx;
 
-      const startIdx = pageIdx * PAGE_SIZE;
-      const endIdx = Math.min(CUES.length, startIdx + PAGE_SIZE);
+      const range = pageRanges[pageIdx] || { start: 0, end: 0 };
+      const startIdx = range.start;
+      const endIdx = range.end;
 
       const scIdx = getSceneIndexForCue(CUES[startIdx].s);
       const sceneSelectEl = document.getElementById("scene-select");
@@ -1064,33 +1706,7 @@
       document.getElementById("page-indicator").textContent = `${pageIdx + 1} / ${totalPages}`;
 
       for (let i = startIdx; i < endIdx; i++) {
-        const cue = CUES[i];
-        const row = document.createElement("div");
-        row.className = "cue-row" + (i === activeIdx ? " active" : "");
-        row.dataset.idx = i;
-        const pointsHtml = (cue.points || []).length
-          ? `<div class="mining-section-title">핵심 포인트</div><ul class="mining-points">${cue.points
-              .map((p) => `<li>${p.key ? `<strong>${p.key}</strong>: ` : ""}${p.desc || ""}</li>`)
-              .join("")}</ul>`
-          : "";
-        const ctxHtml = cue.context
-          ? `<div class="mining-section-title">배경 · 유머 해설</div><div class="mining-context">${cue.context}</div>`
-          : "";
-        const detailHtml = pointsHtml || ctxHtml ? `<div class="mining-detail">${pointsHtml}${ctxHtml}</div>` : "";
-        row.innerHTML = `
-          <div class="cue-time">${fmtTime(cue.s)}${detailHtml ? `<br><span class="note-dot">해설</span>` : ""}</div>
-          <div>
-            <div class="cue-text">${annotateText(cue.text)}</div>
-            ${IS_ZH && cue.py ? `<div class="cue-py py-text">${cue.py}</div>` : ""}
-            <div class="cue-ko ko-text">${cue.ko || ""}</div>
-            ${detailHtml}
-          </div>
-        `;
-        row.addEventListener("click", () => {
-          setAutoTrack(true);
-          seekToCue(i, true);
-        });
-        pagedCuesEl.appendChild(row);
+        pagedCuesEl.appendChild(createCueRow(i, true));
       }
     }
 
@@ -1149,7 +1765,7 @@
         return;
       }
 
-      const targetPage = Math.floor(idx / PAGE_SIZE);
+      const targetPage = findPageForCue(idx);
       if (targetPage !== currentPage) {
         renderPage(targetPage);
       } else {
@@ -1182,10 +1798,96 @@
       return 0;
     }
 
+    const pbPlay = document.getElementById("pb-play");
+    const pbTime = document.getElementById("pb-time");
+    const pbSeek = document.getElementById("pb-seek");
+    const pbMute = document.getElementById("pb-mute");
+    const pbVol = document.getElementById("pb-vol");
+
+    const ICON_PLAY = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>';
+    const ICON_PAUSE = '<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 2.5h3v11h-3zm6 0h3v11h-3z"/></svg>';
+    const ICON_VOL = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5.5h3l4-3v11l-4-3H2v-5zm9.5 2.5c0-1.2-.6-2.2-1.5-2.8v5.6c.9-.6 1.5-1.6 1.5-2.8z"/></svg>';
+    const ICON_MUTE = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5.5h3l4-3v11l-4-3H2v-5zm8.3.8l1.7 1.7 1.7-1.7.9.9L12.9 9l1.7 1.7-.9.9L12 9.9l-1.7 1.7-.9-.9L11.1 9l-1.7-1.7.9-.9z"/></svg>';
+
+    let isSeeking = false;
+
+    function togglePlayPause() {
+      if (!isPlayerReady || !player) return;
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    }
+
+    function updatePlayIcon(playing) {
+      pbPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    }
+
+    function updateMuteIcon(muted, vol) {
+      pbMute.innerHTML = (muted || vol === 0) ? ICON_MUTE : ICON_VOL;
+    }
+
+    function updatePlaybackBar(tOverride) {
+      if (!isPlayerReady || !player) return;
+      const dur = player.getDuration() || 0;
+      const t = typeof tOverride === "number" ? tOverride : (player.getCurrentTime() || 0);
+      if (dur > 0) {
+        pbSeek.max = dur;
+        if (!isSeeking) pbSeek.value = Math.min(t, dur);
+      }
+      pbTime.textContent = `${fmtTime(t)} / ${fmtTime(dur)}`;
+    }
+
+    pbPlay.addEventListener("click", togglePlayPause);
+
+    pbSeek.addEventListener("pointerdown", () => { isSeeking = true; });
+    pbSeek.addEventListener("pointerup", () => { isSeeking = false; });
+    pbSeek.addEventListener("input", () => {
+      isSeeking = true;
+      updatePlaybackBar(parseFloat(pbSeek.value));
+    });
+    pbSeek.addEventListener("change", () => {
+      isSeeking = false;
+      const sec = parseFloat(pbSeek.value);
+      if (!isPlayerReady || !player) return;
+      player.seekTo(sec, true);
+      updatePlaybackBar(sec);
+      if (autoTrack) {
+        const idx = findCueAtTime(sec);
+        if (idx !== activeIdx) setActiveCue(idx);
+      }
+    });
+
+    pbVol.addEventListener("input", () => {
+      const vol = parseInt(pbVol.value, 10);
+      if (isPlayerReady && player) {
+        player.setVolume(vol);
+        if (vol > 0 && player.isMuted()) player.unMute();
+      }
+      const muted = vol === 0;
+      updateMuteIcon(muted, vol);
+      savePrefs({ volume: vol, muted });
+    });
+
+    pbMute.addEventListener("click", () => {
+      if (!isPlayerReady || !player) return;
+      if (player.isMuted() || player.getVolume() === 0) {
+        player.unMute();
+        const prevVol = parseInt(pbVol.value, 10) || 100;
+        player.setVolume(prevVol);
+        pbVol.value = prevVol;
+        updateMuteIcon(false, prevVol);
+        savePrefs({ volume: prevVol, muted: false });
+      } else {
+        player.mute();
+        updateMuteIcon(true, 0);
+        savePrefs({ muted: true });
+      }
+    });
+
     function startPolling() {
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = setInterval(() => {
         if (!isPlayerReady || !player) return;
+        updatePlaybackBar();
         if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
 
         const t = player.getCurrentTime();
@@ -1211,7 +1913,7 @@
 
     function mountYTPlayer() {
       if (!ytApiReady || !dataReady || !VIDEO_ID || player) return;
-      const pVars = { controls: 1, fs: 1, rel: 0, cc_load_policy: 0 };
+      const pVars = { controls: 0, disablekb: 1, fs: 0, rel: 0, cc_load_policy: 0 };
       if (window.location.protocol.startsWith("http")) {
         pVars.origin = window.location.origin;
       }
@@ -1230,8 +1932,18 @@
             isPlayerReady = true;
             const prefs = loadPrefs();
             if (prefs.speed) player.setPlaybackRate(parseFloat(prefs.speed));
+            const vol = typeof prefs.volume === "number" ? prefs.volume : 100;
+            pbVol.value = vol;
+            player.setVolume(vol);
+            if (prefs.muted) player.mute();
+            updateMuteIcon(Boolean(prefs.muted), vol);
             if (startAt > 0) setActiveCue(findCueAtTime(startAt));
+            updatePlaybackBar(startAt > 0 ? startAt : 0);
             startPolling();
+          },
+          onStateChange: (e) => {
+            updatePlayIcon(e.data === YT.PlayerState.PLAYING);
+            updatePlaybackBar();
           }
         }
       });
@@ -1282,6 +1994,7 @@
       btnPinyin.classList.toggle("active", !hidden);
       btnPinyin.textContent = hidden ? "병음 OFF" : "병음 ON";
       savePrefs({ hidePinyin: hidden });
+      if (isMobileViewport()) recomputeLayoutAndRender();
     });
 
     btnKo.addEventListener("click", () => {
@@ -1289,6 +2002,7 @@
       btnKo.classList.toggle("active", !hidden);
       btnKo.textContent = hidden ? "한국어 OFF" : "한국어 ON";
       savePrefs({ hideKo: hidden });
+      if (isMobileViewport()) recomputeLayoutAndRender();
     });
 
     btnPopup.addEventListener("click", () => {
@@ -1362,7 +2076,7 @@
       }
     });
     document.getElementById("page-next").addEventListener("click", () => {
-      const totalPages = Math.ceil(CUES.length / PAGE_SIZE);
+      const totalPages = Math.max(1, pageRanges.length);
       if (currentPage < totalPages - 1) {
         setAutoTrack(false);
         renderPage(currentPage + 1);
@@ -1376,7 +2090,7 @@
         activeIdx = -1;
         setActiveCue(idx);
       } else if (activeIdx >= 0) {
-        renderPage(Math.floor(activeIdx / PAGE_SIZE));
+        renderPage(findPageForCue(activeIdx));
       }
     });
 
@@ -1405,18 +2119,255 @@
       wheelAccum = 0;
       lastWheelAt = now;
 
-      const totalPages = Math.max(1, Math.ceil(CUES.length / PAGE_SIZE));
+      const totalPages = Math.max(1, pageRanges.length);
       const nextPage = Math.max(0, Math.min(totalPages - 1, currentPage + dir));
       setAutoTrack(false);
       if (nextPage !== currentPage) renderPage(nextPage);
     }, { passive: false });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    const bookmarkListEl = document.getElementById("bookmark-list");
+    const bookmarkCountEl = document.getElementById("bookmark-count");
+    let BOOKMARKS = [];
+
+    function bmStorageKey() {
+      return `yt_ci_bookmarks_${CURRENT_SLUG || "default"}`;
+    }
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(bmStorageKey());
+        BOOKMARKS = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(BOOKMARKS)) BOOKMARKS = [];
+      } catch {
+        BOOKMARKS = [];
+      }
+      updateBookmarkCount();
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(bmStorageKey(), JSON.stringify(BOOKMARKS));
+      } catch {}
+      if (getSyncKey()) {
+        syncSaveToCloud();
+      }
+    }
+
+    function isBookmarked(sec) {
+      return BOOKMARKS.some((b) => Math.abs(b.s - sec) < 0.05);
+    }
+
+    function updateBookmarkCount() {
+      if (bookmarkCountEl) bookmarkCountEl.textContent = String(BOOKMARKS.length);
+    }
+
+    function syncStarButtons() {
+      document.querySelectorAll("#paged-cues .cue-row").forEach((row) => {
+        const idx = Number(row.dataset.idx);
+        const cue = CUES[idx];
+        const btn = row.querySelector(".cue-star");
+        if (!cue || !btn) return;
+        const active = isBookmarked(cue.s);
+        btn.classList.toggle("bookmarked", active);
+        const poly = btn.querySelector("polygon");
+        if (poly) poly.setAttribute("fill", active ? "currentColor" : "none");
+      });
+    }
+
+    function toggleBookmark(cueIdx) {
+      const cue = CUES[cueIdx];
+      if (!cue) return;
+      const existIdx = BOOKMARKS.findIndex((b) => Math.abs(b.s - cue.s) < 0.05);
+      if (existIdx >= 0) {
+        BOOKMARKS.splice(existIdx, 1);
+      } else {
+        BOOKMARKS.push({
+          s: cue.s,
+          text: cue.text || "",
+          ko: cue.ko || "",
+          createdAt: Date.now()
+        });
+        BOOKMARKS.sort((a, b) => a.s - b.s);
+      }
+      saveBookmarks();
+      updateBookmarkCount();
+      syncStarButtons();
+      renderBookmarks();
+    }
+
+    function renderBookmarks() {
+      if (!bookmarkListEl) return;
+      if (BOOKMARKS.length === 0) {
+        bookmarkListEl.innerHTML = `<div class="bookmark-empty">아직 즐겨찾기한 문장이 없습니다.<br>자막 왼쪽의 별표를 누르거나 재생 중 <code>b</code> 키를 눌러 추가하세요.</div>`;
+        return;
+      }
+      bookmarkListEl.innerHTML = "";
+      BOOKMARKS.forEach((bm) => {
+        const cueIdx = findCueAtTime(bm.s);
+        const row = document.createElement("div");
+        row.className = "cue-row";
+        row.innerHTML = `
+          <div class="cue-side">
+            <div class="cue-time">${fmtTime(bm.s)}</div>
+            <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div>
+            <div class="cue-text">${bm.text}</div>
+            <div class="cue-ko ko-text">${bm.ko || ""}</div>
+          </div>
+        `;
+        row.querySelector(".cue-star").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = BOOKMARKS.findIndex((b) => Math.abs(b.s - bm.s) < 0.05);
+          if (idx >= 0) BOOKMARKS.splice(idx, 1);
+          saveBookmarks();
+          updateBookmarkCount();
+          syncStarButtons();
+          renderBookmarks();
+        });
+        row.addEventListener("click", () => {
+          setAutoTrack(true);
+          if (cueIdx >= 0) seekToCue(cueIdx, true);
+        });
+        bookmarkListEl.appendChild(row);
+      });
+    }
+
+    function activateTab(tabName) {
+      document.querySelectorAll(".tab-btn, .tab-icon-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `panel-${tabName}`);
+      });
+      if (tabName === "bookmarks") renderBookmarks();
+    }
+
+    const SYNC_API_URL = "https://168-107-2-146.sslip.io/api/bookmarks";
+    const SYNC_KEY_STORAGE = "yt_ci_sync_api_key";
+    const syncStatusEl = document.getElementById("sync-status");
+    let REMOTE_BOOKMARKS = {};
+    let CLOUD_LOADED = false;
+
+    function setSyncStatus(msg, isError = false) {
+      if (!syncStatusEl) return;
+      syncStatusEl.textContent = msg;
+      syncStatusEl.style.color = isError ? "#dc2626" : "var(--text-muted)";
+    }
+
+    function getSyncKey() {
+      try {
+        return (localStorage.getItem(SYNC_KEY_STORAGE) || "").trim();
+      } catch {
+        return "";
+      }
+    }
+
+    async function syncLoadFromCloud() {
+      const key = getSyncKey();
+      if (!key) {
+        CLOUD_LOADED = false;
+        setSyncStatus("로컬 모드");
+        return;
+      }
+      setSyncStatus("불러오는 중...");
+      try {
+        const res = await fetch(SYNC_API_URL, {
+          method: "GET",
+          headers: { "X-API-Key": key },
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? "API 키 불일치" : `HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        REMOTE_BOOKMARKS = payload?.data && typeof payload.data === "object" ? payload.data : {};
+        CLOUD_LOADED = true;
+        const slug = CURRENT_SLUG || "default";
+        BOOKMARKS = Array.isArray(REMOTE_BOOKMARKS[slug]) ? [...REMOTE_BOOKMARKS[slug]] : [];
+        BOOKMARKS.sort((a, b) => a.s - b.s);
+        try {
+          localStorage.setItem(bmStorageKey(), JSON.stringify(BOOKMARKS));
+        } catch {}
+        updateBookmarkCount();
+        syncStarButtons();
+        renderBookmarks();
+        setSyncStatus("동기화됨");
+      } catch (err) {
+        setSyncStatus(`동기화 실패: ${err.message}`, true);
+      }
+    }
+
+    async function syncSaveToCloud() {
+      const key = getSyncKey();
+      if (!key) return;
+      const slug = CURRENT_SLUG || "default";
+      setSyncStatus("저장 중...");
+      try {
+        if (!CLOUD_LOADED) {
+          const getRes = await fetch(SYNC_API_URL, {
+            method: "GET",
+            headers: { "X-API-Key": key },
+          });
+          if (getRes.ok) {
+            const payload = await getRes.json();
+            if (payload?.data && typeof payload.data === "object") {
+              REMOTE_BOOKMARKS = payload.data;
+            }
+            CLOUD_LOADED = true;
+          }
+        }
+        REMOTE_BOOKMARKS[slug] = [...BOOKMARKS];
+        const res = await fetch(SYNC_API_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-API-Key": key,
+          },
+          body: JSON.stringify({ data: REMOTE_BOOKMARKS }),
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? "API 키 불일치" : `HTTP ${res.status}`);
+        }
+        setSyncStatus("동기화됨");
+      } catch (err) {
+        setSyncStatus(`저장 실패: ${err.message}`, true);
+      }
+    }
+
+    function promptSyncKey() {
+      const current = getSyncKey();
+      const input = window.prompt(
+        "OCI 동기화 API 키를 입력하세요 (비워두면 로컬 모드로 전환):",
+        current
+      );
+      if (input === null) return;
+      const trimmed = input.trim();
+      try {
+        if (trimmed) {
+          localStorage.setItem(SYNC_KEY_STORAGE, trimmed);
+          CLOUD_LOADED = false;
+          syncLoadFromCloud();
+        } else {
+          localStorage.removeItem(SYNC_KEY_STORAGE);
+          CLOUD_LOADED = false;
+          REMOTE_BOOKMARKS = {};
+          loadBookmarks();
+          syncStarButtons();
+          renderBookmarks();
+          setSyncStatus("로컬 모드");
+        }
+      } catch {}
+    }
+
+    document.getElementById("btn-sync-key")?.addEventListener("click", promptSyncKey);
+
+    document.querySelectorAll(".tab-btn, .tab-icon-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+        activateTab(btn.dataset.tab);
       });
     });
 
@@ -1437,6 +2388,12 @@
         seekToCue(Math.min(CUES.length - 1, activeIdx + 1), true);
       } else if (e.key === "r" || e.key === "R") {
         seekToCue(Math.max(0, activeIdx), true);
+      } else if (e.key === "b" || e.key === "B") {
+        if (activeIdx >= 0 && activeIdx < CUES.length) toggleBookmark(activeIdx);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        activateTab("vocab");
+        if (vocabSearch) vocabSearch.focus();
       } else if (e.key === "k" || e.key === "K") {
         btnKo.click();
       } else if (IS_ZH && (e.key === "p" || e.key === "P")) {
@@ -1507,6 +2464,9 @@
       SCENES = data.scenes || [];
       CUES = data.cues || [];
       DICT = data.dict || [];
+      loadBookmarks();
+      renderBookmarks();
+      syncLoadFromCloud();
 
       document.title = `${data.title} — ${IS_MINING ? "Sentence Mining" : "CI 플레이어"}`;
       document.getElementById("page-title").textContent = data.title;
@@ -1552,8 +2512,164 @@
       }
 
       applyPrefs();
+      buildPageRanges();
       renderPage(0);
       renderVocabList();
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => recomputeLayoutAndRender(), 120);
+      });
+
+      const SPLIT_KEY = "yt_ci_split_ratio";
+      const workspaceEl = document.querySelector(".workspace");
+      const splitResizer = document.getElementById("split-resizer");
+      const splitReset = document.getElementById("split-reset");
+
+      function applySplitRatio(ratio) {
+        if (!workspaceEl) return;
+        if (typeof ratio === "number" && Number.isFinite(ratio)) {
+          const clamped = Math.max(0.25, Math.min(0.78, ratio));
+          workspaceEl.style.setProperty("--split-left", `${clamped.toFixed(4)}fr`);
+          workspaceEl.style.setProperty("--split-right", `${(1 - clamped).toFixed(4)}fr`);
+        } else {
+          workspaceEl.style.removeProperty("--split-left");
+          workspaceEl.style.removeProperty("--split-right");
+        }
+      }
+
+      try {
+        const savedRatio = parseFloat(localStorage.getItem(SPLIT_KEY));
+        if (Number.isFinite(savedRatio)) applySplitRatio(savedRatio);
+      } catch {}
+
+      function resetSplitRatio() {
+        applySplitRatio(null);
+        try {
+          localStorage.removeItem(SPLIT_KEY);
+        } catch {}
+        recomputeLayoutAndRender();
+      }
+
+      if (splitReset) {
+        splitReset.addEventListener("pointerdown", (e) => e.stopPropagation());
+        splitReset.addEventListener("click", (e) => {
+          e.stopPropagation();
+          resetSplitRatio();
+        });
+      }
+
+      if (splitResizer && workspaceEl) {
+        splitResizer.addEventListener("dblclick", resetSplitRatio);
+        splitResizer.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target === splitReset) return;
+          e.preventDefault();
+          splitResizer.setPointerCapture(e.pointerId);
+          document.body.classList.add("is-resizing");
+
+          const onMove = (ev) => {
+            const rect = workspaceEl.getBoundingClientRect();
+            const cs = getComputedStyle(workspaceEl);
+            const padL = parseFloat(cs.paddingLeft) || 0;
+            const padR = parseFloat(cs.paddingRight) || 0;
+            const innerW = rect.width - padL - padR - 20;
+            if (innerW <= 0) return;
+            const minLeft = 380;
+            const minRight = 320;
+            const rawLeft = ev.clientX - rect.left - padL;
+            const clampedLeft = Math.max(minLeft, Math.min(innerW - minRight, rawLeft));
+            const ratio = clampedLeft / innerW;
+            applySplitRatio(ratio);
+            try {
+              localStorage.setItem(SPLIT_KEY, String(ratio.toFixed(4)));
+            } catch {}
+          };
+
+          const onEnd = () => {
+            document.body.classList.remove("is-resizing");
+            splitResizer.removeEventListener("pointermove", onMove);
+            splitResizer.removeEventListener("pointerup", onEnd);
+            splitResizer.removeEventListener("pointercancel", onEnd);
+            recomputeLayoutAndRender();
+          };
+
+          splitResizer.addEventListener("pointermove", onMove);
+          splitResizer.addEventListener("pointerup", onEnd);
+          splitResizer.addEventListener("pointercancel", onEnd);
+        });
+      }
+
+      const WORKSPACE_W_KEY = "yt_ci_workspace_width";
+      const DEFAULT_WORKSPACE_W = 87;
+      const edgeResizers = Array.from(document.querySelectorAll(".edge-resizer"));
+
+      function applyWorkspaceWidth(pct) {
+        if (!workspaceEl) return;
+        if (typeof pct === "number" && Number.isFinite(pct)) {
+          const clamped = Math.max(55, Math.min(100, pct));
+          workspaceEl.style.setProperty("--workspace-w", `${clamped.toFixed(2)}%`);
+        } else {
+          workspaceEl.style.removeProperty("--workspace-w");
+        }
+      }
+
+      try {
+        const savedW = parseFloat(localStorage.getItem(WORKSPACE_W_KEY));
+        if (Number.isFinite(savedW)) applyWorkspaceWidth(savedW);
+      } catch {}
+
+      function resetWorkspaceWidth() {
+        applyWorkspaceWidth(DEFAULT_WORKSPACE_W);
+        try {
+          localStorage.removeItem(WORKSPACE_W_KEY);
+        } catch {}
+        recomputeLayoutAndRender();
+      }
+
+      edgeResizers.forEach((handle) => {
+        const resetBtn = handle.querySelector(".edge-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+          resetBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            resetWorkspaceWidth();
+          });
+        }
+
+        handle.addEventListener("dblclick", resetWorkspaceWidth);
+        handle.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target === resetBtn) return;
+          e.preventDefault();
+          handle.setPointerCapture(e.pointerId);
+          document.body.classList.add("is-edge-resizing");
+
+          const side = handle.dataset.side;
+          const onMove = (ev) => {
+            const vw = window.innerWidth;
+            if (!vw) return;
+            const centerX = vw / 2;
+            const halfW = side === "left" ? centerX - ev.clientX : ev.clientX - centerX;
+            const pct = Math.max(55, Math.min(100, ((halfW * 2) / vw) * 100));
+            applyWorkspaceWidth(pct);
+            try {
+              localStorage.setItem(WORKSPACE_W_KEY, pct.toFixed(2));
+            } catch {}
+          };
+
+          const onEnd = () => {
+            document.body.classList.remove("is-edge-resizing");
+            handle.removeEventListener("pointermove", onMove);
+            handle.removeEventListener("pointerup", onEnd);
+            handle.removeEventListener("pointercancel", onEnd);
+            recomputeLayoutAndRender();
+          };
+
+          handle.addEventListener("pointermove", onMove);
+          handle.addEventListener("pointerup", onEnd);
+          handle.addEventListener("pointercancel", onEnd);
+        });
+      });
 
       dataReady = true;
       mountYTPlayer();
