@@ -2276,7 +2276,7 @@
     {
       "s": 1441.4,
       "e": 1446.71,
-      "text": "31,500 Mi what a big wild world it is just how wild you'll have to tune in",
+      "text": "31,500 mi. What a big, wild world it is! Just how wild? You'll have to tune in",
       "ko": "31,500마일로 계산했거든. 참 넓고 기상천외한 세상이야. 얼마나 대단한지 알고 싶다면 다음 편도 꼭 본방 사수해 줘,"
     },
     {
@@ -3211,9 +3211,23 @@
     {
       "key": "broad Strokes",
       "ko": "큰 틀에서, 대략적으로",
-      "note": "세부 사항까지 다 따지지 않고 전반적인 윤곽만 잡는다는 뜻의 표현이다.",
+      "note": "그림을 그릴 때 굵은 붓으로 큼직하게 칠하는 것에서 나온 표현으로, 세부 사항까지 다 따지지 않고 전반적인 윤곽만 잡는다는 뜻이다. 구어체에서는 전치사를 생략하고 명사구만 툭 던져 쓰기도 하며, 격식체나 문어체에서는 'In broad strokes, ...' 또는 'Speaking in broad strokes, ...'처럼 쓴다.",
       "grammar": true,
       "t": 654.16
+    },
+    {
+      "key": "it'll do you fine",
+      "ko": "그 정도면 너한테 충분할 거야, 꽤 쓸 만할 거야",
+      "note": "여기서 do는 '충분하다, 제 역할을 하다, (누구에게) 쓸모가 있다'라는 뜻으로 쓰였다(예: That'll do). 단순 상태를 말하는 'it would be fine'과 달리, 네가 쓰기에 실용적으로 충분하다는 확신 있는 구어체 뉘앙스다.",
+      "grammar": true,
+      "t": 654.16
+    },
+    {
+      "key": "allotted",
+      "ko": "할당된, 정해진",
+      "note": "시간·자원·몫 등을 미리 배정해 주다는 동사 allot의 과거분사다. 'allotted time'은 '정해진 시간 / 할당된 시간'이라는 뜻으로 자주 쓰인다.",
+      "grammar": false,
+      "t": 658.12
     },
     {
       "key": "compelled",

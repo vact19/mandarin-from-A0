@@ -594,6 +594,67 @@
       overflow-y: auto;
     }
 
+    .bookmark-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-radius: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bookmark-item.is-active {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px;
+      margin: 4px 0;
+    }
+
+    .bookmark-item.is-active > .cue-row.active {
+      background: var(--surface);
+      border-color: var(--accent-border);
+    }
+
+    .bookmark-context-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bookmark-context-row:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .bookmark-context-row.active {
+      background: var(--surface);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .bookmark-context-row .cue-time {
+      font-size: 0.72rem;
+      padding-top: 2px;
+    }
+
+    .bookmark-context-row .cue-text {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .bookmark-context-row .cue-ko {
+      font-size: 0.76rem;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
     .bookmark-sync-bar {
       display: flex;
       align-items: center;
@@ -1764,6 +1825,7 @@
           row.classList.add("active");
           row.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }
+        if (isBookmarksTabActive()) syncActiveBookmarkFromCue(idx);
         return;
       }
 
@@ -1775,6 +1837,7 @@
         const row = document.querySelector(`#paged-cues .cue-row[data-idx="${idx}"]`);
         if (row) row.classList.add("active");
       }
+      if (isBookmarksTabActive()) syncActiveBookmarkFromCue(idx);
     }
 
     function seekToCue(idx, autoPlay = true) {
@@ -2130,6 +2193,64 @@
     const bookmarkListEl = document.getElementById("bookmark-list");
     const bookmarkCountEl = document.getElementById("bookmark-count");
     let BOOKMARKS = [];
+    let activeBookmarkIdx = -1;
+
+    function isBookmarksTabActive() {
+      const panel = document.getElementById("panel-bookmarks");
+      return Boolean(panel && panel.classList.contains("active"));
+    }
+
+    function findBookmarkIndexByCue(cueIdx) {
+      const cue = CUES[cueIdx];
+      if (!cue) return -1;
+      return BOOKMARKS.findIndex((b) => Math.abs(b.s - cue.s) < 0.05);
+    }
+
+    function syncActiveBookmarkFromCue(cueIdx) {
+      const matchedBmIdx = findBookmarkIndexByCue(cueIdx);
+      if (matchedBmIdx >= 0) {
+        activeBookmarkIdx = matchedBmIdx;
+      }
+      renderBookmarks();
+    }
+
+    function navigateBookmarks(dir) {
+      if (BOOKMARKS.length === 0) return;
+      let nextIdx;
+      if (activeBookmarkIdx < 0 || activeBookmarkIdx >= BOOKMARKS.length) {
+        nextIdx = dir > 0 ? 0 : BOOKMARKS.length - 1;
+      } else {
+        nextIdx = Math.max(0, Math.min(BOOKMARKS.length - 1, activeBookmarkIdx + dir));
+      }
+      activeBookmarkIdx = nextIdx;
+      const cueIdx = findCueAtTime(BOOKMARKS[nextIdx].s);
+      setAutoTrack(true);
+      if (cueIdx >= 0) seekToCue(cueIdx, true);
+      renderBookmarks();
+      const targetEl = bookmarkListEl && bookmarkListEl.querySelector(`.bookmark-item[data-bm-idx="${nextIdx}"]`);
+      if (targetEl) targetEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function createBookmarkContextRow(ctxIdx, bmIdx) {
+      const ctxCue = CUES[ctxIdx];
+      const ctxRow = document.createElement("div");
+      ctxRow.className = `bookmark-context-row${activeIdx === ctxIdx ? " active" : ""}`;
+      ctxRow.innerHTML = `
+        <div class="cue-time">${fmtTime(ctxCue.s)}</div>
+        <div>
+          <div class="cue-text">${annotateText(ctxCue.text || "")}</div>
+          <div class="cue-ko ko-text">${ctxCue.ko || ""}</div>
+        </div>
+      `;
+      ctxRow.addEventListener("click", (e) => {
+        e.stopPropagation();
+        activeBookmarkIdx = bmIdx;
+        setAutoTrack(true);
+        seekToCue(ctxIdx, true);
+        renderBookmarks();
+      });
+      return ctxRow;
+    }
 
     function bmStorageKey() {
       return `yt_ci_bookmarks_${CURRENT_SLUG || "default"}`;
@@ -2200,42 +2321,136 @@
     function renderBookmarks() {
       if (!bookmarkListEl) return;
       if (BOOKMARKS.length === 0) {
+        activeBookmarkIdx = -1;
         bookmarkListEl.innerHTML = `<div class="bookmark-empty">아직 즐겨찾기한 문장이 없습니다.<br>자막 왼쪽의 별표를 누르거나 재생 중 <code>b</code> 키를 눌러 추가하세요.</div>`;
         return;
       }
+      if (activeBookmarkIdx >= BOOKMARKS.length) {
+        activeBookmarkIdx = BOOKMARKS.length - 1;
+      }
       bookmarkListEl.innerHTML = "";
-      BOOKMARKS.forEach((bm) => {
+      BOOKMARKS.forEach((bm, bmIdx) => {
         const cueIdx = findCueAtTime(bm.s);
-        const row = document.createElement("div");
-        row.className = "cue-row";
-        row.innerHTML = `
-          <div class="cue-side">
-            <div class="cue-time">${fmtTime(bm.s)}</div>
-            <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </button>
-          </div>
-          <div>
-            <div class="cue-text">${annotateText(bm.text)}</div>
-            <div class="cue-ko ko-text">${bm.ko || ""}</div>
-          </div>
-        `;
-        row.querySelector(".cue-star").addEventListener("click", (e) => {
-          e.stopPropagation();
-          const idx = BOOKMARKS.findIndex((b) => Math.abs(b.s - bm.s) < 0.05);
-          if (idx >= 0) BOOKMARKS.splice(idx, 1);
-          saveBookmarks();
-          updateBookmarkCount();
-          syncStarButtons();
-          renderBookmarks();
-        });
-        row.addEventListener("click", () => {
-          setAutoTrack(true);
-          if (cueIdx >= 0) seekToCue(cueIdx, true);
-        });
-        bookmarkListEl.appendChild(row);
+        const isExpanded = bmIdx === activeBookmarkIdx;
+        const item = document.createElement("div");
+        item.className = `bookmark-item${isExpanded ? " is-active" : ""}`;
+        item.dataset.bmIdx = String(bmIdx);
+
+        const isFollowMode = isExpanded && cueIdx >= 0 && activeIdx > cueIdx + 1 && activeIdx < CUES.length;
+
+        if (isFollowMode) {
+          // 상단: 원본 즐겨찾기 고정
+          const pinnedRow = document.createElement("div");
+          pinnedRow.className = "bookmark-context-row";
+          pinnedRow.innerHTML = `
+            <div class="cue-side">
+              <div class="cue-time">${fmtTime(bm.s)}</div>
+              <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <div>
+              <div class="cue-text">${annotateText(bm.text)}</div>
+              <div class="cue-ko ko-text">${bm.ko || ""}</div>
+            </div>
+          `;
+          pinnedRow.querySelector(".cue-star").addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = BOOKMARKS.findIndex((b) => Math.abs(b.s - bm.s) < 0.05);
+            if (idx >= 0) {
+              BOOKMARKS.splice(idx, 1);
+              if (activeBookmarkIdx === idx) activeBookmarkIdx = -1;
+              else if (activeBookmarkIdx > idx) activeBookmarkIdx -= 1;
+            }
+            saveBookmarks();
+            updateBookmarkCount();
+            syncStarButtons();
+            renderBookmarks();
+          });
+          pinnedRow.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeBookmarkIdx = bmIdx;
+            setAutoTrack(true);
+            seekToCue(cueIdx, true);
+            renderBookmarks();
+          });
+          item.appendChild(pinnedRow);
+
+          // 중단: 현재 재생 중인 대사
+          const curCue = CUES[activeIdx];
+          const curRow = document.createElement("div");
+          curRow.className = "cue-row active";
+          curRow.innerHTML = `
+            <div class="cue-side">
+              <div class="cue-time">${fmtTime(curCue.s)}</div>
+            </div>
+            <div>
+              <div class="cue-text">${annotateText(curCue.text || "")}</div>
+              <div class="cue-ko ko-text">${curCue.ko || ""}</div>
+            </div>
+          `;
+          curRow.addEventListener("click", () => {
+            activeBookmarkIdx = bmIdx;
+            setAutoTrack(true);
+            seekToCue(activeIdx, true);
+            renderBookmarks();
+          });
+          item.appendChild(curRow);
+
+          // 하단: 그 다음 대사
+          if (activeIdx + 1 < CUES.length) {
+            item.appendChild(createBookmarkContextRow(activeIdx + 1, bmIdx));
+          }
+        } else {
+          if (isExpanded && cueIdx > 0) {
+            item.appendChild(createBookmarkContextRow(cueIdx - 1, bmIdx));
+          }
+
+          const row = document.createElement("div");
+          row.className = `cue-row${isExpanded && activeIdx === cueIdx ? " active" : ""}`;
+          row.innerHTML = `
+            <div class="cue-side">
+              <div class="cue-time">${fmtTime(bm.s)}</div>
+              <button type="button" class="cue-star bookmarked" title="즐겨찾기 해제" aria-label="즐겨찾기 해제">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <div>
+              <div class="cue-text">${annotateText(bm.text)}</div>
+              <div class="cue-ko ko-text">${bm.ko || ""}</div>
+            </div>
+          `;
+          row.querySelector(".cue-star").addEventListener("click", (e) => {
+            e.stopPropagation();
+            const idx = BOOKMARKS.findIndex((b) => Math.abs(b.s - bm.s) < 0.05);
+            if (idx >= 0) {
+              BOOKMARKS.splice(idx, 1);
+              if (activeBookmarkIdx === idx) activeBookmarkIdx = -1;
+              else if (activeBookmarkIdx > idx) activeBookmarkIdx -= 1;
+            }
+            saveBookmarks();
+            updateBookmarkCount();
+            syncStarButtons();
+            renderBookmarks();
+          });
+          row.addEventListener("click", () => {
+            activeBookmarkIdx = bmIdx;
+            setAutoTrack(true);
+            if (cueIdx >= 0) seekToCue(cueIdx, true);
+            renderBookmarks();
+          });
+          item.appendChild(row);
+
+          if (isExpanded && cueIdx >= 0 && cueIdx < CUES.length - 1) {
+            item.appendChild(createBookmarkContextRow(cueIdx + 1, bmIdx));
+          }
+        }
+
+        bookmarkListEl.appendChild(item);
       });
     }
 
@@ -2388,6 +2603,12 @@
       } else if (e.code === "ArrowRight") {
         e.preventDefault();
         seekToCue(Math.min(CUES.length - 1, activeIdx + 1), true);
+      } else if (e.code === "ArrowUp" && isBookmarksTabActive()) {
+        e.preventDefault();
+        navigateBookmarks(-1);
+      } else if (e.code === "ArrowDown" && isBookmarksTabActive()) {
+        e.preventDefault();
+        navigateBookmarks(1);
       } else if (e.key === "r" || e.key === "R") {
         seekToCue(Math.max(0, activeIdx), true);
       } else if (e.key === "b" || e.key === "B") {
